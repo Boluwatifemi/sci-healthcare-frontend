@@ -601,5 +601,25 @@
     "updatedAt": "Iliorodheshwa mara ya mwisho",
     "loadingError": "Imeshindwa kupakia data ya utawala. Kielezo kinaweza kuwa hakipatikani.",
     "contract": "Mkataba"
+  },
+  "sessionRestore": {
+    "restored": "Umerudi ulipokuwa: hiki ndicho skrini uliyokuwa nayo kabla programu haijapakiwa upya.",
+    "interruptedTx": "Muamala ulikuwa bado unaendelea ukurasa ulipofungwa. Haukutumwa tena — hakikisha kama ulikamilika kabla ya kujaribu tena.",
+    "viewHistory": "Tazama historia ya pochi"
+  },
+  "diagnostics": {
+    "title": "Uchunguzi",
+    "subtitle": "Nakili maelezo haya kwenye ujumbe wako kwa msaada. Yanaelezea programu hii na kivinjari hiki — si wewe, pochi yako wala mgonjwa yeyote.",
+    "copy": "Nakili kifurushi cha msaada",
+    "copied": "Kifurushi cha msaada kimenakiliwa. Kibandike kwenye ujumbe wako kwa msaada.",
+    "copyFailed": "Imeshindwa kunakili moja kwa moja. Chagua maandishi kwenye kisanduku na uyanakili mwenyewe.",
+    "bundleLabel": "Kifurushi cha msaada",
+    "recentErrors": "Hitilafu za hivi karibuni kwenye kichupo hiki: {count}",
+    "clearErrors": "Futa hitilafu za hivi karibuni",
+    "includedTitle": "Kinachojumuishwa",
+    "included": "Toleo na muundo wa programu, mtandao, seva za API na RPC (anwani pekee), aina ya pochi yako (kamwe si anwani yake), vipengele vilivyowashwa, kivinjari, lugha na ukubwa wa skrini, na ujumbe wa hitilafu wa hivi karibuni kutoka kichupo hiki.",
+    "excludedTitle": "Kisichojumuishwa kamwe",
+    "excluded": "Anwani za pochi, funguo za siri, vitambulisho au funguo za wagonjwa, marejeo ya walengwa, nambari za vocha, kiasi, wagonjwa waliohifadhiwa, maelezo ya wafanyakazi na chochote kilichoandikwa kwenye fomu. Ujumbe wa hitilafu husafishwa chochote kinachofanana na ufunguo au rejeo kabla ya kuhifadhiwa.",
+    "statusLink": "Angalia kama huduma yenyewe inafanya kazi"
   }
 }

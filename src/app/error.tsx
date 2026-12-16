@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
 
 import { Button, Card } from '@/components/ui';
+import { recordClientError } from '@/lib/diagnostics';
 
 /**
  * Route error boundary. Next renders this in place of the page when a
@@ -17,6 +19,11 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  // Kept (scrubbed) for the diagnostics support bundle (#500).
+  useEffect(() => {
+    recordClientError(error);
+  }, [error]);
+
   return (
     <div className="mx-auto max-w-xl">
       <Card className="space-y-4 p-6">
@@ -43,6 +50,12 @@ export default function Error({
             className="text-sm font-medium text-[var(--color-brand)] underline underline-offset-2 hover:opacity-80"
           >
             Back to clinics
+          </Link>
+          <Link
+            href="/diagnostics"
+            className="text-sm font-medium text-[var(--color-brand)] underline underline-offset-2 hover:opacity-80"
+          >
+            Copy details for support
           </Link>
         </div>
       </Card>

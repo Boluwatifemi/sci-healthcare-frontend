@@ -27,6 +27,9 @@ export const STORAGE_KEYS = {
   FAVOURITES: 'sci-favourite-clinics',
   OFFLINE_TX: 'sci-offline-tx-v1',
   STAFF_NOTES: 'sci:staff-notes',
+  LAST_SCREEN: 'sci:last-screen',
+  SCROLL_POSITIONS: 'sci:scroll-positions',
+  CLIENT_ERRORS: 'sci:client-errors',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
@@ -153,6 +156,27 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
     duration: 'Persistent',
     sensitive: false,
   },
+  {
+    key: STORAGE_KEYS.LAST_SCREEN,
+    purpose:
+      'Last screen visited (path and view filters only) and whether a transaction was in flight, so a relaunch can return to it (#499). Expires after 30 minutes.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.SCROLL_POSITIONS,
+    purpose:
+      'Scroll offset of recently visited screens in this tab, restored on back and forward navigation (#498).',
+    duration: 'Session',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.CLIENT_ERRORS,
+    purpose:
+      'The last few client error messages in this tab, scrubbed of addresses and references, for the diagnostics support bundle (#500).',
+    duration: 'Session',
+    sensitive: false,
+  },
 ] as const;
 
 function getStorage(): Storage | null {
@@ -211,18 +235,72 @@ export function removeStorageItem(key: StorageKey): boolean {
   }
 }
 
+function getSessionStorage(): Storage | null {
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      return window.sessionStorage;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 /**
- * Clears all registered keys managed by this application.
+ * Reads a tab-scoped value (registry duration `Session`) from
+ * sessionStorage. Returns null if storage is unavailable or blocked.
+ */
+export function getSessionItem(key: StorageKey): string | null {
+  const storage = getSessionStorage();
+  if (!storage) return null;
+  try {
+    return storage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/** Writes a tab-scoped value to sessionStorage. Fails silently if blocked. */
+export function setSessionItem(key: StorageKey, value: string): boolean {
+  const storage = getSessionStorage();
+  if (!storage) return false;
+  try {
+    storage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Removes a tab-scoped value from sessionStorage. */
+export function removeSessionItem(key: StorageKey): boolean {
+  const storage = getSessionStorage();
+  if (!storage) return false;
+  try {
+    storage.removeItem(key);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Clears all registered keys managed by this application, from
+ * localStorage and, for `Session` entries, from sessionStorage too.
  */
 export function clearAppStorage(): void {
   const storage = getStorage();
-  if (!storage) return;
-  try {
-    for (const entry of STORAGE_REGISTRY) {
-      storage.removeItem(entry.key);
+  if (storage) {
+    try {
+      for (const entry of STORAGE_REGISTRY) {
+        storage.removeItem(entry.key);
+      }
+    } catch {
+      // Ignore restricted access
     }
-  } catch {
-    // Ignore restricted access
+  }
+  for (const entry of STORAGE_REGISTRY) {
+    if (entry.duration === 'Session') removeSessionItem(entry.key);
   }
 }
 

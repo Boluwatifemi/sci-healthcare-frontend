@@ -383,6 +383,10 @@ vendor/sci-healthcare-client/  The generated OpenAPI client
 | `src/lib/names.ts`           | Address → name for the loaded directories                              |
 | `src/lib/analytics.ts`       | The event allow-list and route normalisation                           |
 | `src/lib/error-reporting.ts` | The Sentry scrubber                                                    |
+| `src/lib/scroll-restoration.ts` | Per-screen scroll offsets restored on Back/Forward (`ScrollRestorer`) |
+| `src/lib/session-restore.ts` | Which last screen a reload or relaunch returns to (`SessionRestore`)   |
+| `src/lib/diagnostics.ts`     | The `/diagnostics` support bundle allowlist and the client error log   |
+| `src/lib/map-clusters.ts`    | Clustering overlapping clinic markers on the map                       |
 | `src/lib/e2e-seam.ts`        | The mock wallet and mock RPC the e2e suites install                    |
 | `src/i18n/LocaleContext.tsx` | The locale store, `t()` and the formatters                             |
 | `docs/i18n.md`               | How to add a language                                                  |

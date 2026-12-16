@@ -302,5 +302,25 @@
     "expiredTitle": "Queued claim discarded",
     "expired": "A queued claim expired before it could be submitted, so it was discarded. Nothing was sent to the clinic; claim the voucher again if the patient is still at the desk.",
     "queuedToast": "Saved on this device. The claim will be submitted when the connection returns."
+  },
+  "sessionRestore": {
+    "restored": "O ti padà sí ibi tí o wà: èyí ni ojú-ìwé tí o wà kí áàpù tó tún bẹ̀rẹ̀.",
+    "interruptedTx": "Ìdúnàádúrà kan ṣì ń lọ lọ́wọ́ nígbà tí ojú-ìwé náà pa. A kò tún fi ránṣẹ́ — ṣàyẹ̀wò bóyá ó lọ kí o tó tún gbìyànjú.",
+    "viewHistory": "Wo ìtàn àpamọ́wọ́"
+  },
+  "diagnostics": {
+    "title": "Àyẹ̀wò",
+    "subtitle": "Da àwọn àlàyé yìí kọ sínú ìfiránṣẹ́ rẹ sí ẹ̀ka ìrànlọ́wọ́. Wọ́n ṣàpèjúwe áàpù yìí àti aṣàwákiri yìí — kì í ṣe ìwọ, àpamọ́wọ́ rẹ tàbí aláìsàn kankan.",
+    "copy": "Da àkójọ ìrànlọ́wọ́ kọ",
+    "copied": "A ti da àkójọ ìrànlọ́wọ́ kọ. Lẹ̀ ẹ́ mọ́ ìfiránṣẹ́ rẹ sí ẹ̀ka ìrànlọ́wọ́.",
+    "copyFailed": "Kò ṣeé ṣe láti da á kọ fúnra rẹ̀. Yan ọ̀rọ̀ inú àpótí náà kí o sì da á kọ fúnra rẹ.",
+    "bundleLabel": "Àkójọ ìrànlọ́wọ́",
+    "recentErrors": "Àwọn àṣìṣe àìpẹ́ nínú táàbù yìí: {count}",
+    "clearErrors": "Pa àwọn àṣìṣe àìpẹ́ rẹ́",
+    "includedTitle": "Ohun tí ó wà nínú rẹ̀",
+    "included": "Ẹ̀dà àti kíkọ́ áàpù, nẹ́tíwọ́ọ̀kì, àwọn sáàfà API àti RPC (àdírẹ́sì nìkan), irú àpamọ́wọ́ rẹ (kì í ṣe àdírẹ́sì rẹ̀ láé), àwọn ẹ̀yà tí a tàn, aṣàwákiri, èdè àti ìwọ̀n ojú-ìbojú, àti àwọn ìfiránṣẹ́ àṣìṣe àìpẹ́ láti táàbù yìí.",
+    "excludedTitle": "Ohun tí kò sí nínú rẹ̀ láé",
+    "excluded": "Àdírẹ́sì àpamọ́wọ́, kọ́kọ́rọ́ àṣírí, ìdánimọ̀ tàbí kọ́kọ́rọ́ aláìsàn, ìtọ́kasí olùjàǹfààní, nọ́ńbà ìwé-ẹ̀rí, iye owó, àwọn aláìsàn tí a fi pamọ́, àkọsílẹ̀ òṣìṣẹ́ àti ohunkóhun tí a tẹ̀ sínú fọ́ọ̀mù. A máa ń fọ àwọn ìfiránṣẹ́ àṣìṣe mọ́ kúrò nínú ohunkóhun tó dà bí kọ́kọ́rọ́ tàbí ìtọ́kasí kí a tó pa wọ́n mọ́.",
+    "statusLink": "Ṣàyẹ̀wò bóyá iṣẹ́ náà fúnra rẹ̀ ń ṣiṣẹ́"
   }
 }

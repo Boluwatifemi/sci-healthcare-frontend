@@ -24,6 +24,7 @@ const REACHABLE_ROUTES = [
   '/attesters',
   '/faq',
   '/status',
+  '/diagnostics',
   '/privacy',
 ];
 
