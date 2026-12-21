@@ -38,6 +38,7 @@ import { SavedPatientControls } from '@/components/SavedPatientControls';
 import { RecentVouchers } from '@/components/RecentVouchers';
 import { TestUsdc } from '@/components/TestUsdc';
 import {
+  FunderAnalytics,
   PatientCareHistory,
   VoucherBulkActions,
   VoucherFilterBar,
@@ -54,6 +55,7 @@ export default function MyPage() {
   const queryRef = useRef('');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const selectVisibleRef = useRef<HTMLInputElement>(null);
+  const [showAnalytics, setShowAnalytics] = useState(false);
 
   useEffect(() => {
     const sync = () => {
@@ -609,6 +611,16 @@ export default function MyPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-xl font-semibold tracking-tight">Vouchers I funded</h1>
           <div className="flex flex-wrap items-center gap-2">
+            {address && (
+              <Button
+                variant="ghost"
+                aria-expanded={showAnalytics}
+                aria-controls="funder-analytics-panel"
+                onClick={() => setShowAnalytics((visible) => !visible)}
+              >
+                {showAnalytics ? 'Hide analytics' : 'View analytics'}
+              </Button>
+            )}
             <Link
               href="/my/transactions"
               className="inline-flex items-center rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition hover:bg-[var(--color-canvas)]"
@@ -775,6 +787,11 @@ export default function MyPage() {
             <div className="space-y-3">{visible.map(renderVoucherRow)}</div>
           )}
         </div>
+        {showAnalytics && address && (
+          <div id="funder-analytics-panel">
+            <FunderAnalytics address={address} />
+          </div>
+        )}
       </section>
 
       <section className="space-y-3">
