@@ -1,4 +1,5 @@
 import type { Voucher, VoucherStatus } from './api';
+import { toBaseUnits } from './amounts';
 
 /**
  * Client-side view state for the funder's voucher list.
@@ -66,18 +67,103 @@ export type VoucherFilters = {
   clinic: string | null;
   /** Typed voucher number; empty for every voucher. */
   search?: string;
+  fromDate?: string;
+  toDate?: string;
+  minAmount?: string;
+  maxAmount?: string;
+  serviceCode?: number | null;
 };
 
 export function filterVouchers(
   vouchers: Voucher[],
-  { status, clinic, search = '' }: VoucherFilters,
+  {
+    status,
+    clinic,
+    search = '',
+    fromDate,
+    toDate,
+    minAmount,
+    maxAmount,
+    serviceCode,
+  }: VoucherFilters,
 ): Voucher[] {
   return vouchers.filter(
     (v) =>
       (!status || v.status === status) &&
       (!clinic || v.provider.address === clinic) &&
-      matchesVoucherNumber(v, search),
+      matchesVoucherNumber(v, search) &&
+      matchesDateRange(v, fromDate, toDate) &&
+      matchesAmountRange(v, minAmount, maxAmount) &&
+      (serviceCode == null || v.serviceCode === serviceCode),
   );
+}
+
+/** Distinct service choices for the voucher rows currently available. */
+export function serviceOptions(
+  vouchers: Voucher[],
+): Array<{ code: number; label: string }> {
+  const labels = new Map<number, string>();
+  for (const voucher of vouchers) {
+    if (!labels.has(voucher.serviceCode)) {
+      labels.set(
+        voucher.serviceCode,
+        voucher.serviceLabel || `Service ${voucher.serviceCode}`,
+      );
+    }
+  }
+  return [...labels]
+    .map(([code, label]) => ({ code, label }))
+    .sort((a, b) => a.label.localeCompare(b.label) || a.code - b.code);
+}
+
+function matchesDateRange(
+  voucher: Voucher,
+  fromDate?: string,
+  toDate?: string,
+): boolean {
+  if (!fromDate && !toDate) return true;
+  const createdAt = new Date(voucher.createdAt).getTime();
+  if (!Number.isFinite(createdAt)) return false;
+  const from = fromDate ? Date.parse(`${fromDate}T00:00:00.000Z`) : null;
+  const through = toDate
+    ? Date.parse(`${toDate}T23:59:59.999Z`)
+    : null;
+  return (
+    (from === null || !Number.isFinite(from) || createdAt >= from) &&
+    (through === null ||
+      !Number.isFinite(through) ||
+      createdAt <= through)
+  );
+}
+
+function matchesAmountRange(
+  voucher: Voucher,
+  minAmount?: string,
+  maxAmount?: string,
+): boolean {
+  try {
+    const amount = BigInt(voucher.amount);
+    return (
+      matchesAmountBound(amount, minAmount, 'min') &&
+      matchesAmountBound(amount, maxAmount, 'max')
+    );
+  } catch {
+    return true;
+  }
+}
+
+function matchesAmountBound(
+  amount: bigint,
+  raw: string | undefined,
+  direction: 'min' | 'max',
+): boolean {
+  if (!raw?.trim()) return true;
+  try {
+    const bound = toBaseUnits(raw);
+    return direction === 'min' ? amount >= bound : amount <= bound;
+  } catch {
+    return true;
+  }
 }
 
 /**

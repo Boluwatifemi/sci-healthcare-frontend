@@ -27,10 +27,10 @@ import { registry, voucher as protocol, type ProviderStanding } from '@/lib/prot
 import {
   VOUCHER_STATUSES,
   filterVouchers,
+  serviceOptions,
   statusCounts,
 } from '@/lib/voucher-filters';
 import { useWallet } from '@/lib/wallet';
-import { useVirtualList } from '@/lib/useVirtualList';
 import { ClinicChecklist } from '@/components/ClinicChecklist';
 import { RecentVouchers } from '@/components/RecentVouchers';
 import { Sep24Cashout } from '@/components/Sep24Cashout';
@@ -45,6 +45,7 @@ import {
 
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { useNow } from '@/lib/hooks/useNow';
+import { VoucherAdvancedFilters } from '@/components/my-vouchers';
 
 /** null while loading; 'Unregistered' when the registry has no entry. */
 type Standing = ProviderStanding | 'Unregistered' | null;
@@ -139,6 +140,11 @@ export default function ClinicDeskPage() {
   // so the list narrows by status and by that number, together.
   const [statusFilter, setStatusFilter] = useState<VoucherStatus | null>(null);
   const [search, setSearch] = useState('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  const [minAmount, setMinAmount] = useState('');
+  const [maxAmount, setMaxAmount] = useState('');
+  const [serviceFilter, setServiceFilter] = useState('');
 
   // Settling every due voucher in one go, with progress and a summary.
   const [settleAllBusy, setSettleAllBusy] = useState(false);
@@ -228,32 +234,7 @@ export default function ClinicDeskPage() {
   // batch must not try.
   const settleable = settleableVouchers(vouchers);
 
-  // Counts cover the whole inbox, not the current search, so the tabs stay a
-  // map of what is waiting rather than shrinking as a number is typed.
-  const counts = statusCounts(vouchers);
-  const statusTabs = VOUCHER_STATUSES.filter(
-    (s) => counts[s] > 0 || s === statusFilter,
-  );
   const deferredSearch = useDeferredValue(search);
-  const visibleVouchers = useMemo(
-    () =>
-      filterVouchers(vouchers, {
-        status: statusFilter,
-        clinic: null,
-        search: deferredSearch,
-      }),
-    [vouchers, statusFilter, deferredSearch],
-  );
-  const filtering = statusFilter !== null || search.trim() !== '';
-
-  const {
-    containerRef: clinicListRef,
-    virtualItems: clinicVirtualItems,
-    totalCount: clinicTotalCount,
-    paddingTop: clinicPaddingTop,
-    paddingBottom: clinicPaddingBottom,
-    isVirtual: clinicIsVirtual,
-  } = useVirtualList(visibleVouchers);
 
   async function settleAll() {
     if (!address) return void connect();
@@ -264,38 +245,24 @@ export default function ClinicDeskPage() {
     setSettleSummary(null);
     setSettleProgress({ done: 0, total: due.length, currentId: due[0].id });
     try {
-      newPrice = toBaseUnits(scheduledPrice);
-    } catch {
-      toast.error(t('clinic.priceSchedulePrice'));
-      return;
-    }
-    if (!scheduledCode || newPrice <= 0n) {
-      toast.error(t('clinic.priceSchedulePrice'));
-      return;
-    }
-    void submit(() =>
-      registry.scheduleServicePrice(
-        address!,
-        Number(scheduledCode),
-        newPrice,
-        effectiveAt,
+      const result = await protocol.settleMany(
+        address,
+        due.map((voucher) => voucher.id),
         signTransaction,
-        (done, total, currentId) => setSettleProgress({ done, total, currentId }),
+        (done, total, currentId) =>
+          setSettleProgress({ done, total, currentId }),
       );
-      // One funnel event per voucher actually released, names only.
-      settled.forEach(() => trackEvent('voucher_settled'));
-      setSettleSummary({
-        settled,
-        failed: failed.map((f) => ({
-          id: f.id,
-          error: humaniseError(f.error, undefined, locale),
-        })),
-      });
+      result.settled.forEach(() => trackEvent('voucher_settled'));
+      const failed = result.failed.map((failure) => ({
+        id: failure.id,
+        error: humaniseError(failure.error, undefined, locale),
+      }));
+      setSettleSummary({ settled: result.settled, failed });
     } catch (err) {
       toast.error(humaniseError(err, undefined, locale));
     } finally {
-      setSettleProgress(null);
       setSettleAllBusy(false);
+      setSettleProgress(null);
       refreshAll();
     }
   }
@@ -333,22 +300,35 @@ export default function ClinicDeskPage() {
 
   const editing = services.some((s) => String(s.code) === code);
 
-  // Counts cover the whole inbox, not the current search, so the tabs stay a
-  // map of what is waiting rather than shrinking as a number is typed.
   const counts = statusCounts(vouchers);
   const statusTabs = VOUCHER_STATUSES.filter(
     (s) => counts[s] > 0 || s === statusFilter,
   );
+  const selectedService =
+    /^\d+$/.test(serviceFilter) ? Number(serviceFilter) : null;
   const visibleVouchers = filterVouchers(vouchers, {
     status: statusFilter,
     clinic: null,
-    search,
+    search: deferredSearch,
+    fromDate,
+    toDate,
+    minAmount,
+    maxAmount,
+    serviceCode: selectedService,
   });
-  const filtering = statusFilter !== null || search.trim() !== '';
+  const filtering =
+    statusFilter !== null ||
+    search.trim() !== '' ||
+    Boolean(fromDate || toDate || minAmount || maxAmount || serviceFilter);
 
   function clearFilters() {
     setStatusFilter(null);
     setSearch('');
+    setFromDate('');
+    setToDate('');
+    setMinAmount('');
+    setMaxAmount('');
+    setServiceFilter('');
   }
 
   return (
@@ -946,6 +926,21 @@ export default function ClinicDeskPage() {
                 className="mono mt-1 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm sm:max-w-xs"
               />
             </label>
+            <VoucherAdvancedFilters
+              fromDate={fromDate}
+              toDate={toDate}
+              minAmount={minAmount}
+              maxAmount={maxAmount}
+              serviceCode={serviceFilter}
+              services={serviceOptions(vouchers)}
+              onChange={(key, value) => {
+                if (key === 'fromDate') setFromDate(value);
+                else if (key === 'toDate') setToDate(value);
+                else if (key === 'minAmount') setMinAmount(value);
+                else if (key === 'maxAmount') setMaxAmount(value);
+                else setServiceFilter(value);
+              }}
+            />
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-ink-soft)]">
               <span aria-live="polite">
                 {t('clinic.showingVouchers', {
