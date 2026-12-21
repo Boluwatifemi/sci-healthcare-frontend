@@ -6,6 +6,7 @@ import {
   parseServiceCodes,
   percentToBps,
   rulesToScVal,
+  sponsorUtilizationPercent,
   validateSponsorRules,
   type SponsorRules,
 } from './sponsor-rules';
@@ -63,6 +64,25 @@ describe('sponsor rules', () => {
   it('parses comma-separated filters', () => {
     expect(parseCountries(' ng, ke ,NG ')).toEqual(['NG', 'KE']);
     expect(parseServiceCodes('101, 102,101, nope')).toEqual([101, 102]);
+  });
+
+  it('calculates utilization using reconciled committed and withdrawn values', () => {
+    expect(
+      sponsorUtilizationPercent({
+        deposited: 100n,
+        committed: 40n,
+        refunded: 10n,
+        withdrawn: 20n,
+      }),
+    ).toBe(37.5);
+    expect(
+      sponsorUtilizationPercent({
+        deposited: 100n,
+        committed: 0n,
+        refunded: 0n,
+        withdrawn: 100n,
+      }),
+    ).toBeNull();
   });
 
   it('encodes the contract field names and values', async () => {
