@@ -22,7 +22,7 @@ import { config, isTestnet } from '@/lib/config';
 import { LocaleProvider } from '@/i18n/LocaleContext';
 import { resolveLocale } from '@/i18n/detect';
 import { directionForLocale } from '@/i18n/direction';
-import { translate } from '@/i18n/translate';
+import { translateServer } from '@/i18n/server';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { LocalCurrencySelect } from '@/components/LocalCurrencySelect';
 
@@ -97,7 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             because neither can depend on the app running (#511). */}
         <noscript>
           <div className="border-b border-amber-500 bg-amber-50 px-4 py-3 text-center text-sm text-amber-950">
-            {translate(initialLocale, 'resilience.noScript')}
+            {translateServer(initialLocale, 'resilience.noScript')}
           </div>
         </noscript>
         <div
@@ -107,12 +107,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           suppressHydrationWarning
           className="border-b border-amber-500 bg-amber-50 px-4 py-3 text-center text-sm text-amber-950"
         >
-          {translate(initialLocale, 'resilience.bootFailed')}{' '}
+          {translateServer(initialLocale, 'resilience.bootFailed')}{' '}
           {/* An empty href is this page: a reload that needs no script. */}
           {/* eslint-disable-next-line jsx-a11y/anchor-is-valid -- see above;
               a button would need the script that did not load */}
           <a href="" className="font-semibold underline underline-offset-2">
-            {translate(initialLocale, 'resilience.reload')}
+            {translateServer(initialLocale, 'resilience.reload')}
           </a>
         </div>
         <BootMarker />

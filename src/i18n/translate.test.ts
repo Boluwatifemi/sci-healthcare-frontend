@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadLocaleMessages, selectPluralForm, translate } from './translate';
 
-import { selectPluralForm, translate } from './translate';
+beforeAll(async () => {
+  await loadLocaleMessages('fr');
+});
 
 /**
  * Plural forms (#278).

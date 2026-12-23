@@ -7,11 +7,12 @@ import React, {
   useEffect,
   useMemo,
   useSyncExternalStore,
+  useState,
 } from 'react';
 import { defaultLocale, isLocale, type Locale } from './config';
 import { bestLocale } from './detect';
 import { directionForLocale } from './direction';
-import { translate } from './translate';
+import { loadLocaleMessages, translate } from './translate';
 import { getStorageItem, setStorageItem, STORAGE_KEYS } from '@/lib/storage';
 
 export const LOCALE_STORAGE_KEY = STORAGE_KEYS.LOCALE;
@@ -100,6 +101,17 @@ export function LocaleProvider({
 }) {
   const getServerLocale = useCallback(() => initialLocale, [initialLocale]);
   const locale = useSyncExternalStore(subscribe, readLocale, getServerLocale);
+  const [catalogueVersion, setCatalogueVersion] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    loadLocaleMessages(locale).then(() => {
+      if (active) setCatalogueVersion((version) => version + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [locale]);
 
   const setLocale = useCallback((newLocale: Locale) => {
     if (!isLocale(newLocale)) return;
@@ -132,7 +144,7 @@ export function LocaleProvider({
   const t = useCallback(
     (path: string, params?: Record<string, string | number>): string =>
       translate(locale, path, params),
-    [locale],
+    [locale, catalogueVersion],
   );
 
   const value = useMemo(
