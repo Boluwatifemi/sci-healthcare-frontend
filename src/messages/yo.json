@@ -464,7 +464,10 @@
     },
     "toast": {
       "notifications": "Àwọn ìfitónilétí",
-      "dismiss": "Tì ìfitónilétí"
+      "dismiss": "Tì ìfitónilétí",
+      "copied": "A ti dà á kọ",
+      "copyFailed": "Kò ṣeé dà kọ",
+      "saved": "A ti fi pamọ́"
     },
     "commandPalette": {
       "title": "Wá",
@@ -839,5 +842,17 @@
   "breadcrumbs": {
     "label": "Ọ̀nà ojú-ewé",
     "home": "Ilé"
+  },
+  "clinicCompare": {
+    "title": "Ìfiwéra àwọn ilé ìwòsàn",
+    "pin": "Lẹ̀ mọ́ fún ìfiwéra",
+    "pinned": "A ti lẹ̀ mọ́",
+    "pinName": "Fi {name} wéra",
+    "unpin": "Yọ kúrò",
+    "unpinName": "Dáwọ́ ìfiwéra {name} dúró",
+    "clinic": "Ilé ìwòsàn",
+    "country": "Orílẹ̀-èdè",
+    "distance": "Jíjìnnà láti {name}",
+    "notOffered": "Kò sí"
   }
 }

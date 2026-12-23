@@ -30,7 +30,10 @@
     },
     "toast": {
       "notifications": "Notifications",
-      "dismiss": "Dismiss notification"
+      "dismiss": "Dismiss notification",
+      "copied": "An kwafa",
+      "copyFailed": "An kasa kwafa",
+      "saved": "An adana"
     },
     "commandPalette": {
       "title": "Go to",
@@ -752,5 +755,17 @@
   "breadcrumbs": {
     "label": "Hanyar shafuka",
     "home": "Gida"
+  },
+  "clinicCompare": {
+    "title": "Kwatanta asibitoci",
+    "pin": "Maƙala don kwatantawa",
+    "pinned": "An maƙala",
+    "pinName": "Kwatanta {name}",
+    "unpin": "Cire",
+    "unpinName": "Daina kwatanta {name}",
+    "clinic": "Asibiti",
+    "country": "Ƙasa",
+    "distance": "Nisa daga {name}",
+    "notOffered": "Ba a bayarwa"
   }
 }

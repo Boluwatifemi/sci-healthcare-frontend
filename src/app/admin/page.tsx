@@ -2,12 +2,13 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import useSWR from 'swr';
 
 import { useToast } from '@/components/Toast';
 import { AdminBatchToolbar } from '@/components/AdminBatchToolbar';
+import { LoadMore, useInfiniteList } from '@/components/InfiniteScroll';
 import { ProviderReviewDetails } from '@/components/ProviderReviewDetails';
 import { LocalEstimate } from '@/components/LocalEstimate';
+import { SkeletonRow } from '@/components/Skeleton';
 import { Alert, Button, Card, Empty, ExplorerLink, Modal } from '@/components/ui';
 import { api, type Attester, type Provider, type Voucher } from '@/lib/api';
 import { formatCurrency, toAmountInput } from '@/lib/amounts';
@@ -39,7 +40,6 @@ export default function AdminPage() {
   const { isAdmin, isLoading: checkingAdmin, error: accessError } = useAdminAccess(address);
   const { t } = useLocaleContext();
   const toast = useToast();
-  const [offsets, setOffsets] = useState({ providers: 0, vouchers: 0, attesters: 0 });
   const [action, setAction] = useState<AdminAction | null>(null);
   const [attesterAddress, setAttesterAddress] = useState('');
   const [busy, setBusy] = useState(false);
@@ -65,20 +65,44 @@ export default function AdminPage() {
     if (address && !checkingAdmin && !isAdmin) router.replace('/');
   }, [address, checkingAdmin, isAdmin, router]);
 
-  const providersKey = isAdmin ? ['admin-pending-providers', offsets.providers] : null;
-  const vouchersKey = isAdmin ? ['admin-disputed-vouchers', offsets.vouchers] : null;
-  const attestersKey = isAdmin ? ['admin-attesters', offsets.attesters] : null;
-  const { data: providerPage, error: providerError, mutate: mutateProviders } = useSWR(
-    providersKey,
-    () => api.providers({ status: 'Pending', limit: PAGE_SIZE, offset: offsets.providers }),
+  const {
+    items: loadedProviders,
+    total: providerTotal,
+    error: providerError,
+    mutate: mutateProviders,
+    isLoading: loadingProviders,
+    ...providerPages
+  } = useInfiniteList(
+    isAdmin ? 'admin-pending-providers' : null,
+    (offset) => api.providers({ status: 'Pending', limit: PAGE_SIZE, offset }),
+    (page) => page.providers,
+    PAGE_SIZE,
   );
-  const { data: voucherPage, error: voucherError, mutate: mutateVouchers } = useSWR(
-    vouchersKey,
-    () => api.vouchers({ status: 'Disputed', limit: PAGE_SIZE, offset: offsets.vouchers }),
+  const {
+    items: loadedVouchers,
+    total: voucherTotal,
+    error: voucherError,
+    mutate: mutateVouchers,
+    isLoading: loadingVouchers,
+    ...voucherPages
+  } = useInfiniteList(
+    isAdmin ? 'admin-disputed-vouchers' : null,
+    (offset) => api.vouchers({ status: 'Disputed', limit: PAGE_SIZE, offset }),
+    (page) => page.vouchers,
+    PAGE_SIZE,
   );
-  const { data: attesterPage, error: attesterError, mutate: mutateAttesters } = useSWR(
-    attestersKey,
-    () => api.attesters({ all: true, limit: PAGE_SIZE, offset: offsets.attesters }),
+  const {
+    items: loadedAttesters,
+    total: attesterTotal,
+    error: attesterError,
+    mutate: mutateAttesters,
+    isLoading: loadingAttesters,
+    ...attesterPages
+  } = useInfiniteList(
+    isAdmin ? 'admin-attesters' : null,
+    (offset) => api.attesters({ all: true, limit: PAGE_SIZE, offset }),
+    (page) => page.attesters,
+    PAGE_SIZE,
   );
 
   function openResolution(voucher: Voucher, refundFunder: boolean) {
@@ -248,7 +272,7 @@ export default function AdminPage() {
 
   async function batchSetProviderStatus(status: ProviderStanding) {
     if (!address) return;
-    const providers = (providerPage?.providers ?? []).filter((p) =>
+    const providers = loadedProviders.filter((p) =>
       selectedProviders.has(p.address),
     );
     if (providers.length === 0) return;
@@ -283,7 +307,7 @@ export default function AdminPage() {
 
   async function batchRemoveAttesters() {
     if (!address) return;
-    const attesters = (attesterPage?.attesters ?? []).filter(
+    const attesters = loadedAttesters.filter(
       (a) => a.active && selectedAttesters.has(a.address),
     );
     if (attesters.length === 0) return;
@@ -306,7 +330,7 @@ export default function AdminPage() {
   }
 
   function exportSelectedProvidersCsv() {
-    const providers = (providerPage?.providers ?? []).filter((p) =>
+    const providers = loadedProviders.filter((p) =>
       selectedProviders.has(p.address),
     );
     downloadCsv('pending-clinics.csv', [
@@ -316,14 +340,14 @@ export default function AdminPage() {
   }
 
   function exportSelectedVouchersCsv() {
-    const vouchers = (voucherPage?.vouchers ?? []).filter((v) =>
+    const vouchers = loadedVouchers.filter((v) =>
       selectedVouchers.has(v.id),
     );
     downloadCsv('disputed-vouchers.csv', buildVoucherCsvRows(vouchers));
   }
 
   function exportSelectedAttestersCsv() {
-    const attesters = (attesterPage?.attesters ?? []).filter((a) =>
+    const attesters = loadedAttesters.filter((a) =>
       selectedAttesters.has(a.address),
     );
     downloadCsv('attesters.csv', [
@@ -353,7 +377,13 @@ export default function AdminPage() {
   }
 
   if (checkingAdmin) {
-    return <p role="status" className="text-sm text-[var(--color-ink-soft)]">Checking contract administrator…</p>;
+    return (
+      <div role="status" className="space-y-3">
+        <span className="sr-only">Checking contract administrator…</span>
+        <SkeletonRow />
+        <SkeletonRow />
+      </div>
+    );
   }
 
   if (!isAdmin) return null;
@@ -387,13 +417,13 @@ export default function AdminPage() {
     (!!isResolution && !currentAction.refundFunder && !currentQuote) ||
     (isSplit && !currentSplit);
 
-  const visibleProviders = (providerPage?.providers ?? []).filter(
+  const visibleProviders = loadedProviders.filter(
     (provider) => !hiddenProviders.has(provider.address),
   );
-  const visibleVouchers = (voucherPage?.vouchers ?? []).filter(
+  const visibleVouchers = loadedVouchers.filter(
     (voucher) => !hiddenVouchers.has(voucher.id),
   );
-  const visibleAttesters = (attesterPage?.attesters ?? []).filter(
+  const visibleAttesters = loadedAttesters.filter(
     (attester) => !hiddenAttesters.has(attester.address),
   );
   const selectedCount = visibleProviders.filter((p) => selectedProviders.has(p.address)).length +
@@ -453,7 +483,7 @@ export default function AdminPage() {
       <section aria-labelledby="providers-heading" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="providers-heading" className="text-lg font-semibold">Pending clinics</h2>
-          <span className="text-sm text-[var(--color-ink-soft)]">{providerPage?.total ?? 0} awaiting review</span>
+          <span className="text-sm text-[var(--color-ink-soft)]">{providerTotal} awaiting review</span>
         </div>
         <AdminBatchToolbar
           selectedCount={visibleProviders.filter((p) => selectedProviders.has(p.address)).length}
@@ -467,7 +497,9 @@ export default function AdminPage() {
           }}
           onClear={() => setSelectedProviders(new Set())}
         />
-        {!visibleProviders.length ? (
+        {loadingProviders ? (
+          <SkeletonRow />
+        ) : !visibleProviders.length ? (
           <Empty>{providerError ? 'Clinic applications could not be loaded.' : 'No clinics are awaiting review.'}</Empty>
         ) : (
           <div className="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
@@ -497,17 +529,18 @@ export default function AdminPage() {
             ))}
           </div>
         )}
-        <Pagination
-          offset={offsets.providers}
-          total={providerPage?.total ?? 0}
-          onChange={(offset) => setOffsets((value) => ({ ...value, providers: offset }))}
+        <LoadMore
+          hasMore={providerPages.hasMore}
+          loading={providerPages.isLoadingMore}
+          failed={Boolean(providerError)}
+          onLoadMore={providerPages.loadMore}
         />
       </section>
 
       <section aria-labelledby="disputes-heading" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="disputes-heading" className="text-lg font-semibold">Disputed vouchers</h2>
-          <span className="text-sm text-[var(--color-ink-soft)]">{voucherPage?.total ?? 0} open disputes</span>
+          <span className="text-sm text-[var(--color-ink-soft)]">{voucherTotal} open disputes</span>
         </div>
         <AdminBatchToolbar
           selectedCount={visibleVouchers.filter((v) => selectedVouchers.has(v.id)).length}
@@ -519,7 +552,9 @@ export default function AdminPage() {
           }}
           onClear={() => setSelectedVouchers(new Set())}
         />
-        {!visibleVouchers.length ? (
+        {loadingVouchers ? (
+          <SkeletonRow />
+        ) : !visibleVouchers.length ? (
           <Empty>{voucherError ? 'Disputed vouchers could not be loaded.' : 'No vouchers are currently disputed.'}</Empty>
         ) : (
           <div className="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
@@ -562,17 +597,18 @@ export default function AdminPage() {
             ))}
           </div>
         )}
-        <Pagination
-          offset={offsets.vouchers}
-          total={voucherPage?.total ?? 0}
-          onChange={(offset) => setOffsets((value) => ({ ...value, vouchers: offset }))}
+        <LoadMore
+          hasMore={voucherPages.hasMore}
+          loading={voucherPages.isLoadingMore}
+          failed={Boolean(voucherError)}
+          onLoadMore={voucherPages.loadMore}
         />
       </section>
 
       <section aria-labelledby="attesters-heading" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="attesters-heading" className="text-lg font-semibold">Attesters</h2>
-          <span className="text-sm text-[var(--color-ink-soft)]">{attesterPage?.total ?? 0} records</span>
+          <span className="text-sm text-[var(--color-ink-soft)]">{attesterTotal} records</span>
         </div>
         <Card className="p-4">
           <form onSubmit={(event) => void addAttester(event)} className="flex flex-col gap-2 sm:flex-row">
@@ -596,7 +632,9 @@ export default function AdminPage() {
           deleteLabel="Delete"
           onClear={() => setSelectedAttesters(new Set())}
         />
-        {!visibleAttesters.length ? (
+        {loadingAttesters ? (
+          <SkeletonRow />
+        ) : !visibleAttesters.length ? (
           <Empty>{attesterError ? 'Attesters could not be loaded.' : 'No attesters are registered.'}</Empty>
         ) : (
           <div className="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
@@ -624,10 +662,11 @@ export default function AdminPage() {
             ))}
           </div>
         )}
-        <Pagination
-          offset={offsets.attesters}
-          total={attesterPage?.total ?? 0}
-          onChange={(offset) => setOffsets((value) => ({ ...value, attesters: offset }))}
+        <LoadMore
+          hasMore={attesterPages.hasMore}
+          loading={attesterPages.isLoadingMore}
+          failed={Boolean(attesterError)}
+          onLoadMore={attesterPages.loadMore}
         />
       </section>
 
@@ -738,25 +777,6 @@ export default function AdminPage() {
           <p className="text-xs text-[var(--color-ink-soft)]">Review the recipient and outcome carefully. This transaction is recorded on chain.</p>
         </div>
       </Modal>
-    </div>
-  );
-}
-
-function Pagination({
-  offset,
-  total,
-  onChange,
-}: {
-  offset: number;
-  total: number;
-  onChange: (offset: number) => void;
-}) {
-  if (total <= PAGE_SIZE) return null;
-  return (
-    <div className="flex items-center justify-end gap-2 text-sm">
-      <Button variant="ghost" disabled={offset === 0} onClick={() => onChange(Math.max(0, offset - PAGE_SIZE))}>Previous</Button>
-      <span>{offset + 1}–{Math.min(offset + PAGE_SIZE, total)} of {total}</span>
-      <Button variant="ghost" disabled={offset + PAGE_SIZE >= total} onClick={() => onChange(offset + PAGE_SIZE)}>Next</Button>
     </div>
   );
 }

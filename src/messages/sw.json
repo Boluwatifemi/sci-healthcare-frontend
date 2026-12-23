@@ -1,4 +1,16 @@
 {
+  "clinicCompare": {
+    "title": "Ulinganisho wa kliniki",
+    "pin": "Bandika ili kulinganisha",
+    "pinned": "Imebandikwa",
+    "pinName": "Linganisha {name}",
+    "unpin": "Ondoa",
+    "unpinName": "Acha kulinganisha {name}",
+    "clinic": "Kliniki",
+    "country": "Nchi",
+    "distance": "Umbali kutoka {name}",
+    "notOffered": "Haitolewi"
+  },
   "components": {
     "connectButton": {
       "connecting": "Inaunganisha…",
@@ -21,6 +33,9 @@
       "disconnect": "Tenganisha pochi"
     },
     "toast": {
+      "copied": "Imenakiliwa",
+      "copyFailed": "Imeshindwa kunakili",
+      "saved": "Imehifadhiwa",
       "notifications": "Arifa",
       "dismiss": "Funga arifa"
     },

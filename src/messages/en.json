@@ -1,4 +1,16 @@
 {
+  "clinicCompare": {
+    "title": "Clinic comparison",
+    "pin": "Pin to compare",
+    "pinned": "Pinned",
+    "pinName": "Compare {name}",
+    "unpin": "Unpin",
+    "unpinName": "Stop comparing {name}",
+    "clinic": "Clinic",
+    "country": "Country",
+    "distance": "Distance from {name}",
+    "notOffered": "Not offered"
+  },
   "components": {
     "connectButton": {
       "connecting": "Connecting…",
@@ -21,6 +33,9 @@
       "disconnect": "Disconnect wallet"
     },
     "toast": {
+      "copied": "Copied to clipboard",
+      "copyFailed": "Could not copy to the clipboard",
+      "saved": "Saved",
       "notifications": "Notifications",
       "dismiss": "Dismiss notification"
     },

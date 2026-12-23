@@ -1,4 +1,16 @@
 {
+  "clinicCompare": {
+    "title": "Comparaison des cliniques",
+    "pin": "Épingler pour comparer",
+    "pinned": "Épinglée",
+    "pinName": "Comparer {name}",
+    "unpin": "Retirer",
+    "unpinName": "Ne plus comparer {name}",
+    "clinic": "Clinique",
+    "country": "Pays",
+    "distance": "Distance depuis {name}",
+    "notOffered": "Non proposé"
+  },
   "components": {
     "connectButton": {
       "connecting": "Connexion…",
@@ -21,6 +33,9 @@
       "disconnect": "Déconnecter le portefeuille"
     },
     "toast": {
+      "copied": "Copié dans le presse-papiers",
+      "copyFailed": "Impossible de copier dans le presse-papiers",
+      "saved": "Enregistré",
       "notifications": "Notifications",
       "dismiss": "Fermer la notification"
     },
