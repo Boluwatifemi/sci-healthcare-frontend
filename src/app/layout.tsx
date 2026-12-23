@@ -170,6 +170,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <AnalyticsToggle />
                 </div>
                 <nav aria-label="Footer navigation" className="flex flex-wrap gap-4 font-medium text-[var(--color-ink)]">
+                  <Link href="/notifications" className="hover:text-[var(--color-brand)]">
+                    Notifications
+                  </Link>
                   <Link href="/how-it-works" className="hover:text-[var(--color-brand)]">
                     How it works
                   </Link>
