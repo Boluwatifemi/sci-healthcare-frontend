@@ -6,6 +6,7 @@ import useSWR from 'swr';
 
 import { useToast } from '@/components/Toast';
 import { AdminBatchToolbar } from '@/components/AdminBatchToolbar';
+import { ProviderReviewDetails } from '@/components/ProviderReviewDetails';
 import { LocalEstimate } from '@/components/LocalEstimate';
 import { Alert, Button, Card, Empty, ExplorerLink, Modal } from '@/components/ui';
 import { api, type Attester, type Provider, type Voucher } from '@/lib/api';
@@ -485,11 +486,12 @@ export default function AdminPage() {
                     <h3 className="font-medium">{provider.name}</h3>
                     <p className="text-sm text-[var(--color-ink-soft)]">{provider.country}</p>
                     <code className="block break-all text-xs text-[var(--color-ink-soft)]">{provider.address}</code>
+                    <ProviderReviewDetails provider={provider} />
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button disabled={busy} onClick={() => setAction({ kind: 'provider', provider, status: 'Active' })}>Approve</Button>
-                  <Button variant="danger" disabled={busy} onClick={() => setAction({ kind: 'provider', provider, status: 'Suspended' })}>Suspend</Button>
+                  <Button variant="danger" disabled={busy} onClick={() => setAction({ kind: 'provider', provider, status: 'Suspended' })}>Reject</Button>
                 </div>
               </div>
             ))}
@@ -634,7 +636,7 @@ export default function AdminPage() {
         onClose={() => { if (!busy) setAction(null); }}
         title={
           isProviderAction
-            ? `${currentAction.status === 'Active' ? 'Approve' : 'Suspend'} clinic`
+            ? `${currentAction.status === 'Active' ? 'Approve' : 'Reject'} clinic`
             : isResolution || isSplit
               ? `Resolve voucher #${currentAction.voucher.id}`
               : 'Remove attester'
