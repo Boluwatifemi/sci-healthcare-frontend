@@ -181,6 +181,12 @@ export type GovernanceResponse = {
   updatedAt?: string | null;
 };
 
+export type BeneficiaryWallet = {
+  vouchers: Voucher[];
+  receipts: Receipt[];
+  totalSpendDisplay: string | null;
+};
+
 /**
  * Normalises the payload of `GET /vouchers/:id/events` into a plain list.
  *
@@ -403,6 +409,56 @@ export const api = {
     beneficiaryRef: string,
     params?: { limit?: number; offset?: number },
   ) => client.receipts({ beneficiaryRef, ...params }),
+
+  /**
+   * Full beneficiary health wallet. Both lists are paginated by the indexer;
+   * do not silently present only its first page as a complete patient record.
+   */
+  beneficiaryWallet: async (
+    beneficiaryRef: string,
+  ): Promise<BeneficiaryWallet> => {
+    const pageSize = 100;
+    const vouchers: Voucher[] = [];
+    for (;;) {
+      const page = await client.vouchers({
+        beneficiaryRef,
+        limit: pageSize,
+        offset: vouchers.length,
+      });
+      vouchers.push(...page.vouchers);
+      if (
+        page.vouchers.length < pageSize ||
+        (typeof page.total === 'number' && vouchers.length >= page.total)
+      ) {
+        break;
+      }
+    }
+
+    const firstReceiptPage = await client.receipts({
+      beneficiaryRef,
+      limit: pageSize,
+      offset: 0,
+    });
+    const receipts = [...firstReceiptPage.receipts];
+    while (
+      receipts.length < firstReceiptPage.total &&
+      firstReceiptPage.total > 0
+    ) {
+      const page = await client.receipts({
+        beneficiaryRef,
+        limit: pageSize,
+        offset: receipts.length,
+      });
+      receipts.push(...page.receipts);
+      if (page.receipts.length < pageSize) break;
+    }
+
+    return {
+      vouchers,
+      receipts,
+      totalSpendDisplay: firstReceiptPage.totalSpendDisplay ?? null,
+    };
+  },
 
   /**
    * Attester directory. Not part of the generated client yet, so it goes

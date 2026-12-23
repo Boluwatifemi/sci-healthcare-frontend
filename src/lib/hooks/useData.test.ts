@@ -8,6 +8,7 @@ import {
   invalidateProvider,
   invalidateVouchers,
   useAttesters,
+  useBeneficiaryWallet,
   useDailyStats,
   useIsAttester,
   useProvider,
@@ -604,6 +605,44 @@ describe('useReceipts', () => {
     const { result } = renderHook(() => useReceipts(''));
     expect(result.current.receipts).toEqual([]);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('useBeneficiaryWallet', () => {
+  it('loads every page of vouchers and receipts for the patient reference', async () => {
+    const vouchers = Array.from({ length: 101 }, (_, index) =>
+      voucher(index === 100 ? 'Settled' : 'Claimed'),
+    ).map((item, index) => ({ ...item, id: String(index + 1) }));
+    const patientReceipts = Array.from({ length: 101 }, (_, index) => ({
+      ...voucher().receipt,
+      voucherId: String(index + 1),
+    }));
+
+    respond((url) => {
+      expect(url.searchParams.get('beneficiaryRef')).toBe(PATIENT_REF);
+      const offset = Number(url.searchParams.get('offset') ?? 0);
+      const rows = url.pathname.endsWith('/receipts')
+        ? patientReceipts
+        : vouchers;
+      return {
+        body: {
+          total: rows.length,
+          totalSpendDisplay: '303.00',
+          [url.pathname.endsWith('/receipts') ? 'receipts' : 'vouchers']:
+            rows.slice(offset, offset + 100),
+        },
+      };
+    });
+
+    const { result } = renderHook(() =>
+      useBeneficiaryWallet(PATIENT_REF, { dedupingInterval: 0 }),
+    );
+
+    await waitFor(() => expect(result.current.vouchers).toHaveLength(101));
+    expect(result.current.receipts).toHaveLength(101);
+    expect(result.current.totalSpendDisplay).toBe('303.00');
+    expect(result.current.error).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 });
 
