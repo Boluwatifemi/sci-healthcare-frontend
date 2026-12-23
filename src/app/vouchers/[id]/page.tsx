@@ -2,6 +2,7 @@
 
 import { LocalEstimate } from '@/components/LocalEstimate';
 import { DetailLink } from '@/components/DetailLink';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { use, useEffect, useState } from 'react';
 
@@ -488,6 +489,9 @@ export default function VoucherPage({
                   {t('voucher.minted')}{' '}
                   {formatDate(v.receipt.settledAt, locale)}
                 </span>
+                <Link href={`/vouchers/${v.id}/receipt`} className="underline print:hidden">
+                  {t('receiptView.view')}
+                </Link>
                 {/* Public receipt facts only; never the patient reference (#122). */}
                 <ShareReceiptButton
                   className="print:hidden"

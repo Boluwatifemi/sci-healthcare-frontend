@@ -822,5 +822,18 @@
     "fee": "Owó iṣẹ́",
     "net": "Tí a gbà",
     "voucher": "Fáòṣà"
+  },
+  "receiptView": {
+    "title": "Rísíìtì ìtọ́jú",
+    "voucher": "Vóṣà",
+    "clinic": "Kílíníkì",
+    "service": "Iṣẹ́",
+    "amount": "Iye tí a san",
+    "settled": "Ọjọ́ tí a san án",
+    "print": "Tẹ̀ ẹ́ jáde",
+    "pdf": "Gba PDF",
+    "back": "Padà sí vóṣà",
+    "notSettled": "Vóṣà yìí kò tíì ní rísíìtì. A máa ń fúnni ní rísíìtì nígbà tí a bá san owó kílíníkì.",
+    "view": "Wo rísíìtì"
   }
 }

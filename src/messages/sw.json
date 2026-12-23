@@ -308,6 +308,19 @@
     "mainnetDisclaimer": "Hakuna taarifa za afya ya mgonjwa zilizohifadhiwa kwenye mtandao — vocha zinarejelea kategoria ya huduma na rejeleo lisilo la mnufaika pekee.",
     "build": "Toleo {commit}"
   },
+  "receiptView": {
+    "title": "Risiti ya huduma",
+    "voucher": "Vocha",
+    "clinic": "Kliniki",
+    "service": "Huduma",
+    "amount": "Kiasi kilicholipwa",
+    "settled": "Ilitatuliwa tarehe",
+    "print": "Chapisha",
+    "pdf": "Pakua PDF",
+    "back": "Rudi kwenye vocha",
+    "notSettled": "Vocha hii bado haina risiti. Risiti hutolewa kliniki inapolipwa.",
+    "view": "Tazama risiti"
+  },
   "scanner": {
     "title": "Changanua QR ya vocha ya mgonjwa",
     "instructions": "Elekeza kamera kwenye msimbo wa QR wa vocha ya mgonjwa ili kuifungua kiotomatiki.",

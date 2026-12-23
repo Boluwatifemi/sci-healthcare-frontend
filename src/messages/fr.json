@@ -308,6 +308,19 @@
     "mainnetDisclaimer": "Aucune information médicale sur le patient n'est stockée sur la chaîne — les bons font référence uniquement à une catégorie de service et à une référence de benéficiaire opaque.",
     "build": "Version {commit}"
   },
+  "receiptView": {
+    "title": "Reçu de soins",
+    "voucher": "Bon",
+    "clinic": "Clinique",
+    "service": "Service",
+    "amount": "Montant payé",
+    "settled": "Réglé le",
+    "print": "Imprimer",
+    "pdf": "Télécharger le PDF",
+    "back": "Retour au bon",
+    "notSettled": "Ce bon n’a pas encore de reçu. Un reçu est émis lorsque la clinique est payée.",
+    "view": "Voir le reçu"
+  },
   "scanner": {
     "title": "Scanner le QR du bon patient",
     "instructions": "Pointez la caméra vers le code QR du bon du patient pour l'ouvrir automatiquement.",

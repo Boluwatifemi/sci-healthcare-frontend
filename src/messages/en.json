@@ -308,6 +308,19 @@
     "mainnetDisclaimer": "No patient health information is stored on chain — vouchers reference a service category and an opaque beneficiary reference only.",
     "build": "Build {commit}"
   },
+  "receiptView": {
+    "title": "Care receipt",
+    "voucher": "Voucher",
+    "clinic": "Clinic",
+    "service": "Service",
+    "amount": "Amount paid",
+    "settled": "Settled on",
+    "print": "Print",
+    "pdf": "Download PDF",
+    "back": "Back to the voucher",
+    "notSettled": "This voucher has no receipt yet. A receipt is issued when the clinic is paid.",
+    "view": "View receipt"
+  },
   "scanner": {
     "title": "Scan patient voucher QR",
     "instructions": "Point the camera at the patient's voucher QR code to open it automatically.",
