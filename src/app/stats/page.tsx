@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { formatCount, formatUsdc } from '@/lib/amounts';
 import { buildBarLayout, summarizeActivitySeries } from '@/lib/chart';
@@ -161,11 +161,16 @@ function ActivityChart({
 
 export default function StatsPage() {
   const { t, locale } = useLocaleContext();
+  const [hydrated, setHydrated] = useState(false);
   const [days, setDays] = useState<TimeRange>(30);
   const [showTables, setShowTables] = useState<boolean>(false);
   const [revealLowBandwidthCharts, setRevealLowBandwidthCharts] = useState<boolean>(false);
   const lowBandwidth = useLowBandwidth();
   const chartsHiddenByLowBandwidth = lowBandwidth && !revealLowBandwidthCharts;
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const { stats } = useStats();
   const { dailyStats, isLoading: dailyLoading } = useDailyStats(days);
@@ -467,7 +472,9 @@ export default function StatsPage() {
           </Button>
           <button
             type="button"
-            onClick={() => setShowTables(!showTables)}
+            onClick={() => setShowTables((visible) => !visible)}
+            disabled={!hydrated}
+            aria-pressed={showTables}
             className="text-xs font-medium text-[var(--color-brand)] underline hover:opacity-80"
           >
             {showTables ? 'Hide data tables' : 'Show accessible data tables'}
