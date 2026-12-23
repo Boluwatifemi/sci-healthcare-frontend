@@ -179,6 +179,7 @@ function ServiceCard({
             </span>
             <LocalEstimate amount={s.minPrice} />
           </span>
+            <LocalEstimate amount={s.minPrice} />
         </div>
 
         <div className="mt-4 border-t border-[var(--color-line)] pt-3">

@@ -2,6 +2,7 @@
 
 import { LocalEstimate } from '@/components/LocalEstimate';
 import { DetailLink } from '@/components/DetailLink';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { use, useEffect, useState } from 'react';
 
@@ -41,6 +42,7 @@ import {
   type VoucherRole,
 } from '@/lib/timeline';
 import { useWallet } from '@/lib/wallet';
+import { BeneficiaryFeedback } from '@/components/BeneficiaryFeedback';
 import { CopyValue } from '@/components/CopyValue';
 import { ShareReceiptButton } from '@/components/ShareReceiptButton';
 import { SkeletonDetail } from '@/components/Skeleton';
@@ -55,9 +57,11 @@ import {
   Modal,
   StatusBadge,
 } from '@/components/ui';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { useToast } from '@/components/Toast';
 import { buildVoucherExpiryIcs } from '@/lib/ics';
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { detailHref } from '@/lib/detail-prefetch';
 
 /**
  * Voucher ids are positive integers. Anything else (empty, non-numeric,
@@ -103,9 +107,10 @@ export default function VoucherPage({
       const url = typeof window !== 'undefined' ? window.location.href : '';
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      toast.success(t('components.toast.copied'));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard write failed
+      toast.error(t('components.toast.copyFailed'));
     }
   }
 
@@ -276,6 +281,12 @@ export default function VoucherPage({
 
   return (
     <div className="voucher-print-page space-y-6 print:space-y-3">
+      <Breadcrumbs
+        items={[
+          { label: v.provider.name, href: detailHref({ kind: 'clinic', id: v.provider.address }) },
+          { label: v.serviceLabel ?? `Service ${v.serviceCode}` },
+        ]}
+      />
       {isChainFallback && (
         <div className="print:hidden">
           <Alert kind="info">
@@ -488,6 +499,9 @@ export default function VoucherPage({
                   {t('voucher.minted')}{' '}
                   {formatDate(v.receipt.settledAt, locale)}
                 </span>
+                <Link href={`/vouchers/${v.id}/receipt`} className="underline print:hidden">
+                  {t('receiptView.view')}
+                </Link>
                 {/* Public receipt facts only; never the patient reference (#122). */}
                 <ShareReceiptButton
                   className="print:hidden"
@@ -522,6 +536,10 @@ export default function VoucherPage({
           </div>
         </Card>
       </div>
+
+      {v.status === 'Settled' && (
+        <BeneficiaryFeedback voucherId={v.id} t={t} />
+      )}
 
       {/* A funded voucher whose clinic cannot deliver can be moved before
           the patient attends (#287). Only the funder may redirect it. */}
