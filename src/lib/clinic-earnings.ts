@@ -294,3 +294,61 @@ export function monthlyEarnings(
       pendingCount: row.pendingCount,
     }));
 }
+
+/** One settled payout, for the history table. */
+export type PayoutRow = {
+  voucherId: string;
+  serviceLabel: string | null;
+  /** Gross value of the voucher, before the protocol fee. */
+  gross: string;
+  fee: string;
+  /** What reached the clinic. */
+  net: string;
+  settledAt: string | Date;
+};
+
+export type PayoutReceipt = DailyEarningsReceipt & {
+  serviceLabel?: string | null;
+};
+
+/**
+ * One row per settled voucher, newest first.
+ *
+ * Fee and net come from the clinic's own voucher when the indexer has it; a
+ * receipt with no matching voucher (not yet loaded, or an older row) reports
+ * gross as received, like the daily summary does, rather than inventing a
+ * charge. A voucher with two receipts is listed once.
+ */
+export function payoutHistory(
+  receipts: PayoutReceipt[],
+  vouchers: Array<EarningsVoucher & { id: string }>,
+): PayoutRow[] {
+  const byId = new Map(vouchers.map((voucher) => [voucher.id, voucher]));
+  const seen = new Set<string>();
+  const rows: PayoutRow[] = [];
+
+  for (const receipt of receipts) {
+    if (seen.has(receipt.voucherId)) continue;
+    seen.add(receipt.voucherId);
+
+    const voucher = byId.get(receipt.voucherId);
+    const gross = units(receipt.amount);
+    let fee = 0n;
+    let net = gross;
+    if (voucher?.status === 'Settled') {
+      fee = settledFee(voucher);
+      net = settledNet(voucher, fee);
+    }
+    rows.push({
+      voucherId: receipt.voucherId,
+      serviceLabel: receipt.serviceLabel ?? null,
+      gross: gross.toString(),
+      fee: fee.toString(),
+      net: net.toString(),
+      settledAt: receipt.settledAt,
+    });
+  }
+
+  const time = (row: PayoutRow) => new Date(row.settledAt).getTime() || 0;
+  return rows.sort((a, b) => time(b) - time(a));
+}

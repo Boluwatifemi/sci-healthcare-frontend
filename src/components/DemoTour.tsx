@@ -76,7 +76,7 @@ export function DemoTour() {
     <>
       <Card className="p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="max-w-xl">
+          <div className="max-w-3xl">
             <h2 className="text-sm font-semibold">{t('components.demoTour.title')}</h2>
             <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
               {isTestnet

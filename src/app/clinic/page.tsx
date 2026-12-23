@@ -32,10 +32,17 @@ import {
 } from '@/lib/voucher-filters';
 import { useWallet } from '@/lib/wallet';
 import { ClinicChecklist } from '@/components/ClinicChecklist';
+import { OfflineClaimQueue } from '@/components/OfflineClaimQueue';
 import { RecentVouchers } from '@/components/RecentVouchers';
 import { Sep24Cashout } from '@/components/Sep24Cashout';
+import { WidgetBoundary } from '@/components/WidgetBoundary';
 import {
+  ClinicAnalyticsSection,
+  ClinicCapacitySection,
+  ClinicDailySummarySection,
+  ClinicDocumentsSection,
   ClinicEarningsSection,
+  ClinicPriceScheduleSection,
   ClinicRegistrationSection,
   ClinicServiceManagerSection,
   ClinicVoucherQueueSection,
@@ -47,79 +54,14 @@ import { useLocaleContext } from '@/i18n/LocaleContext';
 import { useNow } from '@/lib/hooks/useNow';
 import { VoucherAdvancedFilters } from '@/components/my-vouchers';
 
-/** null while loading; 'Unregistered' when the registry has no entry. */
-type Standing = ProviderStanding | 'Unregistered' | null;
+type ClinicTab = 'desk' | 'analytics' | 'documents';
 
-const subscribeToTimeZone = () => () => {};
-const getBrowserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-const getServerTimeZone = (): null => null;
+const CLINIC_TABS: Array<{ id: ClinicTab; labelKey: string }> = [
+  { id: 'desk', labelKey: 'clinic.tabs.desk' },
+  { id: 'analytics', labelKey: 'clinic.tabs.analytics' },
+  { id: 'documents', labelKey: 'clinic.tabs.documents' },
+];
 
-/**
- * One status tab. `aria-pressed` rather than a tablist: the list below is not
- * a separate panel, and a pressed filter button is announced as one.
- */
-function StatusTab({
-  active,
-  count,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  count: number;
-  onClick: () => void;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`inline-flex max-sm:min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-        active
-          ? 'border-transparent bg-[var(--color-brand)] text-[var(--color-brand-text)]'
-          : 'border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)] hover:bg-[var(--color-canvas)] hover:text-[var(--color-ink)]'
-      }`}
-    >
-      <span>{children}</span>
-      <span
-        className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums ${
-          active ? 'bg-white/20' : 'bg-[var(--color-canvas)]'
-        }`}
-      >
-        {count}
-      </span>
-    </button>
-  );
-}
-
-const STANDING_TEXT: Record<Exclude<Standing, null>, string> = {
-  Unregistered: 'This wallet is not registered as a clinic yet. Register below.',
-  Pending:
-    'Registered and awaiting verification. An administrator must verify this clinic before it can list services or receive vouchers.',
-  Active: 'This clinic is verified and can receive vouchers.',
-  Suspended:
-    'This clinic is suspended. It cannot list services, receive new vouchers or claim funded ones. Contact the administrator.',
-};
-
-/** `YYYY-MM` as a localised short month and year, read in UTC. */
-function monthLabel(month: string, locale: string): string {
-  const [year, monthNumber] = month.split('-').map(Number);
-  const tag = locale === 'fr' ? 'fr-FR' : locale === 'sw' ? 'sw-KE' : 'en-GB';
-  return new Intl.DateTimeFormat(tag, {
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(Date.UTC(year, monthNumber - 1, 1)));
-}
-
-/**
- * Clinic desk.
- *
- * A clinic self-registers here and is Pending until an administrator
- * activates it. Only then can it list services or receive vouchers.
- *
- * Uses SWR caching (#63) and live updates via SSE with polling fallback (#64).
- */
 export default function ClinicDeskPage() {
   const router = useRouter();
   const { address, signTransaction, connect } = useWallet();
@@ -339,22 +281,28 @@ export default function ClinicDeskPage() {
           <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
             {d.standing === null ? d.t('clinic.checking') : STANDING_TEXT[d.standing]}
           </p>
-          {standing !== null && standing !== 'Unregistered' && capacity !== undefined && (
-            <p
-              className={`mt-1 text-sm font-medium ${
-                full ? 'text-[var(--color-danger)]' : 'text-emerald-700'
-              }`}
-            >
-              {full
-                ? t('clinic.capacityFull')
-                : capacity === 0
-                  ? t('clinic.capacityUnlimitedShort', { open: outstanding ?? 0 })
-                  : t('clinic.capacityOutstanding', {
-                      open: outstanding ?? 0,
-                      max: capacity,
-                    })}
-            </p>
-          )}
+          {d.standing !== null &&
+            d.standing !== 'Unregistered' &&
+            d.capacity !== undefined && (
+              <p
+                className={`mt-1 text-sm font-medium ${
+                  d.full
+                    ? 'text-[var(--color-danger)]'
+                    : 'text-[var(--color-brand)]'
+                }`}
+              >
+                {d.full
+                  ? d.t('clinic.capacityFull')
+                  : d.capacity === 0
+                    ? d.t('clinic.capacityUnlimitedShort', {
+                        open: d.outstanding ?? 0,
+                      })
+                    : d.t('clinic.capacityOutstanding', {
+                        open: d.outstanding ?? 0,
+                        max: d.capacity,
+                      })}
+              </p>
+            )}
         </div>
         <div>
           <Button
@@ -383,15 +331,56 @@ export default function ClinicDeskPage() {
         </div>
       </div>
 
-      <QrScannerModal
-        open={d.scannerOpen}
-        onClose={() => d.setScannerOpen(false)}
-        onScan={(voucherId) => {
-          d.setScannerOpen(false);
-          d.router.push(`/vouchers/${voucherId}`);
-        }}
-      />
+      {d.scannerOpen && (
+        <WidgetBoundary label="The scanner">
+          <QrScannerModal
+            open={d.scannerOpen}
+            onClose={() => d.setScannerOpen(false)}
+            onScan={(voucherId, presenceSecret) => {
+              d.setScannerOpen(false);
+              // The code stays in memory; it is never put in a URL or stored.
+              if (presenceSecret) {
+                saveScannedPresenceCode(voucherId, presenceSecret);
+              }
+              d.router.push(`/vouchers/${voucherId}`);
+            }}
+          />
+        </WidgetBoundary>
+      )}
 
+      <div role="group" aria-label={d.t('clinic.tabs.label')} className="flex flex-wrap gap-2">
+        {CLINIC_TABS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={tab === item.id}
+            onClick={() => setTab(item.id)}
+            className={`inline-flex max-sm:min-h-11 items-center rounded-full border px-4 py-1.5 text-sm font-medium transition ${
+              tab === item.id
+                ? 'border-transparent bg-[var(--color-brand)] text-[var(--color-brand-text)]'
+                : 'border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink-soft)] hover:bg-[var(--color-canvas)] hover:text-[var(--color-ink)]'
+            }`}
+          >
+            {d.t(item.labelKey)}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'analytics' && (
+        <ClinicAnalyticsSection
+          vouchers={d.earningsVouchers}
+          receipts={d.earningsReceipts}
+          now={d.now}
+          t={d.t}
+        />
+      )}
+
+      {tab === 'documents' && (
+        <ClinicDocumentsSection clinicAddress={d.address} t={d.t} />
+      )}
+
+      {tab === 'desk' && (
+        <>
       {d.standing !== null && (d.standing === 'Unregistered' || d.provider !== null) && (
         <ClinicChecklist
           status={d.standing}
@@ -399,425 +388,138 @@ export default function ClinicDeskPage() {
           vouchers={d.earningsVouchers}
         />
       )}
-
-      {standing !== null &&
-        (standing === 'Unregistered' || provider !== null) && (
-          <ClinicChecklist
-            status={standing}
-            services={provider?.services ?? []}
-            vouchers={earningsVouchers}
-          />
-        )}
       <RecentVouchers />
       <OfflineClaimQueue />
 
       {d.standing !== null && d.standing !== 'Unregistered' && (
-        <section
-          aria-labelledby="clinic-daily-summary"
-          className="clinic-daily-summary space-y-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--color-line)] pb-4">
-            <div>
-              <h2 id="clinic-daily-summary" className="text-lg font-semibold">
-                {d.t('clinic.dailySummary')}
-              </h2>
-              <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
-                {d.t('clinic.dailySummaryNote')}
-              </p>
-              <p className="mt-1 text-xs text-[var(--color-ink-soft)]">
-                {d.t('clinic.dailyTimeZone', { timeZone: d.timeZone ?? '—' })}
-              </p>
-            </div>
-            <Button
-              variant="ghost"
-              onClick={() => window.print()}
-              disabled={!d.dailyEarnings || d.receiptsLoading || d.loadingEarnings}
-              className="print:hidden"
-            >
-              {d.t('clinic.dailyPrint')}
-            </Button>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2 print:grid-cols-2">
-            {[
-              ['dailyClaimed', d.dailyEarnings?.claimedCount],
-              ['dailyAttested', d.dailyEarnings?.attestedCount],
-              ['dailySettled', d.dailyEarnings?.settledCount],
-              [
-                'dailyReceived',
-                d.dailyEarnings ? `$${d.formatUsdc(d.dailyEarnings.netReceived, d.locale)}` : undefined,
-              ],
-            ].map(([label, value]) => (
-              <div
-                key={label}
-                className="rounded-xl border border-[var(--color-line)] p-4 print:break-inside-avoid"
-              >
-                <div className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-                  {d.t(`clinic.${label}`)}
-                </div>
-                <div className="mt-1 text-2xl font-bold tabular-nums">
-                  {d.loadingEarnings || d.receiptsLoading || !d.timeZone ? (
-                    '—'
-                  ) : d.earningsError || d.receiptsError ? (
-                    '—'
-                  ) : (
-                    value
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-          {(d.earningsError || d.receiptsError) && (
-            <p className="text-sm text-[var(--color-ink-soft)]">
-              {d.t('clinic.earningsUnavailable')}
-            </p>
-          )}
-          {d.timeZone && (
-            <p className="text-xs text-[var(--color-ink-soft)]">
-              {new Intl.DateTimeFormat(
-                d.locale === 'fr' ? 'fr-FR' : d.locale === 'sw' ? 'sw-KE' : 'en-GB',
-                { dateStyle: 'long', timeZone: d.timeZone },
-              ).format(new Date(d.now))}
-            </p>
-          )}
-        </section>
+        <ClinicDailySummarySection
+          dailyEarnings={d.dailyEarnings}
+          earningsLoading={d.loadingEarnings}
+          receiptsLoading={d.receiptsLoading}
+          earningsError={d.earningsError}
+          receiptsError={d.receiptsError}
+          now={d.now}
+          timeZone={d.timeZone}
+          locale={d.locale}
+          t={d.t}
+        />
       )}
 
-      {standing !== null && standing !== 'Unregistered' && (
-        <section aria-labelledby="clinic-earnings" className="space-y-5">
-          <div>
-            <h2 id="clinic-earnings" className="text-lg font-semibold">
-              {t('clinic.earnings')}
-            </h2>
-            <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
-              {t('clinic.earningsNote')}
-            </p>
-          </div>
-
-          {(statsError || earningsError) && (
-            <p className="text-sm text-[var(--color-ink-soft)]">
-              {t('clinic.earningsUnavailable')}
-            </p>
-          )}
-
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div role="group" aria-label={t('clinic.earningsSettled')}>
-              <Card className="h-full p-4">
-                <div className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-                  {t('clinic.earningsSettled')}
-                </div>
-                <div className="mt-1 text-2xl font-bold">
-                  {clinicStats
-                    ? `$${formatUsdc(clinicStats.settledValue, locale)}`
-                    : earningsReady
-                      ? `$${formatUsdc(earnings.settled, locale)}`
-                      : '—'}
-                </div>
-                <div className="mt-0.5 text-xs text-[var(--color-ink-soft)]">
-                  {earningsLoading ? (
-                    <Skeleton className="mt-1 h-3 w-28" />
-                  ) : (
-                    t('clinic.earningsSettledDetail', {
-                      count: clinicStats?.settledVouchers ?? earnings.settledCount,
-                      net: earningsReady
-                        ? `$${formatUsdc(earnings.netReceived, locale)}`
-                        : '—',
-                    })
-                  )}
-                </div>
-              </Card>
-            </div>
-
-            <div role="group" aria-label={t('clinic.earningsPending')}>
-              <Card className="h-full p-4">
-                <div className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-                  {t('clinic.earningsPending')}
-                </div>
-                <div className="mt-1 text-2xl font-bold">
-                  {earningsReady ? `$${formatUsdc(earnings.pending, locale)}` : '—'}
-                </div>
-                <div className="mt-0.5 text-xs text-[var(--color-ink-soft)]">
-                  {earningsLoading ? (
-                    <Skeleton className="mt-1 h-3 w-28" />
-                  ) : earningsReady ? (
-                    t('clinic.earningsPendingDetail', {
-                      count: earnings.pendingCount,
-                    })
-                  ) : (
-                    t('clinic.earningsUnavailable')
-                  )}
-                </div>
-              </Card>
-            </div>
-
-            <div role="group" aria-label={t('clinic.earningsFees')}>
-              <Card className="h-full p-4">
-                <div className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-                  {t('clinic.earningsFees')}
-                </div>
-                <div className="mt-1 text-2xl font-bold">
-                  {earningsReady ? `$${formatUsdc(earnings.fees, locale)}` : '—'}
-                </div>
-                <div className="mt-0.5 text-xs text-[var(--color-ink-soft)]">
-                  {t('clinic.earningsFeesDetail')}
-                </div>
-              </Card>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <div>
-              <h3 className="text-base font-semibold">{t('clinic.earningsMonthly')}</h3>
-              <p className="mt-0.5 text-xs text-[var(--color-ink-soft)]">
-                {t('clinic.earningsMonthlyNote')}
-              </p>
-            </div>
-
-            <Card className="p-4">
-              {earningsLoading ? (
-                <div className="space-y-4 py-2">
-                  <SkeletonRow />
-                  <SkeletonRow />
-                </div>
-              ) : earningsError ? (
-                <p className="text-sm text-[var(--color-ink-soft)]">
-                  {t('clinic.earningsUnavailable')}
-                </p>
-              ) : months.length === 0 ? (
-                <Empty>{t('clinic.earningsEmpty')}</Empty>
-              ) : (
-                <table className="block w-full text-start text-sm sm:table">
-                  <caption className="sr-only">{t('clinic.earningsMonthly')}</caption>
-                  <thead className="hidden sm:table-header-group">
-                    <tr className="border-b border-[var(--color-line)] text-xs text-[var(--color-ink-soft)]">
-                      <th scope="col" className="pb-2 font-medium">
-                        {t('clinic.earningsMonth')}
-                      </th>
-                      <th scope="col" className="pb-2 text-end font-medium">
-                        {t('clinic.earningsSettled')}
-                      </th>
-                      <th scope="col" className="pb-2 text-end font-medium">
-                        {t('clinic.earningsPending')}
-                      </th>
-                      <th scope="col" className="pb-2 text-end font-medium">
-                        {t('clinic.earningsFees')}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="block divide-y divide-[var(--color-line)] sm:table-row-group">
-                    {months.map((month) => (
-                      <tr
-                        key={month.month}
-                        className="grid grid-cols-3 gap-x-3 gap-y-1 py-3 sm:table-row sm:py-0"
-                      >
-                        <th
-                          scope="row"
-                          className="col-span-3 text-start font-medium sm:table-cell sm:py-2.5"
-                        >
-                          {monthLabel(month.month, locale)}
-                        </th>
-                        <td className="sm:table-cell sm:py-2.5 sm:text-end">
-                          <span className="block text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] sm:hidden">
-                            {t('clinic.earningsSettled')}
-                          </span>
-                          <span className="mono">${formatUsdc(month.settled, locale)}</span>
-                        </td>
-                        <td className="sm:table-cell sm:py-2.5 sm:text-end">
-                          <span className="block text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] sm:hidden">
-                            {t('clinic.earningsPending')}
-                          </span>
-                          <span className="mono">${formatUsdc(month.pending, locale)}</span>
-                        </td>
-                        <td className="sm:table-cell sm:py-2.5 sm:text-end">
-                          <span className="block text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] sm:hidden">
-                            {t('clinic.earningsFees')}
-                          </span>
-                          <span className="mono">${formatUsdc(month.fees, locale)}</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                  <tfoot className="block border-t border-[var(--color-line)] font-medium sm:table-footer-group">
-                    <tr className="grid grid-cols-3 gap-x-3 gap-y-1 pt-3 sm:table-row sm:pt-0">
-                      <th scope="row" className="col-span-3 text-start sm:table-cell sm:py-2.5">
-                        {t('clinic.earningsTotal')}
-                      </th>
-                      <td className="sm:table-cell sm:py-2.5 sm:text-end">
-                        <span className="block text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] sm:hidden">
-                          {t('clinic.earningsSettled')}
-                        </span>
-                        <span className="mono">${formatUsdc(earnings.settled, locale)}</span>
-                      </td>
-                      <td className="sm:table-cell sm:py-2.5 sm:text-end">
-                        <span className="block text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] sm:hidden">
-                          {t('clinic.earningsPending')}
-                        </span>
-                        <span className="mono">${formatUsdc(earnings.pending, locale)}</span>
-                      </td>
-                      <td className="sm:table-cell sm:py-2.5 sm:text-end">
-                        <span className="block text-[10px] uppercase tracking-wide text-[var(--color-ink-soft)] sm:hidden">
-                          {t('clinic.earningsFees')}
-                        </span>
-                        <span className="mono">${formatUsdc(earnings.fees, locale)}</span>
-                      </td>
-                    </tr>
-                  </tfoot>
-                </table>
-              )}
-            </Card>
-          </div>
-        </section>
-      )}
-
-      {standing === 'Unregistered' && (
-        <Card className="space-y-3 p-5">
-          <h2 className="font-medium">{t('clinic.registerTitle')}</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t('clinic.clinicName')}
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-            />
-            <input
-              value={country}
-              onChange={(e) => setCountry(e.target.value.toUpperCase().slice(0, 2))}
-              placeholder={t('clinic.countryCode')}
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-            />
-          </div>
-          <Button
-            disabled={busy || !name || country.length !== 2}
-            onClick={() =>
-              void submit(() =>
-                registry.registerProvider(address, name, country, signTransaction),
-              )
-            }
-          >
-            {busy ? t('common.confirming') : t('clinic.register')}
-          </Button>
-        </Card>
-      )}
-
-      {standing === 'Active' && (
-        <Card className="p-5">
-          <h2 className="font-medium">{t('clinic.services')}</h2>
-          {services.length === 0 ? (
-            <p className="mt-2 text-sm text-[var(--color-ink-soft)]">
-              {t('clinic.noServices')}
-            </p>
-          ) : (
-            <ul className="mt-3 divide-y divide-[var(--color-line)]">
-              {services.map((s) => (
-                <li
-                  key={s.code}
-                  className="flex flex-wrap items-center justify-between gap-3 py-3"
-                >
-                  <div>
-                    <div className="text-sm font-medium">{s.label}</div>
-                    <div className="text-xs text-[var(--color-ink-soft)]">
-                      {t('clinic.code', { code: s.code })} · <span className="mono">${formatUsdc(s.price, locale)}</span>
-                    </div>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button variant="ghost" disabled={busy} onClick={() => edit(s)}>
-                      {t('clinic.edit')}
-                    </Button>
-                    {confirmRemove === s.code ? (
-                      <>
-                        <Button
-                          variant="danger"
-                          disabled={busy}
-                          onClick={() =>
-                            void submit(() =>
-                              registry.removeService(address, s.code, signTransaction),
-                            )
-                          }
-                        >
-                          {busy ? t('common.confirming') : t('clinic.confirmDelist')}
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          disabled={busy}
-                          onClick={() => setConfirmRemove(null)}
-                        >
-                          {t('common.cancel')}
-                        </Button>
-                      </>
-                    ) : (
-                      <Button
-                        variant="ghost"
-                        disabled={busy}
-                        onClick={() => setConfirmRemove(s.code)}
-                      >
-                        {t('clinic.delist')}
-                      </Button>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          {confirmRemove !== null && (
-            <p className="mt-2 text-xs text-[var(--color-ink-soft)]">
-              {t('clinic.delistNote')}
-            </p>
-          )}
-        </Card>
-      )}
-
-      {standing === 'Active' && (
-        <Card className="space-y-3 p-5">
-          <h2 className="font-medium">
-            {editing ? t('clinic.updateService', { code }) : t('clinic.listService')}
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <input
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-              placeholder={t('clinic.codePlaceholder')}
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-            />
-            <input
-              value={label}
-              onChange={(e) => setLabel(e.target.value)}
-              placeholder={t('clinic.labelPlaceholder')}
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm sm:col-span-2"
-            />
-          </div>
-          <input
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            placeholder={t('clinic.pricePlaceholder')}
-            className="mono w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
+      {d.standing !== null && d.standing !== 'Unregistered' && (
+        <div className="space-y-3">
+          <ClinicEarningsSection
+            clinicStats={d.stats}
+            earnings={d.earnings}
+            earningsReady={!d.loadingEarnings && d.earnings !== null}
+            earningsLoading={d.loadingEarnings}
+            statsError={d.statsError}
+            earningsError={d.earningsError}
+            months={d.months}
+            locale={d.locale}
+            t={d.t}
           />
-          <p className="text-xs text-[var(--color-ink-soft)]">
-            {t('clinic.serviceNote')}
-          </p>
-          <Button
-            disabled={busy || !code || !label || !price}
-            onClick={() =>
-              void submit(() =>
-                registry.upsertService(
-                  address,
-                  Number(code),
-                  label,
-                  toBaseUnits(price),
-                  signTransaction,
-                ),
-              )
-            }
-          >
-            {busy ? t('common.confirming') : editing ? t('clinic.updateService', { code }) : t('clinic.listService')}
-          </Button>
-        </Card>
+          <Link href="/clinic/earnings" className="inline-block text-sm underline">
+            {d.t('earningsPage.viewHistory')}
+          </Link>
+        </div>
       )}
 
-      {standing === 'Active' && provider?.country && (
+      {d.standing === 'Unregistered' && (
+        <ClinicRegistrationSection
+          name={d.name}
+          setName={d.setName}
+          country={d.country}
+          setCountry={d.setCountry}
+          submitting={d.busy}
+          registerClinic={() =>
+            void d.submit(() =>
+              registry.registerProvider(d.address!, d.name, d.country, d.signTransaction!),
+            )
+          }
+          t={d.t}
+        />
+      )}
+
+      {d.standing === 'Active' && (
+        <ClinicServiceManagerSection
+          services={d.provider?.services ?? []}
+          editingCode={d.editingCode}
+          code={d.code}
+          setCode={d.setCode}
+          label={d.label}
+          setLabel={d.setLabel}
+          price={d.price}
+          setPrice={d.setPrice}
+          submitting={d.busy}
+          saveService={() =>
+            void d.submit(async () => {
+              const res = await registry.upsertService(
+                d.address!,
+                Number(d.code),
+                d.label,
+                toBaseUnits(d.price),
+                d.signTransaction!,
+              );
+              d.resetServiceForm();
+              return res;
+            })
+          }
+          removeService={(serviceCode) =>
+            void d.submit(() =>
+              registry.removeService(d.address!, serviceCode, d.signTransaction!),
+            )
+          }
+          edit={d.edit}
+          resetServiceForm={d.resetServiceForm}
+          locale={d.locale}
+          t={d.t}
+        />
+      )}
+
+      {d.standing === 'Active' && (
+        <ClinicCapacitySection
+          capacity={d.capacity}
+          submitting={d.busy}
+          onSave={(maxOutstanding) =>
+            void d.submit(() =>
+              registry.setCapacity(
+                d.address!,
+                maxOutstanding,
+                d.signTransaction!,
+              ),
+            )
+          }
+          t={d.t}
+        />
+      )}
+
+      {d.standing === 'Active' && (
+        <ClinicPriceScheduleSection
+          services={(d.provider?.services ?? []).filter(
+            (service) => service.active !== false,
+          )}
+          now={d.now}
+          submitting={d.busy}
+          onSchedule={(code, price, effectiveAt) =>
+            void d.submit(() =>
+              registry.scheduleServicePrice(
+                d.address!,
+                code,
+                price,
+                effectiveAt,
+                d.signTransaction!,
+              ),
+            )
+          }
+          t={d.t}
+        />
+      )}
+
+      {d.standing === 'Active' && d.provider?.country && (
         <Sep24Cashout
-          account={address}
-          country={provider.country}
-          signTransaction={signTransaction}
+          account={d.address}
+          country={d.provider.country}
+          signTransaction={d.signTransaction!}
         />
       )}
 

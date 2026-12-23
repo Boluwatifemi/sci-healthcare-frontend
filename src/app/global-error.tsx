@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 import { ErrorReporter } from '@/components/ErrorReporter';
 import { Button, Card } from '@/components/ui';
 
+import { isChunkLoadError } from '@/lib/chunk-error';
+
 import './globals.css';
 
 /**
@@ -39,7 +41,15 @@ export default function GlobalError({
               without your wallet&apos;s approval, so nothing was submitted by
               this error.
             </p>
-            <Button onClick={() => reset()}>Try again</Button>
+            {/* A failed download is remembered, so only a reload can fix it
+                (#511). */}
+            {isChunkLoadError(error) ? (
+              <Button onClick={() => window.location.reload()}>
+                Reload the page
+              </Button>
+            ) : (
+              <Button onClick={() => reset()}>Try again</Button>
+            )}
           </Card>
         </main>
       </body>

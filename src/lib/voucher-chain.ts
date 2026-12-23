@@ -32,7 +32,7 @@ const STATUS_MAP: Record<number, VoucherStatus> = {
 export function parseChainVoucherStatus(status: number | string): VoucherStatus {
   if (typeof status === 'string') {
     if (status in STATUS_MAP) {
-      return STATUS_MAP[Number(status)];
+      return STATUS_MAP[Number(status)] ?? 'Funded';
     }
     return status as VoucherStatus;
   }

@@ -1,4 +1,16 @@
 {
+  "clinicCompare": {
+    "title": "Clinic comparison",
+    "pin": "Pin to compare",
+    "pinned": "Pinned",
+    "pinName": "Compare {name}",
+    "unpin": "Unpin",
+    "unpinName": "Stop comparing {name}",
+    "clinic": "Clinic",
+    "country": "Country",
+    "distance": "Distance from {name}",
+    "notOffered": "Not offered"
+  },
   "components": {
     "connectButton": {
       "connecting": "Connecting…",
@@ -21,23 +33,45 @@
       "disconnect": "Disconnect wallet"
     },
     "toast": {
+      "copied": "Copied to clipboard",
+      "copyFailed": "Could not copy to the clipboard",
+      "saved": "Saved",
       "notifications": "Notifications",
       "dismiss": "Dismiss notification"
     },
     "commandPalette": {
-      "title": "Go to",
-      "search": "Search clinics, pages, or voucher number",
-      "results": "Navigation results",
-      "noResults": "No matching destinations",
+      "title": "Search",
+      "search": "Search clinics, services and your vouchers",
+      "results": "Search results",
+      "noResults": "Nothing matches",
       "resultCount": {
         "one": "{count} result",
         "other": "{count} results"
       },
       "openVoucher": "Open voucher #{id}",
-      "openVoucherDescription": "Go to voucher number",
+      "openVoucherDescription": "Open any voucher by its number",
       "clinicCountry": "{country} clinic",
+      "groups": {
+        "vouchers": "Your vouchers",
+        "clinics": "Clinics",
+        "services": "Services",
+        "pages": "Pages"
+      },
+      "serviceSummary": {
+        "one": "From {price} at {count} clinic",
+        "other": "From {price} at {count} clinics"
+      },
+      "more": {
+        "one": "{count} more. Keep typing to narrow it down.",
+        "other": "{count} more. Keep typing to narrow it down."
+      },
+      "loading": "Loading…",
+      "sourceFailed": "Some results could not be loaded, so this list may be incomplete.",
+      "connectHint": "Connect a wallet to search your vouchers too.",
+      "partialVouchers": "Not all of your vouchers are searched here. Type a full voucher number to open any other.",
       "pages": {
         "clinics": "Browse verified clinics",
+        "services": "Compare care by service",
         "howItWorks": "Learn about care vouchers",
         "myVouchers": "View funded vouchers",
         "clinicDesk": "Manage a clinic",
@@ -164,6 +198,12 @@
       "closeDialog": "Close dialog",
       "moreInformation": "More information"
     },
+    "multiStep": {
+      "progress": "Step {current} of {total}",
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit"
+    },
     "shareReceipt": {
       "action": "Share receipt",
       "label": "Share the care receipt for voucher #{id}",
@@ -252,18 +292,49 @@
     "escrowSolvencyMismatch": "The contract's books do not match its balance: {escrow} is recorded as open escrow but the contract holds {balance}. Do not rely on the indexed totals until this is understood.",
     "escrowIndexerMismatch": "The chain and the indexer disagree about open escrow: the contract says {chain}, the indexer says {indexed}."
   },
+  "resilience": {
+    "noScript": "JavaScript is turned off, so clinics, vouchers and wallets cannot load. You can still read How it works, the FAQ and Privacy. Turn JavaScript on to do the rest.",
+    "bootFailed": "The app did not start, so buttons on this page will not work. Check your connection or update your browser.",
+    "reload": "Reload the page",
+    "chunkTitle": "This page did not finish downloading",
+    "chunkBody": "The connection dropped, or the app was updated while it was open. Reload the page to continue."
+  },
   "wallet": {
+    "connectDeclined": "Your wallet declined the connection, so nothing was shared. Press Connect wallet to try again.",
     "restoreFootprintConfirm": "Some archived contract data must be restored before this transaction can run. You will be asked to sign two transactions: restore the data (estimated network fee: {restoreFee} XLM), then complete your transaction (estimated network fee: {transactionFee} XLM). Estimated total network fees: {totalFee} XLM. Continue?",
     "restoreFootprintCancelled": "Restore cancelled. No transaction was submitted.",
     "restoreRequired": "This transaction needs archived contract data restored. Use the connected wallet to continue.",
     "restoreStillRequired": "The contract still requires archived data after restoration. Nothing else was submitted. Please try again later.",
     "restorePreparationError": "Could not prepare the archived-data restore transaction: {error}",
-    "restoreRejected": "The archived-data restore transaction was rejected: {error}"
+    "restoreRejected": "The archived-data restore transaction was rejected: {error}",
+    "connect": "Connect wallet",
+    "checking": "Checking for a wallet…",
+    "noWalletTitle": "No Stellar wallet found",
+    "noWalletBody": "This browser does not have a Stellar wallet installed. You need one to sign transactions — nothing can be funded without it.",
+    "recommendedDesktop": "On a computer, install Freighter, a browser extension.",
+    "recommendedMobile": "On a phone, install LOBSTR, a Stellar wallet app.",
+    "installWallet": "Install {wallet}",
+    "passkey": "Create a passkey wallet",
+    "passkeyNote": "No install and no app: this browser signs with a passkey (Face ID, Touch ID or your device PIN).",
+    "allWallets": "See all wallet options"
   },
   "footer": {
     "testnetDisclaimer": "Testnet deployment. No real funds, and no patient health information is stored on chain — vouchers reference a service category and an opaque beneficiary reference only.",
     "mainnetDisclaimer": "No patient health information is stored on chain — vouchers reference a service category and an opaque beneficiary reference only.",
     "build": "Build {commit}"
+  },
+  "receiptView": {
+    "title": "Care receipt",
+    "voucher": "Voucher",
+    "clinic": "Clinic",
+    "service": "Service",
+    "amount": "Amount paid",
+    "settled": "Settled on",
+    "print": "Print",
+    "pdf": "Download PDF",
+    "back": "Back to the voucher",
+    "notSettled": "This voucher has no receipt yet. A receipt is issued when the clinic is paid.",
+    "view": "View receipt"
   },
   "scanner": {
     "title": "Scan patient voucher QR",
@@ -483,7 +554,62 @@
         "waitingDisputeWindow": "Care is confirmed. The payment releases once the dispute window closes.",
         "disputed": "A dispute is open, so the payment is frozen until an administrator resolves it.",
         "releasePayment": "A confirmed voucher is ready below. Release the payment to receive the money."
+      },
+      "Claimed": {
+        "funder": "The clinic has confirmed care was provided and is awaiting review.",
+        "clinic": "Claim submitted. Awaiting attestation by a trusted reviewer.",
+        "patient": "Care has been received at the clinic and is being processed."
+      },
+      "Attested": {
+        "funder": "Care was verified by an independent reviewer and is ready to settle.",
+        "clinic": "Service verified. Funds can now be released to the clinic.",
+        "patient": "Care has been verified and completed."
+      },
+      "Settled": {
+        "funder": "Payment has been released to the clinic.",
+        "clinic": "Payment has been released to your wallet.",
+        "patient": "Care completed and payment settled."
+      },
+      "Disputed": {
+        "funder": "A dispute has been opened and payment is paused pending resolution.",
+        "clinic": "A dispute was opened for this voucher. Payment is on hold pending resolution.",
+        "patient": "This voucher has an open inquiry and is paused."
+      },
+      "Refunded": {
+        "funder": "Escrowed funds have been returned to your wallet.",
+        "clinic": "This voucher was cancelled or refunded to the funder.",
+        "patient": "This voucher was cancelled or refunded."
       }
+    },
+    "openInMaps": "Open in maps",
+    "openInOpenStreetMap": "Open in OpenStreetMap",
+    "capacity": "Voucher capacity",
+    "capacityNote": "How many funded vouchers the clinic can have open at once. Funders are stopped once this many are outstanding.",
+    "capacityPlaceholder": "Number of open vouchers",
+    "capacityUnlimited": "0 means no limit",
+    "capacitySave": "Save capacity",
+    "capacityAccepting": "Accepting vouchers",
+    "capacityFull": "Full — not accepting new vouchers",
+    "capacityFullFunders": "This clinic is full. It cannot accept a new voucher until some of its open vouchers settle or refund.",
+    "capacityOutstanding": "{open} of {max} open vouchers",
+    "capacityUnlimitedShort": "{open} open vouchers · no limit",
+    "priceSchedule": "Schedule a price change",
+    "priceScheduleNote": "A new price must be announced at least 24 hours ahead. Until then funders see the current price.",
+    "priceScheduleService": "Service",
+    "priceSchedulePrice": "New price (USDC)",
+    "priceScheduleWhen": "Takes effect",
+    "priceScheduleSubmit": "Schedule price",
+    "priceScheduled": "Price changes to {price} on {date}",
+    "priceScheduledShort": "Upcoming price",
+    "priceNoticeError": "Choose a time at least 24 hours from now.",
+    "requirePresence": "Require a code at the clinic",
+    "requirePresenceNote": "The patient brings a code in their voucher pass. The clinic cannot claim without it. The code stays in this browser and never reaches the API.",
+    "requirePresenceReview": "Presence code required",
+    "tabs": {
+      "label": "Clinic desk sections",
+      "desk": "Desk",
+      "analytics": "Analytics",
+      "documents": "Documents"
     }
   },
   "admin": {
@@ -542,99 +668,12 @@
     "presenceCode": "Patient presence code",
     "presenceCodeNote": "This voucher needs the code the patient brought. It never leaves this device.",
     "presenceRequired": "Enter the code the patient brought before claiming.",
-    "presenceCodePlaceholder": "e.g. 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
-  },
-  "clinic": {
-    "title": "Clinic desk",
-    "checking": "Checking registration…",
-    "scanVoucherQr": "Scan voucher QR",
-    "openInMaps": "Open in maps",
-    "openInOpenStreetMap": "Open in OpenStreetMap",
-    "registerTitle": "Register this clinic",
-    "clinicName": "Clinic name",
-    "countryCode": "Country code (NG)",
-    "register": "Register",
-    "services": "Services",
-    "noServices": "No services listed yet. Funders can only pay for services you list.",
-    "code": "Code {code}",
-    "edit": "Edit",
-    "delist": "Delist",
-    "confirmDelist": "Confirm delist",
-    "delistNote": "Delisting stops new vouchers for this service. Vouchers already funded keep their agreed amount and settle normally.",
-    "updateService": "Update service {code}",
-    "listService": "List a service",
-    "codePlaceholder": "Code (101)",
-    "labelPlaceholder": "Outpatient consult",
-    "pricePlaceholder": "Price in USDC, e.g. 3.00",
-    "serviceNote": "Use a coarse service category, never a diagnosis. Codes are public. A new price applies to vouchers funded from now on.",
-    "incomingVouchers": "Incoming vouchers",
-    "noIncoming": "No vouchers for this clinic yet.",
-    "connectWallet": "Connect the clinic's wallet to manage this desk.",
-    "settleAll": "Settle all ({count})",
-    "settlingCount": "Settling {done}/{total}…",
-    "settlingVoucher": "Releasing payment for voucher #{id}…",
-    "settledOf": "{done} of {total} settled",
-    "settleAllProgress": "Settling due vouchers",
-    "settledSummary": "Payment released for",
-    "settleFailedSummary": "Not settled:",
-    "earnings": "Earnings",
-    "earningsNote": "Cash flow for this clinic: settled care, payouts still in flight, and the protocol fees paid.",
-    "earningsSettled": "Settled",
-    "earningsSettledDetail": "{count} vouchers · {net} net after fees",
-    "earningsPending": "Pending payout",
-    "earningsPendingDetail": "{count} claimed, attested or disputed, before fees",
-    "earningsFees": "Fees paid",
-    "earningsFeesDetail": "Protocol fee on settled care",
-    "earningsMonthly": "Monthly earnings",
-    "earningsMonthlyNote": "Grouped by the month each voucher was funded (UTC).",
-    "earningsMonth": "Month",
-    "earningsTotal": "Total",
-    "earningsEmpty": "No settled or pending earnings yet.",
-    "earningsUnavailable": "Earnings are temporarily unavailable. The rest of the desk still works.",
-    "filterByStatus": "Filter by status",
-    "allStatuses": "All",
-    "searchVoucherNumber": "Voucher number",
-    "searchVoucherPlaceholder": "e.g. 21 or #21",
-    "showingVouchers": "Showing {shown} of {total} vouchers",
-    "noMatchingVouchers": "No vouchers match this search.",
-    "clearFilters": "Clear filters",
-    "connectWallet": "Connect the clinic's wallet to manage this desk.",
-    "capacity": "Voucher capacity",
-    "capacityNote": "How many funded vouchers the clinic can have open at once. Funders are stopped once this many are outstanding.",
-    "capacityPlaceholder": "Number of open vouchers",
-    "capacityUnlimited": "0 means no limit",
-    "capacitySave": "Save capacity",
-    "capacityAccepting": "Accepting vouchers",
-    "capacityFull": "Full — not accepting new vouchers",
-    "capacityFullFunders": "This clinic is full. It cannot accept a new voucher until some of its open vouchers settle or refund.",
-    "capacityOutstanding": "{open} of {max} open vouchers",
-    "capacityUnlimitedShort": "{open} open vouchers · no limit",
-    "priceSchedule": "Schedule a price change",
-    "priceScheduleNote": "A new price must be announced at least 24 hours ahead. Until then funders see the current price.",
-    "priceScheduleService": "Service",
-    "priceSchedulePrice": "New price (USDC)",
-    "priceScheduleWhen": "Takes effect",
-    "priceScheduleSubmit": "Schedule price",
-    "priceScheduled": "Price changes to {price} on {date}",
-    "priceScheduledShort": "Upcoming price",
-    "priceNoticeError": "Choose a time at least 24 hours from now.",
-    "requirePresence": "Require a code at the clinic",
-    "requirePresenceNote": "The patient brings a code in their voucher pass. The clinic cannot claim without it. The code stays in this browser and never reaches the API.",
-    "requirePresenceReview": "Presence code required",
-    "checklist": {
-      "title": "Getting to your first payment",
-      "note": "Five steps from registering to money in the bank. Each step turns green as it is completed.",
-      "progress": "{done} of {total} done",
-      "done": "Done",
-      "next": "Next",
-      "later": "Not yet",
-      "allDone": "All five steps are complete. Settled payments appear in Earnings.",
-      "steps": {
-        "register": "Register the clinic",
-        "verification": "Wait for verification",
-        "service": "List a service",
-        "claim": "Claim a voucher",
-        "paid": "Get paid"
+    "presenceCodePlaceholder": "e.g. 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+    "statusExplanation": {
+      "Funded": {
+        "funder": "Payment is held safely in escrow until care is provided.",
+        "clinic": "Funds are reserved in escrow. Deliver care and submit a claim to receive payment.",
+        "patient": "Care is covered and waiting. Show this voucher at the clinic to receive care."
       },
       "Claimed": {
         "funder": "The clinic has confirmed care was provided and is awaiting review.",
@@ -661,7 +700,27 @@
         "clinic": "This voucher was cancelled or refunded to the funder.",
         "patient": "This voucher was cancelled or refunded."
       }
-    }
+    },
+    "redirect": {
+      "action": "Use at a different clinic",
+      "choose": "Choose a clinic",
+      "confirm": "Move voucher",
+      "confirmIntro": "{clinic} will receive {price} and the voucher keeps its escrow of {amount}. Check the clinic and price before signing.",
+      "empty": "No other clinic currently offers this service at or below {amount}.",
+      "intro": "Only active clinics that offer this service at or below {amount} are listed.",
+      "loading": "Finding clinics…",
+      "moving": "Moving…",
+      "option": "{clinic} · {price}",
+      "success": "Voucher moved to {clinic}.",
+      "title": "Move voucher #{id}"
+    },
+    "staffNote": "Staff note",
+    "staffNoteAdd": "Add note",
+    "staffNoteClear": "Clear note",
+    "staffNoteEdit": "Edit note",
+    "staffNoteNote": "Kept on this device only. Not shared or backed up.",
+    "staffNotePlaceholder": "Patient called, coming Tuesday",
+    "staffNoteSave": "Save note"
   },
   "sponsor": {
     "title": "Matching sponsors",
@@ -708,33 +767,6 @@
       "services": "Use whole service codes, without duplicates."
     }
   },
-  "scanner": {
-    "title": "Scan patient voucher QR",
-    "instructions": "Point the camera at the patient's voucher QR code to open it automatically.",
-    "requestingCamera": "Requesting camera…",
-    "cameraUnavailable": "Camera unavailable",
-    "manualPrompt": "Or enter voucher number manually",
-    "manualPlaceholder": "e.g. 42 or paste URL",
-    "open": "Open"
-  },
-  "wallet": {
-    "connect": "Connect wallet",
-    "checking": "Checking for a wallet…",
-    "noWalletTitle": "No Stellar wallet found",
-    "noWalletBody": "This browser does not have a Stellar wallet installed. You need one to sign transactions — nothing can be funded without it.",
-    "recommendedDesktop": "On a computer, install Freighter, a browser extension.",
-    "recommendedMobile": "On a phone, install LOBSTR, a Stellar wallet app.",
-    "installWallet": "Install {wallet}",
-    "passkey": "Create a passkey wallet",
-    "passkeyNote": "No install and no app: this browser signs with a passkey (Face ID, Touch ID or your device PIN).",
-    "allWallets": "See all wallet options"
-  },
-  "language": {
-    "en": "English",
-    "fr": "Français",
-    "sw": "Kiswahili",
-    "select": "Select language"
-  },
   "governance": {
     "title": "Contract governance",
     "description": "Who controls each contract, and how that changed. Funders can verify which addresses can resolve disputes and approve clinics.",
@@ -750,5 +782,193 @@
     "updatedAt": "Last indexed",
     "loadingError": "Could not load governance data. The indexer may be unavailable.",
     "contract": "Contract"
+  },
+  "localCurrency": {
+    "select": "Local currency estimate",
+    "off": "Local currency: off",
+    "estimate": "≈ {amount} est.",
+    "estimateRange": "≈ {min}–{max} est.",
+    "tooltip": "Estimate at the exchange rate of {date}. You pay and the clinic receives the USDC amount.",
+    "help": "Show an approximate local-currency amount next to USDC. USDC is still the amount charged."
+  },
+  "my": {
+    "exportSelected": "Download selected CSV",
+    "refundAll": "Refund all ({count})",
+    "refundFailedSummary": "Failed to refund {count} voucher(s):",
+    "refundProgress": "{current} of {total}",
+    "refundSelected": "Refund selected ({count})",
+    "refundedSummary": "Refunded {count} voucher(s) successfully:",
+    "refundingCount": "Refunding {current}/{total}…",
+    "refundingVoucher": "Refunding voucher #{id}…",
+    "selectAllVisible": "Select all on this page ({count})",
+    "selectVoucher": "Select voucher #{id}",
+    "selectedCount": "{count} selected",
+    "recommendations": {
+      "title": "Recommended for you",
+      "note": "Clinics and services to fund next, based on your past vouchers and the clinic directory.",
+      "reasonPastClinic": "You funded this clinic before",
+      "reasonPastService": "You funded this service before",
+      "reasonRegion": "In a country you have funded",
+      "reasonHighImpact": "High-impact opportunity",
+      "fund": "Fund this care"
+    }
+  },
+  "offlineQueue": {
+    "discard": "Discard",
+    "expired": "A queued claim expired before it could be submitted, so it was discarded. Nothing was sent to the clinic; claim the voucher again if the patient is still at the desk.",
+    "expiredTitle": "Queued claim discarded",
+    "failed": "Not submitted: {error}",
+    "note": "These claims were signed on this device and will be submitted automatically when the connection returns.",
+    "queuedStatus": "Queued",
+    "queuedToast": "Saved on this device. The claim will be submitted when the connection returns.",
+    "submitNow": "Submit now",
+    "submitting": "Submitting…",
+    "title": "Waiting to submit",
+    "validUntil": "Valid until {time}",
+    "voucher": "Voucher #{id}",
+    "failedStatus": "Failed",
+    "submittedStatus": "Submitted",
+    "submittedTitle": "Submitted this session",
+    "sync": {
+      "synced": "All claims submitted",
+      "waiting": "{count} waiting to submit",
+      "syncing": "Submitting…",
+      "offline": "Offline",
+      "attention": "{count} need attention"
+    }
+  },
+  "earningsPage": {
+    "title": "Earnings",
+    "viewHistory": "View payout history",
+    "backToDesk": "← Clinic desk",
+    "notRegistered": "Register this wallet as a clinic to see earnings.",
+    "payoutHistory": "Payout history",
+    "payoutsUnavailable": "Payout history could not be loaded.",
+    "noPayouts": "No payouts yet.",
+    "date": "Date",
+    "service": "Service",
+    "gross": "Gross",
+    "fee": "Fee",
+    "net": "Received",
+    "voucher": "Voucher"
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "analytics": {
+    "title": "Clinic analytics",
+    "note": "Patient flow, peak hours, service times and bottlenecks from this clinic's vouchers.",
+    "visits": "Vouchers",
+    "averageService": "Average service time",
+    "averageServiceNote": "From claim to attestation",
+    "peakHour": "Peak hour",
+    "peakHoursNote": "Patient arrivals by UTC hour",
+    "bottleneck": "Bottleneck",
+    "bottleneckShare": "{minutes} average · {share}% of total stage time",
+    "stalled": "{count} voucher(s) are waiting longer than expected in a stage.",
+    "patientFlow": "Patient flow over time",
+    "patientFlowNote": "Funded, claimed and settled care for the last 14 UTC days.",
+    "noData": "No voucher activity yet.",
+    "date": "Date",
+    "funded": "Funded",
+    "claimed": "Claimed",
+    "settled": "Settled",
+    "flow": "Flow",
+    "peakHours": "Peak hours",
+    "serviceTimes": "Average stage times",
+    "stageFundedToClaimed": "Funded to claimed",
+    "stageClaimedToAttested": "Claimed to attested (service)",
+    "stageAttestedToSettled": "Attested to settled (payout)",
+    "bottleneckNote": "The slowest stage is flagged to help the desk target delays."
+  },
+  "documents": {
+    "title": "Verification documents",
+    "note": "Upload and manage licences, certifications and verification evidence. File details are kept in this browser.",
+    "kind": "Document type",
+    "kinds": {
+      "licence": "Licence",
+      "certification": "Certification",
+      "verification": "Verification evidence"
+    },
+    "expiry": "Expiry date (optional)",
+    "chooseFile": "Choose file",
+    "maxSize": "{size} maximum per file. PDF, PNG, JPEG or WebP.",
+    "notes": "Notes (optional)",
+    "notesPlaceholder": "e.g. Health ministry licence 2026",
+    "upload": "Upload document",
+    "empty": "No documents uploaded yet.",
+    "uploaded": "Uploaded {date}",
+    "expires": "Expires {date}",
+    "expirySoon": "Expiring soon",
+    "remove": "Remove",
+    "errorFile": "Choose a file to upload.",
+    "errorName": "The file needs a name.",
+    "errorKind": "Choose a document type.",
+    "errorType": "Only PDF, PNG, JPEG and WebP files are allowed.",
+    "errorSize": "The file is empty.",
+    "errorTooLarge": "The file is larger than the 5 MB limit.",
+    "errorExpiry": "Enter a valid expiry date.",
+    "errorAddress": "Connect the clinic wallet first.",
+    "errorStorage": "The document could not be saved in this browser."
+  },
+  "feedback": {
+    "title": "Rate your visit",
+    "note": "Tell us about your experience at this clinic. Your feedback helps improve care.",
+    "rating": "Your rating",
+    "rate": "Rate {rating} out of 5",
+    "comment": "Comments (optional)",
+    "commentPlaceholder": "What went well? What could be better?",
+    "submit": "Send feedback",
+    "thanksTitle": "Thank you for your feedback",
+    "thanksNote": "You rated this visit {rating} out of 5.",
+    "errorVoucher": "This voucher is missing.",
+    "errorRating": "Choose a rating from 1 to 5.",
+    "errorComment": "Keep the comment under 500 characters.",
+    "errorStorage": "The feedback could not be saved in this browser."
+  },
+  "adminParams": {
+    "title": "Protocol parameters",
+    "note": "View and adjust fees, caps and timeouts. Preview every change before you confirm it.",
+    "preview": "Preview changes",
+    "reset": "Reset",
+    "defaults": "Restore defaults",
+    "noChanges": "No changes to apply.",
+    "previewTitle": "Preview of changes",
+    "parameter": "Parameter",
+    "current": "Current",
+    "proposed": "Proposed",
+    "confirmNote": "{count} parameter(s) will change.",
+    "localNote": "These values are reviewed locally in this browser. On-chain setters are applied by the protocol administrator.",
+    "confirm": "Confirm and save",
+    "cancel": "Cancel",
+    "saved": "Protocol parameters saved.",
+    "range": "Allowed: {min}–{max}",
+    "fields": {
+      "protocolFeeBps": "Protocol fee",
+      "attesterShareBps": "Attester share",
+      "maxOpenVouchers": "Max open vouchers per clinic",
+      "maxEscrowUsdc": "Max escrow per clinic",
+      "disputeWindowHours": "Dispute window",
+      "claimGraceHours": "Claim grace period",
+      "voucherExpiryDays": "Voucher expiry"
+    },
+    "units": {
+      "bps": "bps",
+      "count": "vouchers",
+      "usdc": "USDC",
+      "hours": "hours",
+      "days": "days"
+    },
+    "error": {
+      "protocolFeeBps": "Fee must be a whole number from 0 to 1000 basis points.",
+      "attesterShareBps": "Share must be a whole number from 0 to 1000 basis points.",
+      "maxOpenVouchers": "Enter a whole number from 0 to 100000 (0 means no cap).",
+      "maxEscrowUsdc": "Enter a whole number from 0 to 10000000 (0 means no cap).",
+      "disputeWindowHours": "Enter a whole number from 1 to 720 hours.",
+      "claimGraceHours": "Enter a whole number from 1 to 720 hours.",
+      "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
+      "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
+    }
   }
 }

@@ -1,4 +1,16 @@
 {
+  "clinicCompare": {
+    "title": "Comparaison des cliniques",
+    "pin": "Épingler pour comparer",
+    "pinned": "Épinglée",
+    "pinName": "Comparer {name}",
+    "unpin": "Retirer",
+    "unpinName": "Ne plus comparer {name}",
+    "clinic": "Clinique",
+    "country": "Pays",
+    "distance": "Distance depuis {name}",
+    "notOffered": "Non proposé"
+  },
   "components": {
     "connectButton": {
       "connecting": "Connexion…",
@@ -21,23 +33,45 @@
       "disconnect": "Déconnecter le portefeuille"
     },
     "toast": {
+      "copied": "Copié dans le presse-papiers",
+      "copyFailed": "Impossible de copier dans le presse-papiers",
+      "saved": "Enregistré",
       "notifications": "Notifications",
       "dismiss": "Fermer la notification"
     },
     "commandPalette": {
-      "title": "Aller à",
-      "search": "Rechercher des cliniques, des pages ou un numéro de bon",
-      "results": "Résultats de navigation",
-      "noResults": "Aucune destination correspondante",
+      "title": "Rechercher",
+      "search": "Rechercher des cliniques, des services et vos bons",
+      "results": "Résultats de la recherche",
+      "noResults": "Aucun résultat",
       "resultCount": {
         "one": "{count} résultat",
         "other": "{count} résultats"
       },
       "openVoucher": "Ouvrir le bon n° {id}",
-      "openVoucherDescription": "Aller au numéro de bon",
+      "openVoucherDescription": "Ouvrir n'importe quel bon par son numéro",
       "clinicCountry": "Clinique en {country}",
+      "groups": {
+        "vouchers": "Vos bons",
+        "clinics": "Cliniques",
+        "services": "Services",
+        "pages": "Pages"
+      },
+      "serviceSummary": {
+        "one": "À partir de {price} dans {count} clinique",
+        "other": "À partir de {price} dans {count} cliniques"
+      },
+      "more": {
+        "one": "{count} autre. Continuez à taper pour préciser.",
+        "other": "{count} autres. Continuez à taper pour préciser."
+      },
+      "loading": "Chargement…",
+      "sourceFailed": "Certains résultats n'ont pas pu être chargés : la liste est peut-être incomplète.",
+      "connectHint": "Connectez un portefeuille pour rechercher aussi dans vos bons.",
+      "partialVouchers": "Tous vos bons ne sont pas recherchés ici. Tapez un numéro complet pour en ouvrir un autre.",
       "pages": {
         "clinics": "Parcourir les cliniques vérifiées",
+        "services": "Comparer les soins par service",
         "howItWorks": "Découvrir les bons de soins",
         "myVouchers": "Voir les bons financés",
         "clinicDesk": "Gérer une clinique",
@@ -164,6 +198,12 @@
       "closeDialog": "Fermer la boîte de dialogue",
       "moreInformation": "Plus d'informations"
     },
+    "multiStep": {
+      "progress": "Étape {current} sur {total}",
+      "back": "Retour",
+      "next": "Suivant",
+      "submit": "Envoyer"
+    },
     "shareReceipt": {
       "action": "Partager le reçu",
       "label": "Partager le reçu de soins du bon #{id}",
@@ -235,8 +275,8 @@
     "en": "English",
     "fr": "Français",
     "sw": "Kiswahili",
-    "yo": "Yorùbá",
-    "select": "Choisir la langue"
+    "select": "Choisir la langue",
+    "yo": "Yorùbá"
   },
   "stats": {
     "downloadDaily": "Télécharger le CSV quotidien",
@@ -252,7 +292,25 @@
     "escrowSolvencyMismatch": "La comptabilité du contrat ne correspond pas à son solde : {escrow} est enregistré comme séquestre ouvert alors que le contrat détient {balance}. Ne vous fiez pas aux totaux indexés tant que ce point n'est pas compris.",
     "escrowIndexerMismatch": "La chaîne et l'indexeur ne sont pas d'accord sur le séquestre ouvert : le contrat indique {chain}, l'indexeur indique {indexed}."
   },
+  "resilience": {
+    "noScript": "JavaScript est désactivé : les cliniques, les bons et les portefeuilles ne peuvent pas se charger. Vous pouvez toujours lire Comment ça marche, la FAQ et la page Confidentialité. Activez JavaScript pour le reste.",
+    "bootFailed": "L'application n'a pas démarré : les boutons de cette page ne fonctionneront pas. Vérifiez votre connexion ou mettez à jour votre navigateur.",
+    "reload": "Recharger la page",
+    "chunkTitle": "Cette page n'a pas fini de se télécharger",
+    "chunkBody": "La connexion a été coupée, ou l'application a été mise à jour pendant qu'elle était ouverte. Rechargez la page pour continuer."
+  },
   "wallet": {
+    "connectDeclined": "Votre portefeuille a refusé la connexion : rien n'a été partagé. Appuyez sur Connecter le portefeuille pour réessayer.",
+    "connect": "Connecter un portefeuille",
+    "checking": "Recherche d'un portefeuille…",
+    "noWalletTitle": "Aucun portefeuille Stellar trouvé",
+    "noWalletBody": "Ce navigateur n'a pas de portefeuille Stellar installé. Il en faut un pour signer les transactions — aucun financement n'est possible sans lui.",
+    "recommendedDesktop": "Sur ordinateur, installez Freighter, une extension de navigateur.",
+    "recommendedMobile": "Sur téléphone, installez LOBSTR, une application de portefeuille Stellar.",
+    "installWallet": "Installer {wallet}",
+    "passkey": "Créer un portefeuille à clé d'accès",
+    "passkeyNote": "Sans installation ni application : ce navigateur signe avec une clé d'accès (Face ID, Touch ID ou le code de votre appareil).",
+    "allWallets": "Voir toutes les options de portefeuille",
     "restoreFootprintConfirm": "Certaines données archivées du contrat doivent être restaurées avant l'exécution de cette transaction. Vous devrez signer deux transactions : restaurer les données (frais réseau estimés : {restoreFee} XLM), puis effectuer votre transaction (frais réseau estimés : {transactionFee} XLM). Total estimé des frais réseau : {totalFee} XLM. Continuer ?",
     "restoreFootprintCancelled": "Restauration annulée. Aucune transaction n'a été envoyée.",
     "restoreRequired": "Cette transaction nécessite la restauration de données archivées du contrat. Utilisez le portefeuille connecté pour continuer.",
@@ -264,6 +322,19 @@
     "testnetDisclaimer": "Déploiement Testnet. Aucun fonds réel, et aucune information médicale sur le patient n'est stockée sur la chaîne — les bons font référence uniquement à une catégorie de service et à une référence de benéficiaire opaque.",
     "mainnetDisclaimer": "Aucune information médicale sur le patient n'est stockée sur la chaîne — les bons font référence uniquement à une catégorie de service et à une référence de benéficiaire opaque.",
     "build": "Version {commit}"
+  },
+  "receiptView": {
+    "title": "Reçu de soins",
+    "voucher": "Bon",
+    "clinic": "Clinique",
+    "service": "Service",
+    "amount": "Montant payé",
+    "settled": "Réglé le",
+    "print": "Imprimer",
+    "pdf": "Télécharger le PDF",
+    "back": "Retour au bon",
+    "notSettled": "Ce bon n’a pas encore de reçu. Un reçu est émis lorsque la clinique est payée.",
+    "view": "Voir le reçu"
   },
   "scanner": {
     "title": "Scanner le QR du bon patient",
@@ -465,7 +536,6 @@
     },
     "noMatchingVouchers": "Aucun bon ne correspond à cette recherche.",
     "clearFilters": "Effacer les filtres",
-    "connectWallet": "Connectez le portefeuille de la clinique pour gérer ce bureau.",
     "capacity": "Capacité de bons",
     "capacityNote": "Combien de bons financés la clinique peut avoir ouverts en même temps. Les bailleurs sont arrêtés lorsque ce nombre est atteint.",
     "capacityPlaceholder": "Nombre de bons ouverts",
@@ -514,7 +584,38 @@
         "waitingDisputeWindow": "Les soins sont confirmés. Le paiement est libéré à la fin de la période de contestation.",
         "disputed": "Une contestation est ouverte : le paiement est gelé jusqu'à la décision d'un administrateur.",
         "releasePayment": "Un bon confirmé est prêt ci-dessous. Libérez le paiement pour recevoir les fonds."
+      },
+      "Claimed": {
+        "funder": "The clinic has confirmed care was provided and is awaiting review.",
+        "clinic": "Claim submitted. Awaiting attestation by a trusted reviewer.",
+        "patient": "Care has been received at the clinic and is being processed."
+      },
+      "Attested": {
+        "funder": "Care was verified by an independent reviewer and is ready to settle.",
+        "clinic": "Service verified. Funds can now be released to the clinic.",
+        "patient": "Care has been verified and completed."
+      },
+      "Settled": {
+        "funder": "Payment has been released to the clinic.",
+        "clinic": "Payment has been released to your wallet.",
+        "patient": "Care completed and payment settled."
+      },
+      "Disputed": {
+        "funder": "A dispute has been opened and payment is paused pending resolution.",
+        "clinic": "A dispute was opened for this voucher. Payment is on hold pending resolution.",
+        "patient": "This voucher has an open inquiry and is paused."
+      },
+      "Refunded": {
+        "funder": "Escrowed funds have been returned to your wallet.",
+        "clinic": "This voucher was cancelled or refunded to the funder.",
+        "patient": "This voucher was cancelled or refunded."
       }
+    },
+    "tabs": {
+      "label": "Clinic desk sections",
+      "desk": "Desk",
+      "analytics": "Analytics",
+      "documents": "Documents"
     }
   },
   "sponsor": {
@@ -562,33 +663,6 @@
       "services": "Utilisez des codes de service entiers, sans doublons."
     }
   },
-  "scanner": {
-    "title": "Scanner le QR du bon patient",
-    "instructions": "Pointez la caméra vers le code QR du bon du patient pour l'ouvrir automatiquement.",
-    "requestingCamera": "Demande de caméra",
-    "cameraUnavailable": "Camera indisponible",
-    "manualPrompt": "Ou entrez le numéro de bon manuellement",
-    "manualPlaceholder": "ex. 42 ou collez l'URL",
-    "open": "Ouvrir"
-  },
-  "wallet": {
-    "connect": "Connecter un portefeuille",
-    "checking": "Recherche d'un portefeuille…",
-    "noWalletTitle": "Aucun portefeuille Stellar trouvé",
-    "noWalletBody": "Ce navigateur n'a pas de portefeuille Stellar installé. Il en faut un pour signer les transactions — aucun financement n'est possible sans lui.",
-    "recommendedDesktop": "Sur ordinateur, installez Freighter, une extension de navigateur.",
-    "recommendedMobile": "Sur téléphone, installez LOBSTR, une application de portefeuille Stellar.",
-    "installWallet": "Installer {wallet}",
-    "passkey": "Créer un portefeuille à clé d'accès",
-    "passkeyNote": "Sans installation ni application : ce navigateur signe avec une clé d'accès (Face ID, Touch ID ou le code de votre appareil).",
-    "allWallets": "Voir toutes les options de portefeuille"
-  },
-  "language": {
-    "en": "English",
-    "fr": "Français",
-    "sw": "Kiswahili",
-    "select": "Choisir la langue"
-  },
   "governance": {
     "title": "Gouvernance des contrats",
     "description": "Qui contrôle chaque contrat et comment cela a changé. Les bailleurs peuvent vérifier quelles adresses peuvent résoudre les litiges et approuver les cliniques.",
@@ -604,5 +678,303 @@
     "updatedAt": "Dernière indexation",
     "loadingError": "Impossible de charger les données de gouvernance. L'indexeur est peut-être indisponible.",
     "contract": "Contrat"
+  },
+  "admin": {
+    "split": {
+      "button": "Partager le dépôt",
+      "amountLabel": "Montant attribué à la clinique (USDC)",
+      "amountHint": "Montant brut avant les frais du protocole, entre 0 et {amount}. Le reste revient au financeur.",
+      "invalid": "Saisissez un montant entre 0 et {amount}.",
+      "loading": "Calcul des frais…",
+      "error": "Impossible de calculer les frais : {message}",
+      "clinicReceives": "{clinic} reçoit {net} après {fee} de frais.",
+      "funderReceives": "Le financeur reçoit {amount}.",
+      "sum": "Le net de la clinique, les frais et le remboursement au financeur totalisent le dépôt de {amount}."
+    }
+  },
+  "voucher": {
+    "chainDataBannerTitle": "Affichage des données directes de la chaîne",
+    "chainDataBadge": "Registre Stellar",
+    "chainDataBannerText": "L'API de l'indexeur est actuellement indisponible. Les détails du bon, de la clinique et les actions sont chargés directement depuis la blockchain Stellar.",
+    "voucherNumber": "Bon #{id}",
+    "recentlyViewed": "Consultés récemment",
+    "at": "chez",
+    "history": "Historique",
+    "fundedBy": "Financé par",
+    "expires": "Expire le",
+    "clinicReceived": "Clinique a reçu",
+    "fee": "frais",
+    "disputeOutcome": "Résultat du litige",
+    "careReceipt": "Reçu de soins",
+    "minted": "Émis le",
+    "patientReference": "Référence patient",
+    "patientReferenceNote": "La référence patient est un hachage opaque. Elle ne peut pas être reconvertie en nom ou numéro de dossier.",
+    "viewContract": "Voir le contrat de bon",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié !",
+    "addToCalendar": "Ajouter au calendrier",
+    "presentAtDesk": "À présenter à l'accueil de la clinique",
+    "presentNote": "Présentez ce code QR à votre arrivée à la clinique. L'accueil peut le scanner instantanément pour trouver et réclamer votre bon.",
+    "scanToView": "Scanner pour voir #{id}",
+    "printPass": "Imprimer le pass de bon",
+    "patientPass": "Pass de bon patient",
+    "voucherPassTitle": "Bon de clinique patient",
+    "voucherNumberUpper": "Numéro de bon",
+    "presentNotice": "Présentez ce numéro ou code QR à l'accueil de la clinique.",
+    "service": "Service",
+    "clinic": "Clinique",
+    "voucherContract": "Contrat de bon",
+    "scanWithClinicScanner": "Scanner avec le scanner de la clinique",
+    "ledgerNote": "Ce bon représente un engagement sous séquestre sur le registre Stellar. Il ne contient aucun dossier médical ou d'identité personnel.",
+    "reportProblem": "Signaler un problème",
+    "reportProblemIntro": "Seul le financeur peut ouvrir un litige. Si vous êtes le patient, un proche, ou toute autre personne ayant remarqué un problème avec ce bon, ouvrez un signalement. Il est prérempli avec le numéro public du bon, son statut, le service et la clinique uniquement — jamais la référence patient.",
+    "reportProblemAction": "Signaler un problème",
+    "matchedBy": "Contrepartie de {sponsor}",
+    "matchAdded": "{amount} ajoutés sous forme de bon jumelé #{id}",
+    "matchOriginal": "Ce bon est jumelé avec le bon #{id}",
+    "presenceCode": "Code de présence du patient",
+    "presenceCodeNote": "Ce bon nécessite le code apporté par le patient. Il ne quitte jamais cet appareil.",
+    "presenceRequired": "Saisissez le code apporté par le patient avant de réclamer.",
+    "presenceCodePlaceholder": "ex. 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+    "statusExplanation": {
+      "Funded": {
+        "funder": "Le paiement est conservé en toute sécurité sous séquestre jusqu'à la prestation des soins.",
+        "clinic": "Les fonds sont réservés sous séquestre. Dispensez les soins et soumettez une réclamation pour être payé.",
+        "patient": "Les soins sont couverts et disponibles. Présentez ce bon à la clinique pour recevoir les soins."
+      },
+      "Claimed": {
+        "funder": "La clinique a confirmé la prestation des soins, en attente de vérification.",
+        "clinic": "Réclamation soumise. En attente d'attestation par un vérificateur de confiance.",
+        "patient": "Les soins ont été reçus à la clinique et sont en cours de traitement."
+      },
+      "Attested": {
+        "funder": "Les soins ont été vérifiés par un tiers indépendant et sont prêts à être réglés.",
+        "clinic": "Service vérifié. Les fonds peuvent maintenant être versés à la clinique.",
+        "patient": "Les soins ont été vérifiés et validés."
+      },
+      "Settled": {
+        "funder": "Le paiement a été versé à la clinique.",
+        "clinic": "Le paiement a été versé sur votre portefeuille.",
+        "patient": "Soins terminés et paiement réglé."
+      },
+      "Disputed": {
+        "funder": "Un litige a été ouvert et le paiement est suspendu en attendant sa résolution.",
+        "clinic": "Un litige a été ouvert pour ce bon. Le paiement est bloqué jusqu'à résolution.",
+        "patient": "Ce bon fait l'objet d'un litige et est suspendu."
+      },
+      "Refunded": {
+        "funder": "Les fonds sous séquestre ont été reversés sur votre portefeuille.",
+        "clinic": "Ce bon a été annulé ou remboursé au financeur.",
+        "patient": "Ce bon a été annulé ou remboursé."
+      }
+    },
+    "redirect": {
+      "action": "Utiliser dans une autre clinique",
+      "choose": "Choisir une clinique",
+      "confirm": "Déplacer le bon",
+      "confirmIntro": "{clinic} recevra {price} et le bon conserve son dépôt de {amount}. Vérifiez la clinique et le prix avant de signer.",
+      "empty": "Aucune autre clinique ne propose actuellement ce service au prix de {amount} ou moins.",
+      "intro": "Seules les cliniques actives proposant ce service au prix de {amount} ou moins sont listées.",
+      "loading": "Recherche des cliniques…",
+      "moving": "Déplacement…",
+      "option": "{clinic} · {price}",
+      "success": "Bon déplacé vers {clinic}.",
+      "title": "Déplacer le bon #{id}"
+    },
+    "staffNote": "Note du personnel",
+    "staffNoteAdd": "Ajouter une note",
+    "staffNoteClear": "Supprimer la note",
+    "staffNoteEdit": "Modifier la note",
+    "staffNoteNote": "Gardée uniquement sur cet appareil. Non partagée et non sauvegardée.",
+    "staffNotePlaceholder": "Le patient a appelé, mardi",
+    "staffNoteSave": "Enregistrer la note"
+  },
+  "localCurrency": {
+    "select": "Estimation en monnaie locale",
+    "off": "Monnaie locale : désactivée",
+    "estimate": "≈ {amount} env.",
+    "estimateRange": "≈ {min}–{max} env.",
+    "tooltip": "Estimation au taux de change du {date}. Vous payez et la clinique reçoit le montant en USDC.",
+    "help": "Afficher un montant approximatif en monnaie locale à côté de l'USDC. Le montant facturé reste celui en USDC."
+  },
+  "my": {
+    "exportSelected": "Télécharger le CSV sélectionné",
+    "refundAll": "Tout rembourser ({count})",
+    "refundFailedSummary": "Échec du remboursement de {count} bon(s) :",
+    "refundProgress": "{current} sur {total}",
+    "refundSelected": "Rembourser la sélection ({count})",
+    "refundedSummary": "{count} bon(s) remboursé(s) avec succès :",
+    "refundingCount": "Remboursement {current}/{total}…",
+    "refundingVoucher": "Remboursement du bon nº {id}…",
+    "selectAllVisible": "Tout sélectionner sur cette page ({count})",
+    "selectVoucher": "Sélectionner le bon nº {id}",
+    "selectedCount": "{count} sélectionné(s)",
+    "recommendations": {
+      "title": "Recommended for you",
+      "note": "Clinics and services to fund next, based on your past vouchers and the clinic directory.",
+      "reasonPastClinic": "You funded this clinic before",
+      "reasonPastService": "You funded this service before",
+      "reasonRegion": "In a country you have funded",
+      "reasonHighImpact": "High-impact opportunity",
+      "fund": "Fund this care"
+    }
+  },
+  "offlineQueue": {
+    "discard": "Supprimer",
+    "expired": "Une réclamation en attente a expiré avant d'être envoyée et a été supprimée. Rien n'a été envoyé à la clinique ; réclamez à nouveau le bon si le patient est encore au guichet.",
+    "expiredTitle": "Bon en attente supprimé",
+    "failed": "Non envoyé : {error}",
+    "note": "Ces réclamations ont été signées sur cet appareil et seront envoyées automatiquement dès le retour de la connexion.",
+    "queuedStatus": "En attente",
+    "queuedToast": "Enregistré sur cet appareil. La réclamation sera envoyée dès le retour de la connexion.",
+    "submitNow": "Envoyer maintenant",
+    "submitting": "Envoi…",
+    "title": "En attente d'envoi",
+    "validUntil": "Valable jusqu'au {time}",
+    "voucher": "Bon #{id}",
+    "failedStatus": "Échec",
+    "submittedStatus": "Envoyé",
+    "submittedTitle": "Envoyées pendant cette session",
+    "sync": {
+      "synced": "Toutes les demandes sont envoyées",
+      "waiting": "{count} en attente d'envoi",
+      "syncing": "Envoi en cours…",
+      "offline": "Hors ligne",
+      "attention": "{count} à vérifier"
+    }
+  },
+  "earningsPage": {
+    "title": "Revenus",
+    "viewHistory": "Voir l'historique des paiements",
+    "backToDesk": "← Bureau de la clinique",
+    "notRegistered": "Enregistrez ce portefeuille comme clinique pour voir les revenus.",
+    "payoutHistory": "Historique des paiements",
+    "payoutsUnavailable": "L'historique des paiements n'a pas pu être chargé.",
+    "noPayouts": "Aucun paiement pour le moment.",
+    "date": "Date",
+    "service": "Service",
+    "gross": "Brut",
+    "fee": "Frais",
+    "net": "Reçu",
+    "voucher": "Bon"
+  },
+  "breadcrumbs": {
+    "label": "Fil d'Ariane",
+    "home": "Accueil"
+  },
+  "analytics": {
+    "title": "Clinic analytics",
+    "note": "Patient flow, peak hours, service times and bottlenecks from this clinic's vouchers.",
+    "visits": "Vouchers",
+    "averageService": "Average service time",
+    "averageServiceNote": "From claim to attestation",
+    "peakHour": "Peak hour",
+    "peakHoursNote": "Patient arrivals by UTC hour",
+    "bottleneck": "Bottleneck",
+    "bottleneckShare": "{minutes} average · {share}% of total stage time",
+    "stalled": "{count} voucher(s) are waiting longer than expected in a stage.",
+    "patientFlow": "Patient flow over time",
+    "patientFlowNote": "Funded, claimed and settled care for the last 14 UTC days.",
+    "noData": "No voucher activity yet.",
+    "date": "Date",
+    "funded": "Funded",
+    "claimed": "Claimed",
+    "settled": "Settled",
+    "flow": "Flow",
+    "peakHours": "Peak hours",
+    "serviceTimes": "Average stage times",
+    "stageFundedToClaimed": "Funded to claimed",
+    "stageClaimedToAttested": "Claimed to attested (service)",
+    "stageAttestedToSettled": "Attested to settled (payout)",
+    "bottleneckNote": "The slowest stage is flagged to help the desk target delays."
+  },
+  "documents": {
+    "title": "Verification documents",
+    "note": "Upload and manage licences, certifications and verification evidence. File details are kept in this browser.",
+    "kind": "Document type",
+    "kinds": {
+      "licence": "Licence",
+      "certification": "Certification",
+      "verification": "Verification evidence"
+    },
+    "expiry": "Expiry date (optional)",
+    "chooseFile": "Choose file",
+    "maxSize": "{size} maximum per file. PDF, PNG, JPEG or WebP.",
+    "notes": "Notes (optional)",
+    "notesPlaceholder": "e.g. Health ministry licence 2026",
+    "upload": "Upload document",
+    "empty": "No documents uploaded yet.",
+    "uploaded": "Uploaded {date}",
+    "expires": "Expires {date}",
+    "expirySoon": "Expiring soon",
+    "remove": "Remove",
+    "errorFile": "Choose a file to upload.",
+    "errorName": "The file needs a name.",
+    "errorKind": "Choose a document type.",
+    "errorType": "Only PDF, PNG, JPEG and WebP files are allowed.",
+    "errorSize": "The file is empty.",
+    "errorTooLarge": "The file is larger than the 5 MB limit.",
+    "errorExpiry": "Enter a valid expiry date.",
+    "errorAddress": "Connect the clinic wallet first.",
+    "errorStorage": "The document could not be saved in this browser."
+  },
+  "feedback": {
+    "title": "Rate your visit",
+    "note": "Tell us about your experience at this clinic. Your feedback helps improve care.",
+    "rating": "Your rating",
+    "rate": "Rate {rating} out of 5",
+    "comment": "Comments (optional)",
+    "commentPlaceholder": "What went well? What could be better?",
+    "submit": "Send feedback",
+    "thanksTitle": "Thank you for your feedback",
+    "thanksNote": "You rated this visit {rating} out of 5.",
+    "errorVoucher": "This voucher is missing.",
+    "errorRating": "Choose a rating from 1 to 5.",
+    "errorComment": "Keep the comment under 500 characters.",
+    "errorStorage": "The feedback could not be saved in this browser."
+  },
+  "adminParams": {
+    "title": "Protocol parameters",
+    "note": "View and adjust fees, caps and timeouts. Preview every change before you confirm it.",
+    "preview": "Preview changes",
+    "reset": "Reset",
+    "defaults": "Restore defaults",
+    "noChanges": "No changes to apply.",
+    "previewTitle": "Preview of changes",
+    "parameter": "Parameter",
+    "current": "Current",
+    "proposed": "Proposed",
+    "confirmNote": "{count} parameter(s) will change.",
+    "localNote": "These values are reviewed locally in this browser. On-chain setters are applied by the protocol administrator.",
+    "confirm": "Confirm and save",
+    "cancel": "Cancel",
+    "saved": "Protocol parameters saved.",
+    "range": "Allowed: {min}–{max}",
+    "fields": {
+      "protocolFeeBps": "Protocol fee",
+      "attesterShareBps": "Attester share",
+      "maxOpenVouchers": "Max open vouchers per clinic",
+      "maxEscrowUsdc": "Max escrow per clinic",
+      "disputeWindowHours": "Dispute window",
+      "claimGraceHours": "Claim grace period",
+      "voucherExpiryDays": "Voucher expiry"
+    },
+    "units": {
+      "bps": "bps",
+      "count": "vouchers",
+      "usdc": "USDC",
+      "hours": "hours",
+      "days": "days"
+    },
+    "error": {
+      "protocolFeeBps": "Fee must be a whole number from 0 to 1000 basis points.",
+      "attesterShareBps": "Share must be a whole number from 0 to 1000 basis points.",
+      "maxOpenVouchers": "Enter a whole number from 0 to 100000 (0 means no cap).",
+      "maxEscrowUsdc": "Enter a whole number from 0 to 10000000 (0 means no cap).",
+      "disputeWindowHours": "Enter a whole number from 1 to 720 hours.",
+      "claimGraceHours": "Enter a whole number from 1 to 720 hours.",
+      "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
+      "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
+    }
   }
 }

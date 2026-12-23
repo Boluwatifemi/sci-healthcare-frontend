@@ -25,7 +25,7 @@ describe('expiryRemindersFor', () => {
       expiryRemindersFor(
         [{ id: '13', status: 'Funded', expiresAt: new Date(now + 2 * 86_400_000) }],
         now,
-      )[0].notifyAt,
+      )[0]!.notifyAt,
     ).toBe(now);
   });
 

@@ -5,8 +5,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useToast } from '@/components/Toast';
 
 import { config } from '../config';
+import { humaniseError } from '../errors';
 import { addUsdcTrustline, getUsdcTrustline } from '../stellar';
 import { useWallet } from '../wallet';
+import { WalletRejectedError } from '../wallet-errors';
 
 /**
  * The connected wallet's USDC trustline (#1).
@@ -84,13 +86,12 @@ export function useUsdcTrustline(): UsdcTrustlineState {
       toast.success('USDC is ready — your wallet can hold it now.');
       setReloads((n) => n + 1);
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      if (/reject|cancel|declin|denied/i.test(message)) {
+      if (err instanceof WalletRejectedError) {
         // Calm on purpose: nothing was sent and nothing changed.
         toast.info('Nothing was sent. Press Add USDC whenever you are ready.');
       } else {
         // addUsdcTrustline already throws Horizon codes in plain language.
-        toast.error(message);
+        toast.error(humaniseError(err));
       }
     } finally {
       setAdding(false);

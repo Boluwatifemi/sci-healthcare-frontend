@@ -345,11 +345,14 @@ export function ClinicCheckout({
       await localIdentity.save(saved.selectedNickname || 'Saved patient', identifier, secret);
 
       for (let i = 0; i < requests.length; i++) {
-        const request = { ...requests[i], beneficiaryRef: ref };
+        const base = requests[i];
+        const service = selectedServices[i];
+        if (!base || !service) continue;
+        const request = { ...base, beneficiaryRef: ref };
         setBatchProgress({
           current: i + 1,
           total: requests.length,
-          label: selectedServices[i].label,
+          label: service.label,
         });
 
         try {
@@ -386,15 +389,16 @@ export function ClinicCheckout({
           }
           trackEvent('voucher_funded');
         } catch (err) {
+          const message = humaniseError(err, VOUCHER_ERRORS);
           failed.push({
-            label: selectedServices[i].label,
-            error: humaniseError(err, VOUCHER_ERRORS),
+            label: service.label,
+            error: message,
           });
           setBatchProgress(null);
           setBatchSummary({ succeeded, failed });
-      if (succeeded.length > 0) clearCheckoutDraft(address);
+          if (succeeded.length > 0) clearCheckoutDraft(address);
           toast.error(
-            `Funded ${succeeded.length} of ${requests.length} service${requests.length === 1 ? '' : 's'} before ${selectedServices[i].label} failed: ${failed[failed.length - 1].error}`,
+            `Funded ${succeeded.length} of ${requests.length} service${requests.length === 1 ? '' : 's'} before ${service.label} failed: ${message}`,
           );
           return;
         }

@@ -24,7 +24,7 @@ import {
 } from '../api';
 import { fetchVoucherFromChain } from '../voucher-chain';
 
-export type LoadedVoucher = VoucherDetail;
+export type LoadedVoucher = VoucherDetail & { isChainFallback?: boolean };
 
 /**
  * Hook for fetching and caching a single voucher with its receipt (#63).
@@ -38,13 +38,28 @@ export function useVoucher(
   const { data, error, isLoading, isValidating, mutate } =
     useSWR<LoadedVoucher>(
       id ? ['voucher', id] : null,
-      () => api.voucher(id!),
+      async () => {
+        try {
+          return await api.voucher(id!);
+        } catch (err) {
+          // Not-found is a 404 missing resource; rethrow rather than fallback
+          if (err instanceof ApiError && err.status === 404) {
+            throw err;
+          }
+          try {
+            return await fetchVoucherFromChain(id!);
+          } catch {
+            throw err;
+          }
+        }
+      },
       config,
     );
 
   return {
     voucher: data ?? null,
     receipt: data?.receipt ?? null,
+    isChainFallback: Boolean(data?.isChainFallback),
     error:
       error instanceof Error ? error.message : error ? String(error) : null,
     rawError: error,
@@ -410,9 +425,17 @@ export function useAttesters(
 /**
  * Hook for fetching and caching the service catalogue (GET /services).
  */
-export function useServices(config?: SWRConfiguration<ServicesResponse>) {
+export function useServices(
+  config?: SWRConfiguration<ServicesResponse>,
+  /** False skips the request, like `null` for `useProviders`. */
+  enabled = true,
+) {
   const { data, error, isLoading, isValidating, mutate } =
-    useSWR<ServicesResponse>('services', () => api.services(), config);
+    useSWR<ServicesResponse>(
+      enabled ? 'services' : null,
+      () => api.services(),
+      config,
+    );
 
   return {
     services: data?.services ?? [],

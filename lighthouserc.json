@@ -9,7 +9,7 @@
       "startServerCommand": "npm run start -- -p 3100",
       "numberOfRuns": 3,
       "settings": {
-        "chromeFlags": "--no-sandbox --headless"
+        "chromeFlags": "--no-sandbox --headless --disable-dev-shm-usage"
       }
     },
     "assert": {

@@ -17,7 +17,7 @@ async function openPalette(
   page: Page,
   key: 'Control+k' | 'Meta+k' = 'Control+k',
 ) {
-  const dialog = page.getByRole('dialog', { name: 'Go to' });
+  const dialog = page.getByRole('dialog', { name: 'Search' });
   await expect(async () => {
     await page.keyboard.press(key);
     await expect(dialog).toBeVisible({ timeout: 1_000 });
@@ -39,7 +39,7 @@ test('opens with the keyboard and navigates to a matching clinic', async ({
 
   await openPalette(page);
   const search = page.getByRole('combobox', {
-    name: 'Search clinics, pages, or voucher number',
+    name: 'Search clinics, services and your vouchers',
   });
   await expect(search).toBeFocused();
   await search.fill('Ikeja');
@@ -58,7 +58,7 @@ test('opens a voucher by number and closes on Escape', async ({ page }) => {
   await openPalette(page, 'Meta+k');
 
   const search = page.getByRole('combobox', {
-    name: 'Search clinics, pages, or voucher number',
+    name: 'Search clinics, services and your vouchers',
   });
   await search.fill('#42');
   await search.press('Enter');
@@ -67,9 +67,9 @@ test('opens a voucher by number and closes on Escape', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'History' })).toBeVisible();
 
   await page.keyboard.press('Control+k');
-  await expect(page.getByRole('dialog', { name: 'Go to' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog', { name: 'Go to' })).not.toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Search' })).not.toBeVisible();
 });
 
 test('does not show the admin destination without admin access', async ({
@@ -79,7 +79,7 @@ test('does not show the admin destination without admin access', async ({
   await openPalette(page);
   await page
     .getByRole('combobox', {
-      name: 'Search clinics, pages, or voucher number',
+      name: 'Search clinics, services and your vouchers',
     })
     .fill('Admin');
 

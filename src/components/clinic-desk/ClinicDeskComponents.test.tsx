@@ -23,8 +23,8 @@ describe('ClinicDesk subcomponents', () => {
         t={(k) => k}
       />,
     );
-    expect(screen.getByRole('button', { name: 'clinic.registerButton' })).toBeDefined();
-    fireEvent.click(screen.getByRole('button', { name: 'clinic.registerButton' }));
+    expect(screen.getByRole('button', { name: 'clinic.register' })).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'clinic.register' }));
     expect(onRegister).toHaveBeenCalled();
   });
 
@@ -47,8 +47,8 @@ describe('ClinicDesk subcomponents', () => {
         t={(k) => k}
       />,
     );
-    expect(screen.getByRole('button', { name: 'clinic.addService' })).toBeDefined();
-    fireEvent.click(screen.getByRole('button', { name: 'clinic.addService' }));
+    expect(screen.getByRole('button', { name: 'clinic.listService' })).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'clinic.listService' }));
     expect(onSave).toHaveBeenCalled();
   });
 });

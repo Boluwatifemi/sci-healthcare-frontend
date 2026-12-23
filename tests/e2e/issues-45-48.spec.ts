@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { blockAnalytics } from '../analytics-guard';
 import { E2E_CONTRACTS } from './contracts';
 import { CLINIC, FUNDER } from './fixtures';
-import { mockBackend, mockInvokes, useMockWallet } from './helpers';
+import { hydrated, mockBackend, mockInvokes, useMockWallet } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await blockAnalytics(page);
@@ -65,6 +65,7 @@ test.describe('Batch refund on My vouchers (#45)', () => {
     });
 
     await page.goto('/my');
+    await hydrated(page.getByLabel('Patient reference', { exact: true }));
     await expect(page.getByText('Vouchers I funded')).toBeVisible();
 
     const refundAllBtn = page.getByRole('button', { name: 'Refund all (2)' });
@@ -123,6 +124,7 @@ test.describe('Printable care summary for a patient (#46)', () => {
 
     // 1. Visit /my and load history
     await page.goto('/my');
+    await hydrated(page.getByLabel('Patient reference', { exact: true }));
     await page.getByLabel('Patient reference').fill(patientIdentifier);
     await page.getByLabel('Secret key').fill(patientSecretKey);
     await page.getByRole('button', { name: 'Look up history' }).click();
@@ -270,7 +272,13 @@ test.describe('Copy link on voucher page (#48)', () => {
   test('copy link button copies voucher URL with confirmation message', async ({
     page,
     context,
+    browserName,
   }) => {
+    // clipboard-read is not a grantable permission outside Chromium (#345).
+    test.skip(
+      browserName !== 'chromium',
+      'clipboard-read is not a grantable permission outside Chromium',
+    );
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 
     const voucher = {
