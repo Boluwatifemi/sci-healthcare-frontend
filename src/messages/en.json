@@ -830,5 +830,9 @@
     "fee": "Fee",
     "net": "Received",
     "voucher": "Voucher"
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
   }
 }

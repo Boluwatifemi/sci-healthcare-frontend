@@ -836,5 +836,9 @@
     "fee": "Frais",
     "net": "Reçu",
     "voucher": "Bon"
+  },
+  "breadcrumbs": {
+    "label": "Fil d'Ariane",
+    "home": "Accueil"
   }
 }

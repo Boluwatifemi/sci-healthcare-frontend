@@ -748,5 +748,9 @@
     "fee": "Kuɗin hidima",
     "net": "An karɓa",
     "voucher": "Takardar shaida"
+  },
+  "breadcrumbs": {
+    "label": "Hanyar shafuka",
+    "home": "Gida"
   }
 }

@@ -56,9 +56,11 @@ import {
   Modal,
   StatusBadge,
 } from '@/components/ui';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { useToast } from '@/components/Toast';
 import { buildVoucherExpiryIcs } from '@/lib/ics';
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { detailHref } from '@/lib/detail-prefetch';
 
 /**
  * Voucher ids are positive integers. Anything else (empty, non-numeric,
@@ -277,6 +279,12 @@ export default function VoucherPage({
 
   return (
     <div className="voucher-print-page space-y-6 print:space-y-3">
+      <Breadcrumbs
+        items={[
+          { label: v.provider.name, href: detailHref({ kind: 'clinic', id: v.provider.address }) },
+          { label: v.serviceLabel ?? `Service ${v.serviceCode}` },
+        ]}
+      />
       {isChainFallback && (
         <div className="print:hidden">
           <Alert kind="info">
