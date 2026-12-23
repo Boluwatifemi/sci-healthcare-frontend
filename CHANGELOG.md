@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Remaining raw `<img>` tags move to `next/image` (`src/components/VoucherQr.tsx`, `src/components/Sep7FundPanel.tsx`, #551): the voucher, presence and SEP-7 payment QR codes now render through `Image` like the patient backup QR already did, so no `@next/next/no-img-element` suppressions are left in `src/`. They are generated `data:` URLs, so they are marked `unoptimized` (there is nothing to resize or re-encode, and a data URL cannot go through the optimiser). The app has no clinic or service photographs today; when one is added it should use `Image` with a `remotePatterns` entry for its host.
 - Provider earnings page at `/clinic/earnings` with totals, monthly breakdown and a per-payout history, linked from the clinic desk (#558).
 - One search over everything (`src/components/CommandPalette.tsx`, `src/lib/global-search.ts`, `src/components/SearchButton.tsx`, #513): the Ctrl/Cmd+K palette now finds clinics, services, the connected wallet's vouchers and pages, grouped by kind, and has a button in the header. Lists come from the API and are matched in the browser, so nothing typed is sent or put in a URL.
 - Clear messages when something is missing (`docs/resilience.md`, `public/boot-check.js`, #511): with JavaScript off, when the app's scripts cannot start, when a page or widget does not finish downloading, and in browsers without Web Crypto. A failed scanner download no longer takes the clinic desk with it, and a failed wallet download can be retried.
