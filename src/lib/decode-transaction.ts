@@ -19,6 +19,22 @@ export interface DecodedTransactionDetails {
   operations: DecodedOperationDetails[];
 }
 
+const MOCK_PREFIX = 'sci-sep7-mock:';
+
+/**
+ * The end-to-end seam returns `btoa('sci-sep7-mock:...')` instead of an
+ * envelope. Match that exactly: padding says nothing about it, because one
+ * real envelope in three is base64 without a trailing `=`.
+ */
+function isMockEnvelope(value: string): boolean {
+  if (value.startsWith(MOCK_PREFIX)) return true;
+  try {
+    return globalThis.atob(value).startsWith(MOCK_PREFIX);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Decodes a built transaction XDR to extract contract invocation details
  * (contract ID, function name, and arguments) directly from the transaction envelope.
@@ -29,7 +45,7 @@ export async function decodeTransactionDetails(
   passphrase = config.networkPassphrase,
 ): Promise<DecodedTransactionDetails> {
   // Handle mock/test seam envelopes
-  if (xdrString.startsWith('sci-sep7-mock:') || !xdrString.includes('=')) {
+  if (isMockEnvelope(xdrString)) {
     return {
       source: 'MOCK_SOURCE_ACCOUNT',
       sequence: '1',

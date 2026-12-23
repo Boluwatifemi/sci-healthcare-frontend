@@ -228,7 +228,7 @@ export interface Client {
 
 }
 export class Client extends ContractClient {
-  static async deploy<T = Client>(
+  static override async deploy<T = Client>(
     /** Options for initializing a Client as well as for calling a method, with extras specific to deploying. */
     options: MethodOptions &
       Omit<ContractClientOptions, "contractId"> & {
@@ -242,7 +242,7 @@ export class Client extends ContractClient {
   ): Promise<AssembledTransaction<T>> {
     return ContractClient.deploy(null, options)
   }
-  constructor(public readonly options: ContractClientOptions) {
+  constructor(public override readonly options: ContractClientOptions) {
     super(
       new ContractSpec([ "AAAAAQAAAQFBIHNldHRsZWQgY2FyZSBlcGlzb2RlLgoKYGJlbmVmaWNpYXJ5X3JlZmAgaXMgYW4gb3BhcXVlIDMyLWJ5dGUgcmVmZXJlbmNlIHN1cHBsaWVkIGJ5IHRoZSBjbGllbnQuCkl0IGlzIGEgc2FsdGVkIGhhc2ggb2YgYW4gb2ZmLWNoYWluIHBhdGllbnQgaWRlbnRpZmllcjogdGhlIHByb3RvY29sIGNhbgp2ZXJpZnkgdHdvIHJlY2VpcHRzIGJlbG9uZyB0byB0aGUgc2FtZSBwZXJzb24sIGFuZCBjYW4gdmVyaWZ5IG5vdGhpbmcKZWxzZSBhYm91dCB0aGVtLgAAAAAAAAAAAAAHUmVjZWlwdAAAAAAGAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAAD2JlbmVmaWNpYXJ5X3JlZgAAAAPuAAAAIAAAAAAAAAAIcHJvdmlkZXIAAAATAAAAAAAAAAxzZXJ2aWNlX2NvZGUAAAAEAAAAAAAAAApzZXR0bGVkX2F0AAAAAAAGAAAAAAAAAAp2b3VjaGVyX2lkAAAAAAAG",
         "AAAABQAAAGdUeXBlZCBjb250cmFjdCBldmVudHMuIEZpZWxkIG5hbWVzIGFyZSBwYXJ0IG9mIHRoZSBwdWJsaWMgaW50ZXJmYWNlOgp0aGUgaW5kZXhlciBkZWNvZGVzIHRoZXNlIGJ5IG5hbWUuAAAAAAAAAAALSW5pdGlhbGl6ZWQAAAAAAQAAAAtpbml0aWFsaXplZAAAAAABAAAAAAAAAAVhZG1pbgAAAAAAABMAAAAAAAAAAg==",

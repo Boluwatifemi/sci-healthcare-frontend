@@ -81,6 +81,9 @@ jobs:
       NEXT_PUBLIC_SEP24_ANCHORS: '[{"name":"Test clinic anchor","domain":"anchor.example","countries":["NG"],"assetCode":"USDC","assetIssuer":"GCKX5KAFVF7GLFZ3JWQGJ4F62RYYZU67PI3TACBGKVPJ73JELMI3L4KR"}]'
       NEXT_PUBLIC_PLAUSIBLE_DOMAIN: test.sci-healthcare.example
       NEXT_PUBLIC_SENTRY_DSN: https://localhost@sentry.example.com/42
+      # The visual job compares this build: keep the footer's commit label the
+      # same on every commit, as playwright.config.ts does for local builds.
+      VERCEL_GIT_COMMIT_SHA: '0123456789abcdef0123456789abcdef01234567'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -103,7 +106,7 @@ jobs:
           fi
           cat /tmp/build-without-config.log
           grep -q 'NEXT_PUBLIC_VOUCHER_CONTRACT_ID' /tmp/build-without-config.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: next-build
           path: .next/
@@ -123,6 +126,7 @@ jobs:
 
   lighthouse:
     name: lighthouse
+    needs: build
     runs-on: ubuntu-24.04
     # Same build-time env as the build job; the app is measured as built.
     env:
@@ -141,7 +145,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: next-build
           path: .next
@@ -157,6 +161,7 @@ jobs:
 
   visual:
     name: visual
+    needs: build
     runs-on: ubuntu-24.04
     env:
       PLAYWRIGHT_USE_BUILD_ARTIFACT: 'true'
@@ -167,6 +172,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: next-build
+          path: .next
       - name: Get Playwright version
         id: playwright-version
         run: |
@@ -186,9 +195,8 @@ jobs:
       - name: Install Playwright OS dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      # The web server builds the app itself (see playwright.config.ts), so
-      # this compares screenshots with the backend mocked and the clock
-      # frozen. After an intentional UI change, run
+      # This compares the shared build job's output (see playwright.config.ts)
+      # with the backend mocked and the clock frozen. After an intentional UI change, run
       # `npm run test:visual:update` locally and commit the new snapshots.
       - run: npm run test:visual
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -214,8 +222,8 @@ jobs:
       NEXT_PUBLIC_RECEIPT_CONTRACT_ID: CBCJRI2BCZBMZNX77WWDC2NGSV4ZNAN5Q23XHYNBH6UTOQMPJHZGX5C7
       NEXT_PUBLIC_USDC_CONTRACT_ID: CCRLJ7FEIKTR3GBT3VQQPSIJGRBO2WPNMVFKJDP6AYGJQWECOR4QVE5M
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
           cache: npm
@@ -230,6 +238,70 @@ jobs:
           set -o pipefail
           { echo '### Bundle budget'; echo '```'; npm run bundle:budget; echo '```'; } \
             | tee -a "$GITHUB_STEP_SUMMARY"
+
+  bundle-report:
+    name: bundle report
+    # What changed in the bundle and which packages or files drove it (#512),
+    # beside the budget above, which only says that a route grew. The summary
+    # of this job shows the report; bundle-comment.yml posts it on the pull
+    # request, because this token is read-only.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    # Same build-time env as the budget, for both sides of the comparison.
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+      NEXT_PUBLIC_STELLAR_NETWORK: testnet
+      NEXT_PUBLIC_SOROBAN_RPC_URL: https://soroban-testnet.stellar.org
+      NEXT_PUBLIC_NETWORK_PASSPHRASE: 'Test SDF Network ; September 2015'
+      NEXT_PUBLIC_REGISTRY_CONTRACT_ID: CAMU635NRFEHATJ6MTY5SI43IAZ43KHPFXAQDQAST2AHKCHLSGWHVE4V
+      NEXT_PUBLIC_VOUCHER_CONTRACT_ID: CBPUQN6CNJCNGPKNEXB7UM4T7RINKQB7HQI5CXEOSQ5EFRHE4G4VKPSQ
+      NEXT_PUBLIC_RECEIPT_CONTRACT_ID: CBCJRI2BCZBMZNX77WWDC2NGSV4ZNAN5Q23XHYNBH6UTOQMPJHZGX5C7
+      NEXT_PUBLIC_USDC_CONTRACT_ID: CCRLJ7FEIKTR3GBT3VQQPSIJGRBO2WPNMVFKJDP6AYGJQWECOR4QVE5M
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The merge commit and its first parent, the target branch.
+          fetch-depth: 2
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run bundle:analyze
+      - run: |
+          mkdir -p bundle-report
+          npm run bundle:report -- collect bundle-report/head.json
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD^1)" >> "$GITHUB_OUTPUT"
+      - name: Reuse the target branch's report
+        id: base-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: bundle-report/base.json
+          key: bundle-report-${{ steps.base.outputs.sha }}-${{ hashFiles('scripts/bundle-report.mjs') }}
+      # A target branch that does not build must not fail this pull request:
+      # the report then describes the bundle without a comparison.
+      - name: Measure the target branch
+        if: steps.base-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+          REPORT_DIR: ${{ github.workspace }}/bundle-report
+        run: |
+          git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
+          cd "$RUNNER_TEMP/base"
+          npm ci
+          npm run bundle:analyze
+          node "$GITHUB_WORKSPACE/scripts/bundle-report.mjs" collect "$REPORT_DIR/base.json"
+      - name: Show the report
+        run: |
+          set -o pipefail
+          npm run --silent bundle:report -- render bundle-report/head.json bundle-report/base.json \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: bundle-report
+          path: bundle-report/*.json
 
   e2e:
     name: e2e
@@ -266,11 +338,11 @@ jobs:
         run: npx playwright install --with-deps chromium webkit firefox
       - name: Install Playwright OS dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
+        run: npx playwright install-deps chromium webkit firefox
       # The web server builds the app itself (see playwright.config.ts).
       # Each flow runs against a mocked API with a mock wallet and mock RPC
       # (see src/lib/e2e-seam.ts): no testnet, indexer or wallet needed.
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/2
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
         with:
@@ -290,4 +362,4 @@ jobs:
       # workflow-policy.test.cjs enforces the supply-chain rules from #336-#338:
       # every action pinned to a commit SHA and every workflow declaring
       # permissions. It needs no install, so it runs in this job too.
-      - run: node --test .github/scripts/automerge.test.cjs .github/scripts/security-scan.test.cjs .github/scripts/workflow-policy.test.cjs
+      - run: node --test .github/scripts/automerge.test.cjs .github/scripts/security-scan.test.cjs .github/scripts/workflow-policy.test.cjs .github/scripts/bundle-comment.test.cjs

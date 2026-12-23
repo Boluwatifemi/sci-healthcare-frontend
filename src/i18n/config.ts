@@ -32,6 +32,7 @@ export const localeLabels: Record<Locale, string> = {
   fr: 'Français',
   sw: 'Kiswahili',
   yo: 'Yorùbá',
+  ha: 'Hausa',
 } as const;
 
 export const localeNumberFormats: Record<Locale, string> = {

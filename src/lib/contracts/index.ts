@@ -6,6 +6,7 @@ export * as receiptContract from './generated/receipt';
 export { Client as RegistryClient, ProviderCategory } from './generated/registry';
 export { Client as VoucherClient } from './generated/voucher';
 export { Client as FaucetClient } from './generated/faucet';
+export { Client as ReceiptClient } from './generated/receipt';
 export { SponsorClient } from './sponsor';
 export type {
   BudgetSummary,

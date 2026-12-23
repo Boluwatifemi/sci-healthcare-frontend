@@ -40,7 +40,7 @@ export function ClinicRegistrationSection({
         disabled={submitting || !name || country.length !== 2}
         onClick={registerClinic}
       >
-        {submitting ? t('common.confirming') : t('clinic.registerButton')}
+        {submitting ? t('common.confirming') : t('clinic.register')}
       </Button>
     </Card>
   );

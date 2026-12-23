@@ -15,9 +15,19 @@ import {
   serialisePatientBackup,
 } from '@/lib/beneficiary';
 import { humaniseError } from '@/lib/errors';
-import { buildReceiptCsvRows, buildVoucherCsvRows, downloadCsv } from '@/lib/csv';
+import {
+  buildReceiptCsvRows,
+  buildVoucherCsvRows,
+  downloadCsv,
+} from '@/lib/csv';
 import { getStaffNotes } from '@/lib/staff-notes';
-import { invalidateVouchers, useLiveUpdates, useProviders, useReceipts, useVouchers } from '@/lib/hooks';
+import {
+  invalidateVouchers,
+  useLiveUpdates,
+  useProviders,
+  useReceipts,
+  useVouchers,
+} from '@/lib/hooks';
 import { voucher as protocol } from '@/lib/protocol';
 import { useSavedIdentity } from '@/lib/useSavedIdentity';
 import {
@@ -33,16 +43,14 @@ import {
 import { groupVouchersByPatient } from '@/lib/voucher-groups';
 import { useWallet } from '@/lib/wallet';
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { ShareReceiptButton } from '@/components/ShareReceiptButton';
 import { SavedPatientControls } from '@/components/SavedPatientControls';
+import { SecretKeyInput } from '@/components/SecretKeyInput';
 import { RecentVouchers } from '@/components/RecentVouchers';
+import { ExpiryReminders } from '@/components/ExpiryReminders';
 import { TestUsdc } from '@/components/TestUsdc';
-import {
-  PatientCareHistory,
-  VoucherBulkActions,
-  VoucherFilterBar,
-  VoucherTable,
-  VoucherTotals,
-} from '@/components/my-vouchers';
+import { VoucherRow } from '@/components/VoucherRow';
+import { Alert, Button, Card, Empty, Field } from '@/components/ui';
 
 export default function MyPage() {
   const { address, signTransaction, connect } = useWallet();
@@ -135,8 +143,6 @@ export default function MyPage() {
     succeeded: string[];
     failed: { id: string; error: string }[];
   } | null>(null);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-  const selectVisibleRef = useRef<HTMLInputElement>(null);
 
   // SWR cached reads (#63)
   const {
@@ -153,10 +159,9 @@ export default function MyPage() {
     error: receiptsError,
   } = useReceipts(activeRef);
 
-  const {
-    vouchers: refVouchers,
-    error: refVouchersError,
-  } = useVouchers(activeRef ? { beneficiaryRef: activeRef } : null);
+  const { vouchers: refVouchers, error: refVouchersError } = useVouchers(
+    activeRef ? { beneficiaryRef: activeRef } : null,
+  );
 
   const providerMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -168,7 +173,10 @@ export default function MyPage() {
 
   // Combine wallet vouchers with any looked-up beneficiary history vouchers
   const seenIds = new Set(walletFunded.map((v) => v.id));
-  const funded = [...walletFunded, ...refVouchers.filter((v) => !seenIds.has(v.id))];
+  const funded = [
+    ...walletFunded,
+    ...refVouchers.filter((v) => !seenIds.has(v.id)),
+  ];
 
   const statusChoices = useMemo(
     () => Array.from(new Set(funded.map((v) => v.status))).sort(),
@@ -179,7 +187,10 @@ export default function MyPage() {
   const clinicChoices = useMemo(
     () =>
       clinicFilter && !clinics.some((c) => c.address === clinicFilter)
-        ? [...clinics, { address: clinicFilter, name: shortAddress(clinicFilter, 6) }]
+        ? [
+            ...clinics,
+            { address: clinicFilter, name: shortAddress(clinicFilter, 6) },
+          ]
         : clinics,
     [clinics, clinicFilter],
   );
@@ -190,7 +201,9 @@ export default function MyPage() {
   // Group by the patient saved on this device. Without one, every row would
   // sit under "Unknown patients", so the flat list is clearer.
   const groups = savedRef
-    ? groupVouchersByPatient(visible, [{ name: saved.identifier, ref: savedRef }])
+    ? groupVouchersByPatient(visible, [
+        { name: saved.identifier, ref: savedRef },
+      ])
     : null;
   const filtered = statusFilter !== null || Boolean(clinicFilter);
   const isDefaultView = !filtered && sort === DEFAULT_SORT;
@@ -210,7 +223,8 @@ export default function MyPage() {
 
   function setParam(key: 'status' | 'clinic' | 'sort', value: string) {
     writeParams((params) => {
-      if (!value || (key === 'sort' && value === DEFAULT_SORT)) params.delete(key);
+      if (!value || (key === 'sort' && value === DEFAULT_SORT))
+        params.delete(key);
       else params.set(key, value);
     });
   }
@@ -299,7 +313,12 @@ export default function MyPage() {
     if (selectedVouchers.length === 0) return;
     downloadCsv(
       'selected-vouchers.csv',
-      buildVoucherCsvRows(selectedVouchers, providerMap, window.location.origin, getStaffNotes()),
+      buildVoucherCsvRows(
+        selectedVouchers,
+        providerMap,
+        window.location.origin,
+        getStaffNotes(),
+      ),
     );
   }
 
@@ -307,7 +326,11 @@ export default function MyPage() {
     setError(null);
     try {
       const ref = await beneficiaryRef(identifier, secret);
-      await localIdentity.save(saved.selectedNickname || 'Saved patient', identifier, secret);
+      await localIdentity.save(
+        saved.selectedNickname || 'Saved patient',
+        identifier,
+        secret,
+      );
       setActiveRef(ref);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load history');
@@ -341,7 +364,15 @@ export default function MyPage() {
       }
     }
 
-    downloadCsv('funded-vouchers.csv', buildVoucherCsvRows(all, providerMap, window.location.origin, getStaffNotes()));
+    downloadCsv(
+      'funded-vouchers.csv',
+      buildVoucherCsvRows(
+        all,
+        providerMap,
+        window.location.origin,
+        getStaffNotes(),
+      ),
+    );
   }
 
   async function downloadCareHistoryCsv() {
@@ -375,15 +406,25 @@ export default function MyPage() {
       const patient = await parsePatientBackup(input);
       // Saved into the same store as every other saved patient, and
       // selected, so it appears in the patient picker straight away.
-      if (!(await localIdentity.save(patient.nickname, patient.identifier, patient.key))) {
-        throw new Error('This device could not save the patient. Is storage blocked?');
+      if (
+        !(await localIdentity.save(
+          patient.nickname,
+          patient.identifier,
+          patient.key,
+        ))
+      ) {
+        throw new Error(
+          'This device could not save the patient. Is storage blocked?',
+        );
       }
       await localIdentity.select(patient.nickname);
       setIdentifier(patient.identifier);
       setSecret(patient.key);
       setError(null);
     } catch (err) {
-      setImportError(err instanceof Error ? err.message : 'That patient backup is invalid.');
+      setImportError(
+        err instanceof Error ? err.message : 'That patient backup is invalid.',
+      );
     }
   }
 
@@ -404,14 +445,21 @@ export default function MyPage() {
   function downloadPatientBackup() {
     if (!identifier || !secret) return;
 
-    const fileName = `${(identifier || 'patient').trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9._-]/g, '') || 'patient'}-backup.json`;
+    const fileName = `${
+      (identifier || 'patient')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-zA-Z0-9._-]/g, '') || 'patient'
+    }-backup.json`;
     const payload = serialisePatientBackup({
-        nickname: saved.selectedNickname || undefined,
-        identifier,
-        key: secret,
-        createdAt: new Date().toISOString(),
-      });
-    const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      nickname: saved.selectedNickname || undefined,
+      identifier,
+      key: secret,
+      createdAt: new Date().toISOString(),
+    });
+    const blob = new Blob([payload], {
+      type: 'application/json;charset=utf-8',
+    });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
@@ -463,7 +511,8 @@ export default function MyPage() {
         if (cancelled) return;
         const devices = await BrowserQRCodeReader.listVideoInputDevices();
         if (cancelled) return;
-        if (devices.length === 0) {
+        const device = devices[0];
+        if (!device) {
           throw new Error('No camera is available on this device.');
         }
 
@@ -485,7 +534,7 @@ export default function MyPage() {
         await cameraElement.play();
 
         controls = await reader.decodeFromVideoDevice(
-          devices[0].deviceId,
+          device.deviceId,
           cameraElement,
           async (result, error) => {
             if (cancelled) return;
@@ -494,7 +543,10 @@ export default function MyPage() {
               setQrBusy(false);
               setQrOpen(false);
               await applyImportedPatient(text);
-            } else if (error && !/NotFoundException|NoCodeFound/.test(String(error))) {
+            } else if (
+              error &&
+              !/NotFoundException|NoCodeFound/.test(String(error))
+            ) {
               setQrBusy(false);
               setQrOpen(false);
               setImportError(
@@ -509,7 +561,9 @@ export default function MyPage() {
           setQrBusy(false);
           setQrOpen(false);
           setImportError(
-            err instanceof Error ? err.message : 'Unable to open the QR scanner.',
+            err instanceof Error
+              ? err.message
+              : 'Unable to open the QR scanner.',
           );
         }
       }
@@ -536,7 +590,9 @@ export default function MyPage() {
           type="checkbox"
           checked={selectedIds.has(v.id)}
           disabled={batchRefunding}
-          onChange={(event) => toggleVoucherSelection(v.id, event.target.checked)}
+          onChange={(event) =>
+            toggleVoucherSelection(v.id, event.target.checked)
+          }
           aria-label={t('my.selectVoucher', { id: v.id })}
           className="h-4 w-4 rounded border-[var(--color-line)]"
         />
@@ -558,7 +614,9 @@ export default function MyPage() {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-semibold tracking-tight">Vouchers I funded</h1>
+          <h1 className="text-xl font-semibold tracking-tight">
+            Vouchers I funded
+          </h1>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/my/transactions"
@@ -567,7 +625,10 @@ export default function MyPage() {
               Transaction history
             </Link>
             {walletFunded.length > 0 && (
-              <Button variant="ghost" onClick={() => void downloadFundedVouchersCsv()}>
+              <Button
+                variant="ghost"
+                onClick={() => void downloadFundedVouchersCsv()}
+              >
                 Download CSV
               </Button>
             )}
@@ -589,9 +650,12 @@ export default function MyPage() {
                     {batchRefunding
                       ? t('my.refundingCount', {
                           current: batchProgress?.current ?? 0,
-                          total: batchProgress?.total ?? selectedRefundable.length,
+                          total:
+                            batchProgress?.total ?? selectedRefundable.length,
                         })
-                      : t('my.refundSelected', { count: selectedRefundable.length })}
+                      : t('my.refundSelected', {
+                          count: selectedRefundable.length,
+                        })}
                   </Button>
                 )}
               </>
@@ -613,14 +677,20 @@ export default function MyPage() {
           </div>
         </div>
         {selectedVouchers.length > 0 && (
-          <p aria-live="polite" className="text-xs text-[var(--color-ink-soft)]">
+          <p
+            aria-live="polite"
+            className="text-xs text-[var(--color-ink-soft)]"
+          >
             {t('my.selectedCount', { count: selectedVouchers.length })}
           </p>
         )}
+        {address && !fundedError && <ExpiryReminders vouchers={walletFunded} />}
         {batchProgress && (
           <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-3 text-sm">
             <div className="flex items-center justify-between text-xs text-[var(--color-ink-soft)]">
-              <span>{t('my.refundingVoucher', { id: batchProgress.currentId })}</span>
+              <span>
+                {t('my.refundingVoucher', { id: batchProgress.currentId })}
+              </span>
               <span className="mono font-medium">
                 {t('my.refundProgress', {
                   current: batchProgress.current,
@@ -631,7 +701,9 @@ export default function MyPage() {
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-line)]">
               <div
                 className="h-full bg-[var(--color-brand)] transition-all duration-300"
-                style={{ width: `${(batchProgress.current / batchProgress.total) * 100}%` }}
+                style={{
+                  width: `${(batchProgress.current / batchProgress.total) * 100}%`,
+                }}
               />
             </div>
           </div>
@@ -640,14 +712,21 @@ export default function MyPage() {
           <div className="space-y-2">
             {batchSummary.succeeded.length > 0 && (
               <Alert kind="success">
-                {t('my.refundedSummary', { count: batchSummary.succeeded.length })}{' '}
+                {t('my.refundedSummary', {
+                  count: batchSummary.succeeded.length,
+                })}{' '}
                 {batchSummary.succeeded.map((id) => `#${id}`).join(', ')}.
               </Alert>
             )}
             {batchSummary.failed.length > 0 && (
               <Alert>
-                {t('my.refundFailedSummary', { count: batchSummary.failed.length })}{' '}
-                {batchSummary.failed.map((f) => `#${f.id} (${f.error})`).join(', ')}.
+                {t('my.refundFailedSummary', {
+                  count: batchSummary.failed.length,
+                })}{' '}
+                {batchSummary.failed
+                  .map((f) => `#${f.id} (${f.error})`)
+                  .join(', ')}
+                .
               </Alert>
             )}
           </div>
@@ -664,7 +743,7 @@ export default function MyPage() {
           <Card className="space-y-3 p-4">
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="block">
-                <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+                <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
                   Status
                 </span>
                 <select
@@ -681,7 +760,7 @@ export default function MyPage() {
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+                <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
                   Clinic
                 </span>
                 <select
@@ -698,12 +777,14 @@ export default function MyPage() {
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+                <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
                   Sort by
                 </span>
                 <select
                   value={sort}
-                  onChange={(e) => setParam('sort', e.target.value as VoucherSort)}
+                  onChange={(e) =>
+                    setParam('sort', e.target.value as VoucherSort)
+                  }
                   className="mt-1 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm"
                 >
                   {(Object.keys(SORT_LABELS) as VoucherSort[]).map((s) => (
@@ -751,7 +832,9 @@ export default function MyPage() {
                 type="checkbox"
                 checked={allVisibleSelected}
                 disabled={batchRefunding}
-                onChange={(event) => toggleVisibleSelection(event.target.checked)}
+                onChange={(event) =>
+                  toggleVisibleSelection(event.target.checked)
+                }
                 className="h-4 w-4 rounded border-[var(--color-line)]"
               />
               <span>{t('my.selectAllVisible', { count: visible.length })}</span>
@@ -781,8 +864,8 @@ export default function MyPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-semibold tracking-tight">Care history</h2>
         <p className="text-sm text-[var(--color-ink-soft)]">
-          Enter the patient reference and key used when funding. Both stay on this
-          device; only a derived, opaque value is ever queried.
+          Enter the patient reference and key used when funding. Both stay on
+          this device; only a derived, opaque value is ever queried.
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -837,9 +920,9 @@ export default function MyPage() {
               </Button>
             </div>
             <Alert kind="info">
-              Anyone who holds this patient reference and key can look up the patient&apos;s care
-              history. Keep this backup in a private, encrypted place and do not email, text, or
-              share it in a chat.
+              Anyone who holds this patient reference and key can look up the
+              patient&apos;s care history. Keep this backup in a private,
+              encrypted place and do not email, text, or share it in a chat.
             </Alert>
             <label className="flex items-start gap-3 text-sm text-[var(--color-ink)]">
               <input
@@ -849,14 +932,15 @@ export default function MyPage() {
                 className="mt-1 h-4 w-4 rounded border-[var(--color-line)]"
               />
               <span>
-                I understand that this secret allows someone to view this patient&apos;s care history,
-                and I will keep the backup secure.
+                I understand that this secret allows someone to view this
+                patient&apos;s care history, and I will keep the backup secure.
               </span>
             </label>
             {backupAccepted && (
               <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-canvas)] p-3">
-                <pre className="overflow-x-auto whitespace-pre-wrap break-words text-xs leading-6 text-[var(--color-ink)]">
-                  {patientBackup || 'No backup is available until the patient reference and key are entered.'}
+                <pre className="overflow-x-auto text-xs leading-6 break-words whitespace-pre-wrap text-[var(--color-ink)]">
+                  {patientBackup ||
+                    'No backup is available until the patient reference and key are entered.'}
                 </pre>
               </div>
             )}
@@ -876,7 +960,9 @@ export default function MyPage() {
               </Button>
             </div>
             {backupBusy && (
-              <div className="text-xs text-[var(--color-ink-soft)]">Generating QR code…</div>
+              <div className="text-xs text-[var(--color-ink-soft)]">
+                Generating QR code…
+              </div>
             )}
             {backupError && <Alert>{backupError}</Alert>}
             {backupQr && (
@@ -898,12 +984,26 @@ export default function MyPage() {
           <Card className="space-y-3 p-4">
             <div className="flex items-center justify-between gap-2">
               <div className="text-sm font-medium">Scan patient QR code</div>
-              <Button variant="ghost" className="px-3 py-1.5 text-xs" onClick={() => setQrOpen(false)}>
+              <Button
+                variant="ghost"
+                className="px-3 py-1.5 text-xs"
+                onClick={() => setQrOpen(false)}
+              >
                 Close
               </Button>
             </div>
-            <video ref={videoRef} className="w-full rounded-lg border border-[var(--color-line)] bg-black" autoPlay muted playsInline />
-            {qrBusy && <div className="text-xs text-[var(--color-ink-soft)]">Scanning…</div>}
+            <video
+              ref={videoRef}
+              className="w-full rounded-lg border border-[var(--color-line)] bg-black"
+              autoPlay
+              muted
+              playsInline
+            />
+            {qrBusy && (
+              <div className="text-xs text-[var(--color-ink-soft)]">
+                Scanning…
+              </div>
+            )}
           </Card>
         )}
 
@@ -918,7 +1018,7 @@ export default function MyPage() {
           />
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+              <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
                 Patient reference
               </span>
               <input
@@ -927,17 +1027,11 @@ export default function MyPage() {
                 className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
               />
             </label>
-            <label className="block">
-              <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-                Secret key
-              </span>
-              <input
-                type="password"
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-              />
-            </label>
+            <SecretKeyInput
+              label="Secret key"
+              value={secret}
+              onChange={setSecret}
+            />
           </div>
           {historyError && <Alert>{historyError}</Alert>}
           <Button onClick={() => void loadHistory()}>Look up history</Button>
@@ -948,7 +1042,10 @@ export default function MyPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Field label="Total care funded">${spend}</Field>
               <div className="flex flex-wrap items-center gap-2">
-                <Button variant="ghost" onClick={() => void downloadCareHistoryCsv()}>
+                <Button
+                  variant="ghost"
+                  onClick={() => void downloadCareHistoryCsv()}
+                >
                   Download CSV
                 </Button>
                 <Link
@@ -975,14 +1072,28 @@ export default function MyPage() {
             </div>
             <ul className="mt-4 divide-y divide-[var(--color-line)]">
               {receipts.map((r) => (
-                <li key={r.voucherId} className="flex justify-between py-3 text-sm">
+                <li
+                  key={r.voucherId}
+                  className="flex justify-between py-3 text-sm"
+                >
                   <div>
                     <div>{r.serviceLabel ?? `Service ${r.serviceCode}`}</div>
                     <div className="text-xs text-[var(--color-ink-soft)]">
                       {formatDate(r.settledAt)}
                     </div>
                   </div>
-                  <div className="mono">${r.amountDisplay}</div>
+                  <div className="flex flex-col items-end gap-1.5">
+                    <div className="mono">${r.amountDisplay}</div>
+                    <ShareReceiptButton
+                      receipt={{
+                        voucherId: r.voucherId,
+                        service: r.serviceLabel ?? `Service ${r.serviceCode}`,
+                        clinic: r.providerName ?? null,
+                        amount: r.amountDisplay,
+                        settledOn: formatDate(r.settledAt),
+                      }}
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -990,7 +1101,6 @@ export default function MyPage() {
         )}
       </section>
 
-      <PatientCareHistory />
     </div>
   );
 }

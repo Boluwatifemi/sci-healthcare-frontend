@@ -8,7 +8,6 @@ import type { Receipt } from '@/lib/api';
 import { beneficiaryRef } from '@/lib/beneficiary';
 import { humaniseError } from '@/lib/errors';
 import { useProviders, useReceipts } from '@/lib/hooks';
-import { receipt as receiptContract } from '@/lib/protocol';
 import { compareReceipt, type ReceiptMismatch } from '@/lib/receipt-verify';
 import { useSavedIdentity } from '@/lib/useSavedIdentity';
 import { Alert, Button, Card, Empty } from '@/components/ui';
@@ -93,6 +92,8 @@ export default function PrintableCareSummaryPage() {
       [receipt.voucherId]: { status: 'loading' },
     }));
     try {
+      // The contract client is large and only this button needs it.
+      const { receipt: receiptContract } = await import('@/lib/protocol');
       const onChain = await receiptContract.get(receipt.voucherId);
       const comparison = compareReceipt(receipt, onChain);
       setVerification((previous) => ({
@@ -273,25 +274,6 @@ export default function PrintableCareSummaryPage() {
                         />
                       </td>
                     </tr>
-                    {state.status === 'mismatch' && (
-                      <tr>
-                        <td colSpan={6} className="pb-3">
-                          <Alert>
-                            <div className="font-semibold">{t('print.mismatch')}</div>
-                            <ul className="mt-1 space-y-0.5">
-                              {state.mismatches.map((m) => (
-                                <li key={m.field}>
-                                  {t('print.fieldMismatch', {
-                                    field: fieldLabel(m.field),
-                                    displayed: fieldValue(m.field, m.displayed),
-                                    onChain: fieldValue(m.field, m.onChain),
-                                  })}
-                                </li>
-                              ))}
-                            </ul>
-                          </Alert>
-                        </td>
-                      </tr>
                       {state.status === 'mismatch' && (
                         <tr>
                           <td colSpan={6} className="pb-3">

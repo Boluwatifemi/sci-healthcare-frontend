@@ -43,6 +43,8 @@ const wallet = {
 
 vi.mock('@/lib/wallet', () => ({ useWallet: () => wallet }));
 vi.mock('@/lib/hooks', () => ({
+  useServices: () => ({ services: [] }),
+  useVouchers: () => ({ vouchers: [], total: 0 }),
   useProviders: () => ({ providers: [], total: 0 }),
   useAdminAccess: () => ({ isAdmin: false, isLoading: false }),
 }));

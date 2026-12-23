@@ -25,19 +25,38 @@
       "dismiss": "Funga arifa"
     },
     "commandPalette": {
-      "title": "Nenda kwa",
-      "search": "Tafuta kliniki, kurasa au namba ya vocha",
-      "results": "Matokeo ya urambazaji",
-      "noResults": "Hakuna mahali panapolingana",
+      "title": "Tafuta",
+      "search": "Tafuta kliniki, huduma na vocha zako",
+      "results": "Matokeo ya utafutaji",
+      "noResults": "Hakuna kinacholingana",
       "resultCount": {
         "one": "{count} tokeo",
         "other": "{count} matokeo"
       },
       "openVoucher": "Fungua vocha #{id}",
-      "openVoucherDescription": "Nenda kwa namba ya vocha",
+      "openVoucherDescription": "Fungua vocha yoyote kwa namba yake",
       "clinicCountry": "Kliniki ya {country}",
+      "groups": {
+        "vouchers": "Vocha zako",
+        "clinics": "Kliniki",
+        "services": "Huduma",
+        "pages": "Kurasa"
+      },
+      "serviceSummary": {
+        "one": "Kuanzia {price} katika kliniki {count}",
+        "other": "Kuanzia {price} katika kliniki {count}"
+      },
+      "more": {
+        "one": "{count} zaidi. Endelea kuandika ili kupunguza.",
+        "other": "{count} zaidi. Endelea kuandika ili kupunguza."
+      },
+      "loading": "Inapakia…",
+      "sourceFailed": "Baadhi ya matokeo hayakuweza kupakiwa, kwa hiyo orodha hii inaweza kuwa haijakamilika.",
+      "connectHint": "Unganisha pochi ili kutafuta vocha zako pia.",
+      "partialVouchers": "Si vocha zako zote zinazotafutwa hapa. Andika namba kamili ya vocha ili kufungua nyingine.",
       "pages": {
         "clinics": "Vinjari kliniki zilizothibitishwa",
+        "services": "Linganisha huduma za afya",
         "howItWorks": "Jifunze kuhusu vocha za huduma",
         "myVouchers": "Tazama vocha zilizofadhiliwa",
         "clinicDesk": "Simamia kliniki",
@@ -235,8 +254,8 @@
     "en": "English",
     "fr": "Français",
     "sw": "Kiswahili",
-    "yo": "Yorùbá",
-    "select": "Chagua lugha"
+    "select": "Chagua lugha",
+    "yo": "Yorùbá"
   },
   "stats": {
     "downloadDaily": "Pakua CSV ya kila siku",
@@ -252,7 +271,25 @@
     "escrowSolvencyMismatch": "Hesabu za mkataba haziendani na salio lake: {escrow} imeandikwa kama dhamana iliyo wazi lakini mkataba unashikilia {balance}. Usitegemee jumla za kiashiria hadi hili lielewike.",
     "escrowIndexerMismatch": "Mnyororo na kiashiria havikubaliani kuhusu dhamana iliyo wazi: mkataba unasema {chain}, kiashiria kinasema {indexed}."
   },
+  "resilience": {
+    "noScript": "JavaScript imezimwa, kwa hiyo kliniki, vocha na pochi haziwezi kupakiwa. Bado unaweza kusoma Jinsi inavyofanya kazi, Maswali na Faragha. Washa JavaScript ili kutumia mengine.",
+    "bootFailed": "Programu haikuanza, kwa hiyo vitufe kwenye ukurasa huu havitafanya kazi. Angalia muunganisho wako au usasishe kivinjari chako.",
+    "reload": "Pakia ukurasa upya",
+    "chunkTitle": "Ukurasa huu haukumaliza kupakuliwa",
+    "chunkBody": "Muunganisho ulikatika, au programu ilisasishwa ikiwa wazi. Pakia ukurasa upya ili kuendelea."
+  },
   "wallet": {
+    "connectDeclined": "Pochi yako imekataa muunganisho, kwa hiyo hakuna kilichoshirikiwa. Bonyeza Unganisha pochi ili ujaribu tena.",
+    "connect": "Unganisha pochi",
+    "checking": "Inatafuta pochi…",
+    "noWalletTitle": "Hakuna pochi ya Stellar iliyopatikana",
+    "noWalletBody": "Kivinjari hiki hakina pochi ya Stellar iliyosakinishwa. Unahitaji moja ili kusaini miamala — hakuna kinachoweza kufadhiliwa bila hiyo.",
+    "recommendedDesktop": "Kwenye kompyuta, sakinisha Freighter, kiendelezi cha kivinjari.",
+    "recommendedMobile": "Kwenye simu, sakinisha LOBSTR, programu ya pochi ya Stellar.",
+    "installWallet": "Sakinisha {wallet}",
+    "passkey": "Unda pochi ya passkey",
+    "passkeyNote": "Hakuna ufungaji wala programu: kivinjari hiki husaini kwa passkey (Face ID, Touch ID au PIN ya kifaa chako).",
+    "allWallets": "Ona chaguo zote za pochi",
     "restoreFootprintConfirm": "Baadhi ya data ya mkataba iliyowekwa kwenye kumbukumbu lazima irejeshwe kabla muamala huu haujaendelea. Utaombwa kusaini miamala miwili: kurejesha data (ada ya mtandao inayokadiriwa: {restoreFee} XLM), kisha kukamilisha muamala wako (ada ya mtandao inayokadiriwa: {transactionFee} XLM). Jumla ya ada ya mtandao inayokadiriwa: {totalFee} XLM. Endelea?",
     "restoreFootprintCancelled": "Urejeshaji umeghairiwa. Hakuna muamala uliowasilishwa.",
     "restoreRequired": "Muamala huu unahitaji data ya mkataba iliyohifadhiwa kurejeshwa. Tumia pochi iliyounganishwa ili kuendelea.",
@@ -462,7 +499,6 @@
     },
     "noMatchingVouchers": "Hakuna vocha inayolingana na utafutaji huu.",
     "clearFilters": "Ondoa vichujio",
-    "connectWallet": "Unganisha pochi ya kliniki ili kusimamia dawati hili.",
     "capacity": "Uwezo wa vocha",
     "capacityNote": "Ni vocha ngapi zilizofadhiliwa kliniki inaweza kuwa nazo wazi kwa wakati mmoja. Wafadhili wanazuiwa zikifika idadi hii.",
     "capacityPlaceholder": "Idadi ya vocha wazi",
@@ -559,33 +595,6 @@
       "services": "Tumia misimbo kamili ya huduma, bila marudio."
     }
   },
-  "scanner": {
-    "title": "Changanua QR ya vocha ya mgonjwa",
-    "instructions": "Elekeza kamera kwenye msimbo wa QR wa vocha ya mgonjwa ili kuifungua kiotomatiki.",
-    "requestingCamera": "Inaomba kamera…",
-    "cameraUnavailable": "Kamera haipatikani",
-    "manualPrompt": "Au weka nambari ya vocha mwenyewe",
-    "manualPlaceholder": "k.m. 42 au bandika URL",
-    "open": "Fungua"
-  },
-  "wallet": {
-    "connect": "Unganisha pochi",
-    "checking": "Inatafuta pochi…",
-    "noWalletTitle": "Hakuna pochi ya Stellar iliyopatikana",
-    "noWalletBody": "Kivinjari hiki hakina pochi ya Stellar iliyosakinishwa. Unahitaji moja ili kusaini miamala — hakuna kinachoweza kufadhiliwa bila hiyo.",
-    "recommendedDesktop": "Kwenye kompyuta, sakinisha Freighter, kiendelezi cha kivinjari.",
-    "recommendedMobile": "Kwenye simu, sakinisha LOBSTR, programu ya pochi ya Stellar.",
-    "installWallet": "Sakinisha {wallet}",
-    "passkey": "Unda pochi ya passkey",
-    "passkeyNote": "Hakuna ufungaji wala programu: kivinjari hiki husaini kwa passkey (Face ID, Touch ID au PIN ya kifaa chako).",
-    "allWallets": "Ona chaguo zote za pochi"
-  },
-  "language": {
-    "en": "English",
-    "fr": "Français",
-    "sw": "Kiswahili",
-    "select": "Chagua lugha"
-  },
   "governance": {
     "title": "Utawala wa mikataba",
     "description": "Nani anadhibiti kila mkataba na jinsi hiyo ilivyobadilika. Wafadhili wanaweza kuthibitisha ni anwani zipi zinazoweza kutatua migogoro na kuidhinisha kliniki.",
@@ -601,5 +610,150 @@
     "updatedAt": "Iliorodheshwa mara ya mwisho",
     "loadingError": "Imeshindwa kupakia data ya utawala. Kielezo kinaweza kuwa hakipatikani.",
     "contract": "Mkataba"
+  },
+  "admin": {
+    "split": {
+      "button": "Gawanya fedha",
+      "amountLabel": "Kiasi kinachopewa kliniki (USDC)",
+      "amountHint": "Kiasi kikubwa kabla ya ada ya itifaki, kati ya 0 na {amount}. Kilichobaki kinarudi kwa mfadhili.",
+      "invalid": "Weka kiasi kati ya 0 na {amount}.",
+      "loading": "Inakokotoa ada…",
+      "error": "Imeshindwa kukokotoa ada: {message}",
+      "clinicReceives": "{clinic} atapokea {net} baada ya ada ya {fee}.",
+      "funderReceives": "Mfadhili atapokea {amount}.",
+      "sum": "Neti ya kliniki, ada na marejesho kwa mfadhili zinajumlisha {amount} ya fedha zilizowekwa."
+    }
+  },
+  "voucher": {
+    "chainDataBannerTitle": "Inaonyesha data moja kwa moja kutoka kwenye leja",
+    "chainDataBadge": "Leja ya Stellar",
+    "chainDataBannerText": "API ya kiashiria haipatikani kwa sasa. Hali ya vocha, maelezo ya kliniki na vitendo vimepakiwa moja kwa moja kutoka kwa mfumo wa Stellar.",
+    "voucherNumber": "Vocha #{id}",
+    "recentlyViewed": "Zilizotazamwa hivi karibuni",
+    "at": "katika",
+    "history": "Historia",
+    "fundedBy": "Imefadhiliwa na",
+    "expires": "Inaisha muda",
+    "clinicReceived": "Kliniki ilipokea",
+    "fee": "ada",
+    "disputeOutcome": "Matokeo ya mgogoro",
+    "careReceipt": "Stakabadhi ya huduma",
+    "minted": "Iliundwa",
+    "patientReference": "Rejeleo la mgonjwa",
+    "patientReferenceNote": "Rejeleo la mgonjwa ni msimbo usio wa wazi. Haliwezi kugeuzwa kuwa jina au nambari ya rekodi.",
+    "viewContract": "Tazama mkataba wa vocha",
+    "copyLink": "Nakili kiungo",
+    "linkCopied": "Kiungo kimenakiliwa!",
+    "addToCalendar": "Ongeza kalenda",
+    "presentAtDesk": "Onyesha kwenye Dawati la Kliniki",
+    "presentNote": "Onyesha msimbo huu wa QR unapofika kliniki. Dawati linaweza kuuchanganua mara moja ili kutafuta na kudai vocha yako.",
+    "scanToView": "Changanua kutazama #{id}",
+    "printPass": "Chapisha pasi ya vocha",
+    "patientPass": "Pasi ya Vocha ya Mgonjwa",
+    "voucherPassTitle": "Vocha ya Kiliniki ya Mgonjwa",
+    "voucherNumberUpper": "Nambari ya Vocha",
+    "presentNotice": "Onyesha nambari hii au msimbo wa QR kwenye mapokezi ya kliniki.",
+    "service": "Huduma",
+    "clinic": "Kliniki",
+    "voucherContract": "Mkataba wa Vocha",
+    "scanWithClinicScanner": "Changanua na kichanganuzi cha kliniki",
+    "ledgerNote": "Vocha hii inawakilisha ahadi ya amana kwenye daftari ya Stellar. Haina rekodi zozote za kibinafsi za matibabu au utambulisho.",
+    "reportProblem": "Ripoti tatizo",
+    "reportProblemIntro": "Ni mfadhili pekee anayeweza kufungua mgogoro. Ikiwa wewe ni mgonjwa, jamaa au mtu mwingine yeyote aliyegundua tatizo kwenye vocha hii, fungua ripoti. Inajazwa mapema na nambari ya umma ya vocha, hali, huduma na kliniki pekee — kamwe si rejeleo la mgonjwa.",
+    "reportProblemAction": "Ripoti tatizo",
+    "matchedBy": "Imelinganishwa na {sponsor}",
+    "matchAdded": "{amount} imeongezwa kama vocha linganifu #{id}",
+    "matchOriginal": "Hii ni vocha linganifu ya #{id}",
+    "presenceCode": "Msimbo wa uwepo wa mgonjwa",
+    "presenceCodeNote": "Vocha hii inahitaji msimbo alioletea mgonjwa. Hauondoki kwenye kifaa hiki.",
+    "presenceRequired": "Weka msimbo alioletea mgonjwa kabla ya kudai.",
+    "presenceCodePlaceholder": "k.m. 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+    "statusExplanation": {
+      "Funded": {
+        "funder": "Malipo yanashikiliwa kwa usalama hadi huduma itolewe.",
+        "clinic": "Fedha zimetengwa. Toa huduma kisha uwasilishe dai ili upokee malipo.",
+        "patient": "Huduma imelipiwa na inasubiri. Onyesha vocha hii kiliniki ili kupata huduma."
+      },
+      "Claimed": {
+        "funder": "Kiliniki imethibitisha kuwa huduma ilitolewa na inasubiri uhakiki.",
+        "clinic": "Dai limewasilishwa. Inasubiri uthibitisho kutoka kwa mhakiki anayeaminika.",
+        "patient": "Huduma imepokelewa kiliniki na inashughulikiwa."
+      },
+      "Attested": {
+        "funder": "Huduma imethibitishwa na mhakiki huru na iko tayari kulipwa.",
+        "clinic": "Huduma imethibitishwa. Fedha sasa zinaweza kutolewa kwa kiliniki.",
+        "patient": "Huduma imethibitishwa na kukamilika."
+      },
+      "Settled": {
+        "funder": "Malipo yametolewa kwa kiliniki.",
+        "clinic": "Malipo yametolewa kwenye pochi yako.",
+        "patient": "Huduma imekamilika na malipo yamelipwa."
+      },
+      "Disputed": {
+        "funder": "Mgogoro umefunguliwa na malipo yamesitishwa hadi utatuzi upatikane.",
+        "clinic": "Mgogoro umefunguliwa kwa vocha hii. Malipo yamesitishwa hadi utatuzi.",
+        "patient": "Vocha hii ina mgogoro unaochunguzwa na imesitishwa."
+      },
+      "Refunded": {
+        "funder": "Fedha zilizohifadhiwa zimerejeshwa kwenye pochi yako.",
+        "clinic": "Vocha hii ilighairiwa au kurejeshwa kwa mfadhili.",
+        "patient": "Vocha hii ilighairiwa au kurejeshwa."
+      }
+    },
+    "redirect": {
+      "action": "Tumia katika kliniki nyingine",
+      "choose": "Chagua kliniki",
+      "confirm": "Hamisha vocha",
+      "confirmIntro": "{clinic} atapokea {price} na vocha itabaki na {amount} zilizowekwa. Hakiki kliniki na bei kabla ya kusaini.",
+      "empty": "Hakuna kliniki nyingine inayotoa huduma hii kwa {amount} au chini yake kwa sasa.",
+      "intro": "Kliniki hai tu zinazotoa huduma hii kwa {amount} au chini yake zimeorodheshwa.",
+      "loading": "Inatafuta kliniki…",
+      "moving": "Inahamisha…",
+      "option": "{clinic} · {price}",
+      "success": "Vocha imehamishwa kwenda {clinic}.",
+      "title": "Hamisha vocha #{id}"
+    },
+    "staffNote": "Kumbukumbu ya wafanyakazi",
+    "staffNoteAdd": "Ongeza kumbukumbu",
+    "staffNoteClear": "Futa kumbukumbu",
+    "staffNoteEdit": "Hariri kumbukumbu",
+    "staffNoteNote": "Inabakwa kwa kifaa hiki pekee. Haichagawi wala kuhesabiwa.",
+    "staffNotePlaceholder": "Mgonjwa alia, Jumanne",
+    "staffNoteSave": "Tahakia kumbukumbu"
+  },
+  "localCurrency": {
+    "select": "Makadirio kwa sarafu ya ndani",
+    "off": "Sarafu ya ndani: imezimwa",
+    "estimate": "≈ {amount} takriban",
+    "estimateRange": "≈ {min}–{max} takriban",
+    "tooltip": "Makadirio kwa kiwango cha ubadilishaji cha {date}. Unalipa, na kliniki inapokea, kiasi cha USDC.",
+    "help": "Onyesha kiasi cha takriban kwa sarafu ya ndani karibu na USDC. Kiasi kinachotozwa bado ni USDC."
+  },
+  "my": {
+    "exportSelected": "Pakua CSV zilizochaguliwa",
+    "refundAll": "Rejesha zote ({count})",
+    "refundFailedSummary": "Imeshindwa kurejesha vocha {count}:",
+    "refundProgress": "{current} kati ya {total}",
+    "refundSelected": "Rejesha zilizochaguliwa ({count})",
+    "refundedSummary": "Vocha {count} zimerejeshwa kikamilifu:",
+    "refundingCount": "Inarejesha {current}/{total}…",
+    "refundingVoucher": "Inarejesha vocha #{id}…",
+    "selectAllVisible": "Chagua zote kwenye ukurasa huu ({count})",
+    "selectVoucher": "Chagua vocha #{id}",
+    "selectedCount": "{count} zimechaguliwa"
+  },
+  "offlineQueue": {
+    "discard": "Ondoa",
+    "expired": "Dai lililosubiri liliisha muda kabla ya kutumwa, kwa hiyo liliondolewa. Hakuna kilichotumwa kwa kliniki; dai vocha tena ikiwa mgonjwa bado yuko dirishani.",
+    "expiredTitle": "Dai lililosubiri limeondolewa",
+    "failed": "Haijatumwa: {error}",
+    "note": "Madai haya yalisainiwa kwenye kifaa hiki na yatatumwa kiotomatiki mtandao unaporejea.",
+    "queuedStatus": "Inasubiri",
+    "queuedToast": "Imehifadhiwa kwenye kifaa hiki. Dai litatumwa mtandao unaporejea.",
+    "submitNow": "Tuma sasa",
+    "submitting": "Inatuma…",
+    "title": "Inasubiri kutumwa",
+    "validUntil": "Inatumika hadi {time}",
+    "voucher": "Vocha #{id}"
   }
 }

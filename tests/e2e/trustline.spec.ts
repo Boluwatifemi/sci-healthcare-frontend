@@ -80,9 +80,11 @@ test('a rejection in the wallet leaves everything as it was', async ({
   await expect(page.getByRole('button', { name: 'Fund voucher' })).toHaveCount(
     0,
   );
-  // Reads (the faucet's balance poll) are fine; nothing was built, signed
-  // or submitted.
-  const writes = (await mockCalls(page)).filter((c) => c.kind !== 'read');
+  // Reads (the faucet's balance poll) and the network-fee estimate, which
+  // only simulates, are fine; nothing was signed or submitted.
+  const writes = (await mockCalls(page)).filter(
+    (c) => c.kind !== 'read' && c.kind !== 'simulate',
+  );
   expect(writes).toEqual([]);
 });
 

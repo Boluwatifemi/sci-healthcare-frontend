@@ -111,6 +111,9 @@ export const RegistryError = {
   9: { message: 'InvalidCountry' },
   10: { message: 'EmptyName' },
   11: { message: 'NoPendingAdmin' },
+  12: { message: 'PriceNoticeTooShort' },
+  13: { message: 'PriceIncreaseNeedsNotice' },
+  14: { message: 'InvalidTransition' },
 };
 
 /**
@@ -132,6 +135,14 @@ export enum ProviderStatus {
   Active = 1,
   Suspended = 2,
   Retired = 3,
+}
+
+export enum ProviderCategory {
+  Clinic = 0,
+  Pharmacy = 1,
+  Laboratory = 2,
+  Maternity = 3,
+  Other = 4,
 }
 
 export interface Client {
@@ -439,6 +450,7 @@ export class Client extends ContractClient {
     super(
       new ContractSpec([
         'AAAAAAAAAAAAAAAJZ2V0X2FkbWluAAAAAAAAAAAAAAEAAAPpAAAAEwAAB9AAAAANUmVnaXN0cnlFcnJvcgAAAA==',
+        'AAAAAAAAAAAAAAAGcmV0aXJlAAAAAAACAAAAAAAAAAVvd25lcgAAAAAAABMAAAAAAAAAC3JlYXNvbl9jb2RlAAAAAAQAAAAA',
         'AAAAAAAAAC5TZXRzIHRoZSBhZG1pbmlzdHJhdG9yLiBDYWxsYWJsZSBleGFjdGx5IG9uY2UuAAAAAAAKaW5pdGlhbGl6ZQAAAAAAAQAAAAAAAAAFYWRtaW4AAAAAAAATAAAAAQAAA+kAAAACAAAH0AAAAA1SZWdpc3RyeUVycm9yAAAA',
         'AAAAAAAAAAAAAAALZ2V0X3NlcnZpY2UAAAAAAgAAAAAAAAANcHJvdmlkZXJfYWRkcgAAAAAAABMAAAAAAAAABGNvZGUAAAAEAAAAAQAAA+kAAAfQAAAAC1NlcnZpY2VJdGVtAAAAB9AAAAANUmVnaXN0cnlFcnJvcgAAAA==',
         'AAAAAAAAAAAAAAALaXNfYXR0ZXN0ZXIAAAAAAQAAAAAAAAAEYWRkcgAAABMAAAABAAAAAQ==',

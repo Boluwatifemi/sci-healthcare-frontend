@@ -1,7 +1,10 @@
-import type { ClinicEarnings, ClinicEarningsMonth } from '@/lib/clinic-earnings';
+import type {
+  ClinicEarnings,
+  ClinicEarningsMonth,
+} from '@/lib/clinic-earnings';
 import type { ProviderStats } from '@/lib/api';
 import { formatUsdc } from '@/lib/amounts';
-import { Card } from '@/components/ui';
+import { Card, Empty } from '@/components/ui';
 import { Skeleton, SkeletonRow } from '@/components/Skeleton';
 
 export interface ClinicEarningsSectionProps {
@@ -17,7 +20,7 @@ export interface ClinicEarningsSectionProps {
 }
 
 export function monthLabel(month: string, locale: string): string {
-  const [year, monthNumber] = month.split('-').map(Number);
+  const [year = 0, monthNumber = 1] = month.split('-').map(Number);
   const tag = locale === 'fr' ? 'fr-FR' : locale === 'sw' ? 'sw-KE' : 'en-GB';
   return new Intl.DateTimeFormat(tag, {
     month: 'short',
@@ -121,46 +124,120 @@ export function ClinicEarningsSection({
 
       <div className="space-y-3">
         <div>
-          <h3 className="font-medium">{t('clinic.monthlyBreakdown')}</h3>
-          <p className="text-xs text-[var(--color-ink-soft)]">
-            {t('clinic.monthlyBreakdownNote')}
+          <h3 className="text-base font-semibold">
+            {t('clinic.earningsMonthly')}
+          </h3>
+          <p className="mt-0.5 text-xs text-[var(--color-ink-soft)]">
+            {t('clinic.earningsMonthlyNote')}
           </p>
         </div>
 
-        <Card className="overflow-x-auto p-4">
-          {earningsLoading && (
-            <div className="space-y-2 py-2">
+        <Card className="p-4">
+          {earningsLoading ? (
+            <div className="space-y-4 py-2">
               <SkeletonRow />
               <SkeletonRow />
             </div>
-          )}
-
-          {!earningsLoading && months.length === 0 && (
-            <p className="py-4 text-center text-sm text-[var(--color-ink-soft)]">
-              {t('clinic.noMonthlyEarnings')}
+          ) : earningsError ? (
+            <p className="text-sm text-[var(--color-ink-soft)]">
+              {t('clinic.earningsUnavailable')}
             </p>
-          )}
-
-          {!earningsLoading && months.length > 0 && (
-            <table className="w-full text-xs">
-              <thead className="border-b border-[var(--color-line)] text-start uppercase text-[var(--color-ink-soft)]">
-                <tr>
-                  <th scope="col" className="py-2 text-start font-medium">{t('clinic.month')}</th>
-                  <th scope="col" className="py-2 text-end font-medium">{t('clinic.earningsSettled')}</th>
-                  <th scope="col" className="py-2 text-end font-medium">{t('clinic.earningsPending')}</th>
-                  <th scope="col" className="py-2 text-end font-medium">{t('clinic.earningsFees')}</th>
+          ) : months.length === 0 ? (
+            <Empty>{t('clinic.earningsEmpty')}</Empty>
+          ) : (
+            <table className="block w-full text-start text-sm sm:table">
+              <caption className="sr-only">
+                {t('clinic.earningsMonthly')}
+              </caption>
+              <thead className="hidden sm:table-header-group">
+                <tr className="border-b border-[var(--color-line)] text-xs text-[var(--color-ink-soft)]">
+                  <th scope="col" className="pb-2 font-medium">
+                    {t('clinic.earningsMonth')}
+                  </th>
+                  <th scope="col" className="pb-2 text-end font-medium">
+                    {t('clinic.earningsSettled')}
+                  </th>
+                  <th scope="col" className="pb-2 text-end font-medium">
+                    {t('clinic.earningsPending')}
+                  </th>
+                  <th scope="col" className="pb-2 text-end font-medium">
+                    {t('clinic.earningsFees')}
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--color-line)]">
-                {months.map((m) => (
-                  <tr key={m.month}>
-                    <td className="py-2 text-start font-medium">{monthLabel(m.month, locale)}</td>
-                    <td className="py-2 text-end font-mono">${formatUsdc(m.settled, locale)}</td>
-                    <td className="py-2 text-end font-mono">${formatUsdc(m.pending, locale)}</td>
-                    <td className="py-2 text-end font-mono">${formatUsdc(m.fees, locale)}</td>
+              <tbody className="block divide-y divide-[var(--color-line)] sm:table-row-group">
+                {months.map((month) => (
+                  <tr
+                    key={month.month}
+                    className="grid grid-cols-3 gap-x-3 gap-y-1 py-3 sm:table-row sm:py-0"
+                  >
+                    <th
+                      scope="row"
+                      className="col-span-3 text-start font-medium sm:table-cell sm:py-2.5"
+                    >
+                      {monthLabel(month.month, locale)}
+                    </th>
+                    <td className="sm:table-cell sm:py-2.5 sm:text-end">
+                      <span className="block text-[10px] tracking-wide text-[var(--color-ink-soft)] uppercase sm:hidden">
+                        {t('clinic.earningsSettled')}
+                      </span>
+                      <span className="mono">
+                        ${formatUsdc(month.settled, locale)}
+                      </span>
+                    </td>
+                    <td className="sm:table-cell sm:py-2.5 sm:text-end">
+                      <span className="block text-[10px] tracking-wide text-[var(--color-ink-soft)] uppercase sm:hidden">
+                        {t('clinic.earningsPending')}
+                      </span>
+                      <span className="mono">
+                        ${formatUsdc(month.pending, locale)}
+                      </span>
+                    </td>
+                    <td className="sm:table-cell sm:py-2.5 sm:text-end">
+                      <span className="block text-[10px] tracking-wide text-[var(--color-ink-soft)] uppercase sm:hidden">
+                        {t('clinic.earningsFees')}
+                      </span>
+                      <span className="mono">
+                        ${formatUsdc(month.fees, locale)}
+                      </span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
+              <tfoot className="block border-t border-[var(--color-line)] font-medium sm:table-footer-group">
+                <tr className="grid grid-cols-3 gap-x-3 gap-y-1 pt-3 sm:table-row sm:pt-0">
+                  <th
+                    scope="row"
+                    className="col-span-3 text-start sm:table-cell sm:py-2.5"
+                  >
+                    {t('clinic.earningsTotal')}
+                  </th>
+                  <td className="sm:table-cell sm:py-2.5 sm:text-end">
+                    <span className="block text-[10px] tracking-wide text-[var(--color-ink-soft)] uppercase sm:hidden">
+                      {t('clinic.earningsSettled')}
+                    </span>
+                    <span className="mono">
+                      ${formatUsdc(earnings.settled, locale)}
+                    </span>
+                  </td>
+                  <td className="sm:table-cell sm:py-2.5 sm:text-end">
+                    <span className="block text-[10px] tracking-wide text-[var(--color-ink-soft)] uppercase sm:hidden">
+                      {t('clinic.earningsPending')}
+                    </span>
+                    <span className="mono">
+                      ${formatUsdc(earnings.pending, locale)}
+                    </span>
+                  </td>
+                  <td className="sm:table-cell sm:py-2.5 sm:text-end">
+                    <span className="block text-[10px] tracking-wide text-[var(--color-ink-soft)] uppercase sm:hidden">
+                      {t('clinic.earningsFees')}
+                    </span>
+                    <span className="mono">
+                      ${formatUsdc(earnings.fees, locale)}
+                    </span>
+                  </td>
+                </tr>
+              </tfoot>
             </table>
           )}
         </Card>

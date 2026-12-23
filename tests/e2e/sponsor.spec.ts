@@ -97,6 +97,7 @@ test('withdraws unused budget', async ({ page }) => {
   await page.getByLabel('Amount (USDC)').last().fill('5');
   await page.getByRole('button', { name: 'Withdraw unused budget' }).click();
 
+  await expect(page.getByText('Submitted.')).toBeVisible();
   expect(await mockInvokes(page)).toContainEqual({
     kind: 'invoke',
     contractId: E2E_CONTRACTS.sponsor,

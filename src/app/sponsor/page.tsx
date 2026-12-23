@@ -318,7 +318,12 @@ export default function SponsorPage() {
             />
           </Field>
         </div>
-        <Button disabled={busy !== null} onClick={saveRules}>
+        {/* Until the saved rules arrive the form is blank, and saving would
+            complain about fields the sponsor has already filled in. */}
+        <Button
+          disabled={busy !== null || (!account && !accountError)}
+          onClick={saveRules}
+        >
           {busy === 'rules' ? t('common.confirming') : t('sponsor.saveRules')}
         </Button>
       </Card>

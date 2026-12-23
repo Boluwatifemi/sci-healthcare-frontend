@@ -45,7 +45,7 @@ describe('useVirtualList', () => {
       }),
     );
 
-    expect(result.current.virtualItems[0].index).toBe(0);
-    expect(result.current.virtualItems[0].item.id).toBe('item-0');
+    expect(result.current.virtualItems[0]!.index).toBe(0);
+    expect(result.current.virtualItems[0]!.item.id).toBe('item-0');
   });
 });

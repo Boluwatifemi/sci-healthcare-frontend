@@ -301,7 +301,7 @@ async function invoke(
     if (contractId !== config.contracts.voucher || method !== 'create_voucher' || args.length !== 6) {
       throw new Error('Only voucher funding can use sponsored fees.');
     }
-    const amount: unknown = scValToNative(args[4]);
+    const amount: unknown = scValToNative(args[4]!);
     if (typeof amount !== 'bigint') throw new Error('Invalid sponsored voucher amount.');
     sponsor.requireSponsorship(amount);
   }

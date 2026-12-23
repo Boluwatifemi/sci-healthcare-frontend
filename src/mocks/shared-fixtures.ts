@@ -123,8 +123,8 @@ export const SERVICE_CATALOGUE: ServiceCatalogueItem[] = [
 ];
 
 export const SERVICE_BY_CODE: Record<string, ServiceCatalogueItem> = {
-  '101': SERVICE_CATALOGUE[0],
-  '102': SERVICE_CATALOGUE[1],
+  '101': SERVICE_CATALOGUE[0]!,
+  '102': SERVICE_CATALOGUE[1]!,
 };
 
 export const CLINIC: Provider = {
@@ -180,7 +180,7 @@ export const providersList: { total: number; providers: Provider[] } = {
   ],
 };
 
-export const providerDetail: Provider = providersList.providers[0];
+export const providerDetail: Provider = providersList.providers[0]!;
 
 export function baseVoucher(id: string, overrides: Partial<VoucherDetail> = {}): VoucherDetail {
   return {

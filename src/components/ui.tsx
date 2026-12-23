@@ -176,7 +176,15 @@ export function ExplorerLink( { href, children }: { href: string; children: Reac
   );
 }
 
-export function NavLink( { href, children }: { href: string; children: ReactNode }) {
+export function NavLink({
+  href,
+  children,
+  compact = false,
+}: {
+  href: string;
+  children: ReactNode;
+  compact?: boolean;
+}) {
   return (
     <Link
       href={href}
@@ -214,6 +222,13 @@ export function Modal({
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<Element | null>(null);
+  // Callers pass an inline handler, new on every render. Were it a dependency
+  // of the effect below, each keystroke in a field inside the dialog would
+  // run it again and move focus out of that field.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -226,7 +241,7 @@ export function Modal({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key !== 'Tab' || !dialog) return;
@@ -259,7 +274,7 @@ export function Modal({
         previousFocus.current.focus();
       }
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   if (typeof document === 'undefined') return null;

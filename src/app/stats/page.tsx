@@ -47,10 +47,17 @@ function ActivityChart({
   const paddingX = 40;
   const paddingY = 25;
 
-  const barWidth = Math.max(
-    2,
-    Math.min(24, (plotWidth / (data.length || 1)) * 0.7),
-  );
+  const maxVal = Math.max(...data.map((d) => d.value), 1);
+  const plotHeight = chartHeight - paddingY * 2;
+  const bars = buildBarLayout({
+    values: data.map((d) => d.value),
+    chartWidth,
+    chartHeight,
+    paddingX,
+    paddingY,
+  });
+
+  const summary = summarizeActivitySeries(title, data, unit);
 
   return (
     <div className="space-y-2">
