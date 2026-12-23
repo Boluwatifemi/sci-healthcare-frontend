@@ -797,7 +797,17 @@
     "submitting": "Envoi…",
     "title": "En attente d'envoi",
     "validUntil": "Valable jusqu'au {time}",
-    "voucher": "Bon #{id}"
+    "voucher": "Bon #{id}",
+    "failedStatus": "Échec",
+    "submittedStatus": "Envoyé",
+    "submittedTitle": "Envoyées pendant cette session",
+    "sync": {
+      "synced": "Toutes les demandes sont envoyées",
+      "waiting": "{count} en attente d'envoi",
+      "syncing": "Envoi en cours…",
+      "offline": "Hors ligne",
+      "attention": "{count} à vérifier"
+    }
   },
   "earningsPage": {
     "title": "Revenus",

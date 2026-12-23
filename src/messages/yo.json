@@ -429,7 +429,17 @@
     "discard": "Discard",
     "expiredTitle": "Queued claim discarded",
     "expired": "A queued claim expired before it could be submitted, so it was discarded. Nothing was sent to the clinic; claim the voucher again if the patient is still at the desk.",
-    "queuedToast": "Saved on this device. The claim will be submitted when the connection returns."
+    "queuedToast": "Saved on this device. The claim will be submitted when the connection returns.",
+    "failedStatus": "Failed",
+    "submittedStatus": "Submitted",
+    "submittedTitle": "Submitted this session",
+    "sync": {
+      "synced": "All claims submitted",
+      "waiting": "{count} waiting to submit",
+      "syncing": "Submitting…",
+      "offline": "Offline",
+      "attention": "{count} need attention"
+    }
   },
   "components": {
     "connectButton": {

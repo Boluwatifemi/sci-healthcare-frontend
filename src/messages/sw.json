@@ -794,7 +794,17 @@
     "submitting": "Inatuma…",
     "title": "Inasubiri kutumwa",
     "validUntil": "Inatumika hadi {time}",
-    "voucher": "Vocha #{id}"
+    "voucher": "Vocha #{id}",
+    "failedStatus": "Imeshindikana",
+    "submittedStatus": "Imetumwa",
+    "submittedTitle": "Zilizotumwa katika kipindi hiki",
+    "sync": {
+      "synced": "Madai yote yametumwa",
+      "waiting": "{count} zinasubiri kutumwa",
+      "syncing": "Inatumwa…",
+      "offline": "Nje ya mtandao",
+      "attention": "{count} zinahitaji uangalizi"
+    }
   },
   "earningsPage": {
     "title": "Mapato",

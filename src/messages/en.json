@@ -791,7 +791,17 @@
     "submitting": "Submitting…",
     "title": "Waiting to submit",
     "validUntil": "Valid until {time}",
-    "voucher": "Voucher #{id}"
+    "voucher": "Voucher #{id}",
+    "failedStatus": "Failed",
+    "submittedStatus": "Submitted",
+    "submittedTitle": "Submitted this session",
+    "sync": {
+      "synced": "All claims submitted",
+      "waiting": "{count} waiting to submit",
+      "syncing": "Submitting…",
+      "offline": "Offline",
+      "attention": "{count} need attention"
+    }
   },
   "earningsPage": {
     "title": "Earnings",
