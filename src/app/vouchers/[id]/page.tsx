@@ -42,6 +42,7 @@ import {
   type VoucherRole,
 } from '@/lib/timeline';
 import { useWallet } from '@/lib/wallet';
+import { BeneficiaryFeedback } from '@/components/BeneficiaryFeedback';
 import { CopyValue } from '@/components/CopyValue';
 import { ShareReceiptButton } from '@/components/ShareReceiptButton';
 import { SkeletonDetail } from '@/components/Skeleton';
@@ -535,6 +536,10 @@ export default function VoucherPage({
           </div>
         </Card>
       </div>
+
+      {v.status === 'Settled' && (
+        <BeneficiaryFeedback voucherId={v.id} t={t} />
+      )}
 
       {/* A funded voucher whose clinic cannot deliver can be moved before
           the patient attends (#287). Only the funder may redirect it. */}

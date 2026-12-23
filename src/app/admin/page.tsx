@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import { AdminProtocolParametersSection } from '@/components/admin/AdminProtocolParametersSection';
 import { useToast } from '@/components/Toast';
 import { AdminBatchToolbar } from '@/components/AdminBatchToolbar';
 import { LoadMore, useInfiniteList } from '@/components/InfiniteScroll';
@@ -669,6 +670,8 @@ export default function AdminPage() {
           onLoadMore={attesterPages.loadMore}
         />
       </section>
+
+      <AdminProtocolParametersSection t={t} />
 
       <Modal
         open={!!action}

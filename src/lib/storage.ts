@@ -30,6 +30,9 @@ export const STORAGE_KEYS = {
   EXPIRY_REMINDERS: 'expiry-reminders-enabled',
   LOCAL_CURRENCY: 'sci-local-currency',
   FX_CACHE: 'sci-fx-rates',
+  CLINIC_DOCUMENTS: 'sci:clinic-documents',
+  BENEFICIARY_FEEDBACK: 'sci:beneficiary-feedback',
+  PROTOCOL_PARAMETERS: 'sci:protocol-parameters',
 } as const;
 
 /** Families of keys that end in a record id, one entry per record. */
@@ -181,6 +184,24 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
   {
     key: STORAGE_KEYS.FX_CACHE,
     purpose: 'Daily public exchange rates used for the local currency estimate.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.CLINIC_DOCUMENTS,
+    purpose: 'Local metadata for clinic verification documents and licences.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.BENEFICIARY_FEEDBACK,
+    purpose: 'Post-redemption beneficiary feedback ratings and comments.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.PROTOCOL_PARAMETERS,
+    purpose: 'Locally saved protocol parameter drafts for admin review.',
     duration: 'Persistent',
     sensitive: false,
   },
