@@ -733,5 +733,20 @@
       "reasonHighImpact": "High-impact opportunity",
       "fund": "Fund this care"
     }
+  },
+  "earningsPage": {
+    "title": "Kuɗin shiga",
+    "viewHistory": "Duba tarihin biyan kuɗi",
+    "backToDesk": "← Teburin asibiti",
+    "notRegistered": "Yi rajistar wannan jakar kuɗi a matsayin asibiti don ganin kuɗin shiga.",
+    "payoutHistory": "Tarihin biyan kuɗi",
+    "payoutsUnavailable": "Ba a iya loda tarihin biyan kuɗi ba.",
+    "noPayouts": "Babu biyan kuɗi tukuna.",
+    "date": "Kwanan wata",
+    "service": "Hidima",
+    "gross": "Jimla",
+    "fee": "Kuɗin hidima",
+    "net": "An karɓa",
+    "voucher": "Takardar shaida"
   }
 }

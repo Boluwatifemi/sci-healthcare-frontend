@@ -791,5 +791,20 @@
     "updatedAt": "Àtọ́ka tó kẹ́yìn",
     "loadingError": "Kò ṣeé ṣe láti gbé dátà ìṣàkóso. Indexer lè má sí.",
     "contract": "Kọ́ntírákì"
+  },
+  "earningsPage": {
+    "title": "Owó tí a gbà",
+    "viewHistory": "Wo ìtàn ìsanwó",
+    "backToDesk": "← Tábìlì ilé ìwòsàn",
+    "notRegistered": "Forúkọ àpamọ́wọ́ yìí sílẹ̀ gẹ́gẹ́ bí ilé ìwòsàn láti wo owó tí a gbà.",
+    "payoutHistory": "Ìtàn ìsanwó",
+    "payoutsUnavailable": "A kò lè gbé ìtàn ìsanwó jáde.",
+    "noPayouts": "Kò sí ìsanwó síbẹ̀.",
+    "date": "Ọjọ́",
+    "service": "Iṣẹ́",
+    "gross": "Àpapọ̀",
+    "fee": "Owó iṣẹ́",
+    "net": "Tí a gbà",
+    "voucher": "Fáòṣà"
   }
 }

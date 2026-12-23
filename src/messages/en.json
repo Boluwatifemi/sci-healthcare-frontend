@@ -786,5 +786,20 @@
     "title": "Waiting to submit",
     "validUntil": "Valid until {time}",
     "voucher": "Voucher #{id}"
+  },
+  "earningsPage": {
+    "title": "Earnings",
+    "viewHistory": "View payout history",
+    "backToDesk": "← Clinic desk",
+    "notRegistered": "Register this wallet as a clinic to see earnings.",
+    "payoutHistory": "Payout history",
+    "payoutsUnavailable": "Payout history could not be loaded.",
+    "noPayouts": "No payouts yet.",
+    "date": "Date",
+    "service": "Service",
+    "gross": "Gross",
+    "fee": "Fee",
+    "net": "Received",
+    "voucher": "Voucher"
   }
 }
