@@ -43,6 +43,10 @@ const THEMES: Array<{ name: string; value: 'light' | 'dark' }> = [
   { name: 'dark', value: 'dark' },
 ];
 
+// A button fading between its disabled and enabled colours has neither
+// palette's contrast, so scan the page without transitions.
+test.use({ reducedMotion: 'reduce' });
+
 test.beforeEach(async ({ page }) => {
   await blockAnalytics(page);
   await useMockWallet(page, CLINIC.address);

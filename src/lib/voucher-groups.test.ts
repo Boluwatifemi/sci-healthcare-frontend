@@ -88,7 +88,7 @@ describe('groupVouchersByPatient', () => {
       [{ name: 'Mum', ref: MUM }],
     );
 
-    expect(groups[0].vouchers.map((v) => v.id)).toEqual(['3', '1', '2']);
+    expect(groups[0]!.vouchers.map((v) => v.id)).toEqual(['3', '1', '2']);
   });
 
   it('leaves out saved patients with no vouchers', () => {

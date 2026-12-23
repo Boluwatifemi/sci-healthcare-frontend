@@ -27,6 +27,9 @@
  */
 
 const CACHE = 'sci-healthcare-shell-v1';
+const REMINDER_DB = 'sci-healthcare-reminders-v1';
+const REMINDER_STORE = 'reminders';
+const REMINDER_SYNC_TAG = 'expiry-reminders';
 const API_CACHE = 'sci-healthcare-api-v1';
 const API_CACHE_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
 
@@ -73,9 +76,29 @@ self.addEventListener('install', (event) => {
           cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined),
         ),
       );
+      await cacheShellAssets(cache);
     })(),
   );
 });
+
+/**
+ * The scripts and styles the cached document needs.
+ *
+ * On a first visit they load before this worker controls the page, so the
+ * fetch handler never sees them. Chromium can still replay them from its HTTP
+ * cache while offline; WebKit cannot, and the shell stayed at "Loading…" on an
+ * iPhone. They are immutable and were just downloaded, so this normally reads
+ * the HTTP cache rather than the network.
+ */
+async function cacheShellAssets(cache) {
+  const shell = await cache.match('/');
+  if (!shell) return;
+  const html = await shell.text();
+  const assets = new Set(html.match(/\/_next\/static\/[^"'\\\s)]+/g) ?? []);
+  await Promise.all(
+    [...assets].map((url) => cache.add(url).catch(() => undefined)),
+  );
+}
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') {
@@ -295,10 +318,9 @@ async function staleWhileRevalidateApi(request) {
       }
       return response;
     })
-    .catch(() => cached || new Response(JSON.stringify({ error: 'Network unavailable' }), {
-      status: 503,
-      headers: { 'content-type': 'application/json' },
-    }));
+    // With nothing cached, fail as the network did. An invented answer would
+    // reach the page as a reply from the indexer, not as "cannot reach it".
+    .catch(() => cached || Response.error());
 
   if (cached) {
     const cachedAt = Number(cached.headers.get('sw-cached-at') || 0);

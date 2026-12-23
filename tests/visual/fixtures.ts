@@ -2,6 +2,7 @@
  * Fixtures for visual snapshot tests.
  * Re-exported from shared typed mock fixtures (#347).
  */
+import type { Page } from '@playwright/test';
 
 export const CLINIC_ADDRESS =
   'GCKX5KAFVF7GLFZ3JWQGJ4F62RYYZU67PI3TACBGKVPJ73JELMI3L4KR';

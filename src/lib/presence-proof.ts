@@ -10,9 +10,15 @@
  * QR the patient brings) and never leaves it.
  */
 
+import {
+  getStorageItem,
+  setStorageItem,
+  STORAGE_KEY_PREFIXES,
+} from './storage';
+import { subtleCrypto } from './web-crypto';
+
 const SECRET_BYTES = 16;
-const SECRET_STORAGE_PREFIX = 'sci-presence-secret:';
-const SCANNED_STORAGE_PREFIX = 'sci-presence-code:';
+const SECRET_STORAGE_PREFIX = STORAGE_KEY_PREFIXES.PRESENCE_SECRET;
 
 function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
@@ -35,7 +41,7 @@ export async function presenceCommitment(secretHex: string): Promise<string> {
     clean.match(/.{2}/g) ?? [],
     (pair) => parseInt(pair, 16),
   );
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const digest = await subtleCrypto().digest('SHA-256', bytes);
   return toHex(new Uint8Array(digest));
 }
 
@@ -55,42 +61,31 @@ export function parsePresenceQrPayload(
     value.trim(),
   );
   if (!match) return null;
-  return { voucherId: match[1], secret: match[2].toLowerCase() };
+  return { voucherId: match[1]!, secret: match[2]!.toLowerCase() };
 }
 
 /** Remember a secret locally so its funder can print the pass again. */
 export function savePresenceSecret(voucherId: string, secret: string): void {
-  try {
-    window.localStorage.setItem(`${SECRET_STORAGE_PREFIX}${voucherId}`, secret);
-  } catch {
-    // Storage disabled; the QR shown right after funding still works.
-  }
+  // With storage disabled, the QR shown right after funding still works.
+  setStorageItem(`${SECRET_STORAGE_PREFIX}${voucherId}`, secret);
 }
 
 export function getPresenceSecret(voucherId: string): string | null {
-  try {
-    return window.localStorage.getItem(`${SECRET_STORAGE_PREFIX}${voucherId}`);
-  } catch {
-    return null;
-  }
+  return getStorageItem(`${SECRET_STORAGE_PREFIX}${voucherId}`);
 }
 
 /**
- * Keep a code scanned from a patient's pass for the claim screen. Session
- * storage, not a URL: the secret must not appear in addresses or logs.
+ * Codes scanned from a patient's pass, waiting for the claim screen. Held in
+ * memory only: the desk opens the voucher with an in-app navigation, and a
+ * shared clinic computer should not keep the code afterwards. A reload
+ * forgets it, and the clerk can scan again or type it.
  */
+const scannedCodes = new Map<string, string>();
+
 export function saveScannedPresenceCode(voucherId: string, secret: string): void {
-  try {
-    window.sessionStorage.setItem(`${SCANNED_STORAGE_PREFIX}${voucherId}`, secret);
-  } catch {
-    // Storage disabled; the clerk can type the code instead.
-  }
+  scannedCodes.set(voucherId, secret);
 }
 
 export function getScannedPresenceCode(voucherId: string): string | null {
-  try {
-    return window.sessionStorage.getItem(`${SCANNED_STORAGE_PREFIX}${voucherId}`);
-  } catch {
-    return null;
-  }
+  return scannedCodes.get(voucherId) ?? null;
 }

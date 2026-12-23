@@ -27,12 +27,25 @@ export const STORAGE_KEYS = {
   FAVOURITES: 'sci-favourite-clinics',
   OFFLINE_TX: 'sci-offline-tx-v1',
   STAFF_NOTES: 'sci:staff-notes',
+  EXPIRY_REMINDERS: 'expiry-reminders-enabled',
+  LOCAL_CURRENCY: 'sci-local-currency',
+  FX_CACHE: 'sci-fx-rates',
   LAST_SCREEN: 'sci:last-screen',
   SCROLL_POSITIONS: 'sci:scroll-positions',
   CLIENT_ERRORS: 'sci:client-errors',
 } as const;
 
-export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
+/** Families of keys that end in a record id, one entry per record. */
+export const STORAGE_KEY_PREFIXES = {
+  PRESENCE_SECRET: 'sci-presence-secret:',
+} as const;
+
+type StorageKeyPrefix =
+  (typeof STORAGE_KEY_PREFIXES)[keyof typeof STORAGE_KEY_PREFIXES];
+
+export type StorageKey =
+  | (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS]
+  | `${StorageKeyPrefix}${string}`;
 
 export interface StorageEntry {
   key: StorageKey;
@@ -155,6 +168,31 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
     purpose: 'Local clinic staff annotations and triage notes per voucher.',
     duration: 'Persistent',
     sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.EXPIRY_REMINDERS,
+    purpose: 'Whether voucher expiry reminders are turned on for this browser.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.LOCAL_CURRENCY,
+    purpose: 'Currency chosen for the local estimate shown beside USDC prices.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.FX_CACHE,
+    purpose: 'Daily public exchange rates used for the local currency estimate.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    // A prefix: one entry per voucher, ending in the voucher number.
+    key: STORAGE_KEY_PREFIXES.PRESENCE_SECRET,
+    purpose: 'Codes a patient must bring to the clinic, kept so the funder can print the pass again.',
+    duration: 'Persistent',
+    sensitive: true,
   },
   {
     key: STORAGE_KEYS.LAST_SCREEN,
@@ -295,6 +333,16 @@ export function clearAppStorage(): void {
       for (const entry of STORAGE_REGISTRY) {
         storage.removeItem(entry.key);
       }
+      // Collected first: removing while iterating shifts the indexes.
+      const prefixes = Object.values(STORAGE_KEY_PREFIXES);
+      const recordKeys: string[] = [];
+      for (let i = 0; i < storage.length; i++) {
+        const key = storage.key(i);
+        if (key && prefixes.some((prefix) => key.startsWith(prefix))) {
+          recordKeys.push(key);
+        }
+      }
+      for (const key of recordKeys) storage.removeItem(key);
     } catch {
       // Ignore restricted access
     }

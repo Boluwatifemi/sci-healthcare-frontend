@@ -34,7 +34,7 @@ export function SecretKeyInput({
       >
         {label}
       </label>
-      <div className="mt-1 flex gap-2">
+      <div className="mt-1 flex flex-wrap gap-2">
         <input
           id={inputId}
           type={revealed ? 'text' : 'password'}
@@ -44,14 +44,14 @@ export function SecretKeyInput({
           autoComplete="new-password"
           autoCapitalize="none"
           spellCheck={false}
-          className="mono min-w-0 flex-1 rounded-lg border border-[var(--color-line)] px-3 py-2 text-xs"
+          className="mono min-w-40 flex-1 rounded-lg border border-[var(--color-line)] px-3 py-2 text-xs"
         />
         <button
           type="button"
-          aria-label={revealed ? 'Hide secret key' : 'Reveal secret key for 30 seconds'}
+          aria-label={revealed ? 'Hide key' : 'Reveal key for 30 seconds'}
           aria-pressed={revealed}
           onClick={() => setRevealed((current) => !current)}
-          className="inline-flex max-sm:min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--color-line)] bg-white px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition hover:bg-[var(--color-canvas)]"
+          className="inline-flex max-sm:min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition hover:bg-[var(--color-canvas)]"
         >
           {revealed ? 'Hide' : 'Show'}
         </button>

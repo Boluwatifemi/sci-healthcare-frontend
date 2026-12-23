@@ -25,12 +25,14 @@ export function ConnectButton() {
     isUnfunded,
     isLowXlm,
     spendableXlm,
+    error,
     connect,
     disconnect,
   } = useWallet();
-  const { t } = useLocaleContext();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  // The connection error the visitor has already dismissed.
+  const [dismissedError, setDismissedError] = useState<string | null>(null);
   // Null until the wallet kit says nothing is installed; then the guidance
   // dialog shows the recommendation for the device (#317).
   const [guidancePlatform, setGuidancePlatform] = useState<WalletPlatform | null>(
@@ -104,14 +106,38 @@ export function ConnectButton() {
   };
 
   if (!address) {
-    // The guidance dialog portals to <body>, so the trigger keeps the exact
-    // DOM it had before: adding a wrapper here would shift the header.
+    // The error is fixed to the viewport, so the trigger keeps the exact DOM
+    // it had before: adding a wrapper here would shift the header.
     return (
-      <Button onClick={() => void connect()} disabled={connecting}>
-        {connecting
-          ? t('components.connectButton.connecting')
-          : t('components.connectButton.connect')}
-      </Button>
+      <>
+        <Button
+          onClick={() => {
+            setDismissedError(null);
+            void connect();
+          }}
+          disabled={connecting}
+        >
+          {connecting
+            ? t('components.connectButton.connecting')
+            : t('components.connectButton.connect')}
+        </Button>
+        {error && error !== dismissedError && (
+          <div
+            role="alert"
+            className="fixed inset-x-4 bottom-4 z-[60] flex items-start justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-start text-sm text-red-900 shadow-lg sm:start-auto sm:end-6 sm:bottom-6 sm:w-96"
+          >
+            <span>{error}</span>
+            <button
+              type="button"
+              onClick={() => setDismissedError(error)}
+              aria-label={t('common.close')}
+              className="-me-2 -mt-1 inline-grid h-8 w-8 flex-none place-items-center rounded-lg text-lg leading-none hover:bg-red-100"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        )}
+      </>
     );
   }
 

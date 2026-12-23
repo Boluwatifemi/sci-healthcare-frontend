@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Service } from '@sci-healthcare/client';
+import { LocalEstimate } from '@/components/LocalEstimate';
 import { formatUsdc } from '@/lib/amounts';
 import { Button, Card } from '@/components/ui';
 
@@ -57,7 +58,8 @@ export function ClinicServiceManagerSection({
                 <div>
                   <div className="text-sm font-medium">{s.label}</div>
                   <div className="text-xs text-[var(--color-ink-soft)]">
-                    {t('clinic.code', { code: s.code })} · <span className="mono">${formatUsdc(s.price, locale)}</span>
+                    {t('clinic.code', { code: s.code })} · <span className="mono">${formatUsdc(s.price, locale)}</span>{' '}
+                    <LocalEstimate amount={s.price} />
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -140,7 +142,7 @@ export function ClinicServiceManagerSection({
             ? t('common.confirming')
             : editingCode !== null
               ? t('clinic.updateService', { code })
-              : t('clinic.addService')}
+              : t('clinic.listService')}
         </Button>
       </Card>
     </>

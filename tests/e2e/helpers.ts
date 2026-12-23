@@ -1,6 +1,6 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
-import type { MockRpcCall } from '@/lib/e2e-seam';
+import type { MockConfirmation, MockRpcCall } from '@/lib/e2e-seam';
 
 /**
  * Shared Playwright helpers for end-to-end flow tests.
@@ -13,18 +13,6 @@ import type { MockRpcCall } from '@/lib/e2e-seam';
  *   from `provider` / `voucherById`.
  * - `mockInvokes` returns the recorded contract writes for assertions.
  */
-
-declare global {
-  interface Window {
-    __SCI_MOCK_WALLET__?: { address: string };
-    __SCI_MOCK_RPC__?: {
-      calls: MockRpcCall[];
-      args: string[][];
-      delayMs?: number;
-      reads?: Record<string, unknown>;
-    };
-  }
-}
 
 /**
  * `delayMs` keeps mocked writes in flight for that long, so a test can
@@ -43,6 +31,21 @@ export async function useMockWallet(
   // The analytics script tag is present in the test build; keep the request
   // itself inside the sandbox. (The analytics spec stubs window.plausible,
   // which is unaffected by this.)
+  await page.route('https://plausible.io/**', (route) => route.abort());
+}
+
+/**
+ * The chain without a wallet: contract calls are mocked, but nothing is
+ * connected. Pair it with `installMockExtension` (mock-extension.ts) so the
+ * app reaches a wallet through the real wallet kit.
+ */
+export async function useMockRpc(
+  page: Page,
+  confirmations: MockConfirmation[] = [],
+): Promise<void> {
+  await page.addInitScript((queue) => {
+    window.__SCI_MOCK_RPC__ = { calls: [], args: [], confirmations: queue };
+  }, confirmations);
   await page.route('https://plausible.io/**', (route) => route.abort());
 }
 
@@ -86,6 +89,8 @@ export type BackendState = {
   ready?: Record<string, unknown>;
   /** `GET /version` (#168). */
   version?: Record<string, unknown>;
+  /** `GET /governance` contract-governance snapshot. */
+  governance?: Record<string, unknown>;
   /**
    * `GET /services` service catalogue. Each item is a `ServiceCatalogueItem`
    * with `code`, `labels`, `clinicCount`, `minPrice`/`maxPrice` and an
@@ -98,6 +103,24 @@ export type BackendState = {
    */
   serviceByCode?: Record<string, Record<string, unknown>>;
 };
+
+/**
+ * Waits until React has taken over an element of the server-rendered page.
+ *
+ * `goto` resolves at the load event, which on a slow runner comes before
+ * hydration. Text typed into a controlled field in between is lost, and so is
+ * anything a test sets that hydration also writes.
+ */
+export async function hydrated(locator: Locator): Promise<void> {
+  await locator.evaluate(async (element) => {
+    while (!Object.keys(element).some((key) => key.startsWith('__reactProps$')))
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    // Attached during the render; let the commit and its effects finish.
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => setTimeout(resolve, 50)),
+    );
+  });
+}
 
 export async function mockBackend(
   page: Page,
@@ -310,6 +333,7 @@ export async function mockBackend(
         return json({ message: 'Not found' }, 404);
       }
       if (parts.length === 2) {
+        const voucherId = parts[1]!;
         const converge = state.voucherConverges;
         if (converge) {
           const seen = (readsByVoucher.get(voucherId) ?? 0) + 1;
@@ -326,7 +350,7 @@ export async function mockBackend(
             }
           }
         }
-        const v = state.voucherById?.[parts[1]];
+        const v = state.voucherById?.[voucherId];
         if (v) return json(v);
         return json({ message: 'Not found' }, 404);
       }
@@ -353,6 +377,12 @@ export async function mockCalls(page: Page): Promise<MockRpcCall[]> {
 export async function mockInvokes(page: Page): Promise<MockRpcCall[]> {
   const calls = await mockCalls(page);
   return calls.filter((c) => c.kind === 'invoke');
+}
+
+/** Methods that reached the mock network, i.e. that the wallet signed. */
+export async function mockSubmissions(page: Page): Promise<string[]> {
+  const calls = await mockCalls(page);
+  return calls.filter((c) => c.kind === 'submit').map((c) => c.method);
 }
 
 /**

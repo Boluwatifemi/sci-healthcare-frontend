@@ -99,6 +99,26 @@ describe('humaniseError', () => {
     );
   });
 
+  it.each([
+    'token trustline missing',
+    'insufficient balance for transfer',
+    'account not found',
+    'Error(Contract, #999)',
+    'Failed to load chunk /_next/static/chunks/a.js',
+  ])('says "%s" differently in each language', (message) => {
+    const texts = ['en', 'fr', 'sw', 'yo'].map((locale) =>
+      humaniseError(new Error(message), VOUCHER_ERRORS, locale),
+    );
+    expect(new Set(texts).size).toBe(4);
+    expect(texts).not.toContain(message);
+  });
+
+  it('falls back to English for a code a language does not have yet', () => {
+    expect(
+      humaniseError(new Error('Error(Contract, #31)'), VOUCHER_ERRORS, 'yo'),
+    ).toBe(VOUCHER_ERRORS[31]);
+  });
+
   it('supports French, Swahili and Yoruba translations', () => {
     expect(
       humaniseError(new Error('Error(Contract, #4)'), VOUCHER_ERRORS, 'fr'),
@@ -222,7 +242,11 @@ describe('error tables cover every locale (#353)', () => {
         for (const [code, message] of Object.entries(table)) {
           const expected = i18n[locale]?.[Number(code)] ?? message;
           expect(
-            humaniseError(new Error(`Error(Contract, #${code})`), table, locale),
+            humaniseError(
+              new Error(`Error(Contract, #${code})`),
+              table,
+              locale,
+            ),
             `${locale} code ${code}`,
           ).toBe(expected);
         }

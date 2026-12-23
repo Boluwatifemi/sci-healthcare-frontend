@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { CLINIC, FUNDER, PROVIDER } from './fixtures';
-import { mockBackend, useMockWallet } from './helpers';
+import { hydrated, mockBackend, useMockWallet } from './helpers';
 
 /**
  * Error reporting: uncaught errors reach Sentry scrubbed.
@@ -62,6 +62,7 @@ test('care-history lookups leave no beneficiary hash in reports', async ({
   page,
 }) => {
   await page.goto('/my');
+  await hydrated(page.getByLabel('Patient reference', { exact: true }));
   await expect(page.getByText('Vouchers I funded')).toBeVisible();
 
   // Derives a real beneficiary reference and queries it: the fetch URLs in

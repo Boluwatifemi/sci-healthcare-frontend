@@ -136,7 +136,27 @@ export function useClinicDesk() {
         ? provider.status
         : null;
 
+  // Capacity (#284): the contract's declared maximum and the clinic's own
+  // open-voucher count, both read on chain so the desk and a funder agree.
+  const registered = standing !== null && standing !== 'Unregistered';
+  const { data: capacity, mutate: mutateCapacity } = useSWR(
+    address && registered ? ['registry:capacity', address] : null,
+    () => registry.capacity(address!),
+  );
+  const { data: exposure, mutate: mutateExposure } = useSWR(
+    address && registered ? ['voucher:exposure', address] : null,
+    () => protocol.exposure(address!),
+  );
+  const outstanding = exposure?.vouchers ?? null;
+  const full =
+    capacity !== undefined &&
+    capacity > 0 &&
+    outstanding !== null &&
+    outstanding >= capacity;
+
   function refreshAll() {
+    void mutateCapacity();
+    void mutateExposure();
     void refreshProvider();
     void refreshStats();
     void refreshEarnings();
@@ -171,7 +191,7 @@ export function useClinicDesk() {
     if (!address || settleable.length === 0) return;
     setSettleAllBusy(true);
     setSettleSummary(null);
-    setSettleProgress({ done: 0, total: settleable.length, currentId: settleable[0].id });
+    setSettleProgress({ done: 0, total: settleable.length, currentId: settleable[0]!.id });
 
     try {
       const res = await protocol.settleMany(
@@ -188,19 +208,8 @@ export function useClinicDesk() {
         id: f.id,
         error: humaniseError(f.error, undefined, locale),
       }));
+      // The summary on the desk lists what was paid and what was not.
       setSettleSummary({ settled: res.settled, failed });
-      if (res.settled.length > 0 && failed.length === 0) {
-        toast.success(t('clinic.settledCountSuccess', { count: res.settled.length }));
-      } else if (res.settled.length > 0) {
-        toast.error(
-          t('clinic.settledPartial', {
-            settled: res.settled.length,
-            failed: failed.length,
-          }),
-        );
-      } else if (failed.length > 0) {
-        toast.error(t('clinic.settleAllFailed'));
-      }
     } catch (err) {
       toast.error(humaniseError(err, undefined, locale));
     } finally {
@@ -285,6 +294,9 @@ export function useClinicDesk() {
     vouchers,
     visibleVouchers,
     standing,
+    capacity,
+    outstanding,
+    full,
     refreshAll,
     submit,
     settleable,

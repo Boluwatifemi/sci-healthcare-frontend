@@ -148,7 +148,8 @@ test.describe('Clinic earnings summary (#34)', () => {
     await expect(october).toContainText('$70.00');
     await expect(october).toContainText('$0.70');
 
-    const september = table.locator('tr', { hasText: 'Sept 2026' });
+    // Engines ship different en-GB data: "Sept" in some, "Sep" in others.
+    const september = table.locator('tr', { hasText: /Sept? 2026/ });
     await expect(september).toContainText('$40.00');
 
     // August has money in it but nothing settled or pending, so it is left

@@ -64,8 +64,8 @@ describe('clinic-filters (#341)', () => {
     const largeProviderList: Provider[] = Array.from({ length: 1000 }, (_, i) =>
       createMockProvider(
         i,
-        countries[i % countries.length],
-        [serviceLabels[i % serviceLabels.length], serviceLabels[(i + 1) % serviceLabels.length]],
+        countries[i % countries.length]!,
+        [serviceLabels[i % serviceLabels.length]!, serviceLabels[(i + 1) % serviceLabels.length]!],
       ),
     );
 

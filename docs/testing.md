@@ -23,7 +23,11 @@ nothing sets them outside Playwright, so production behaviour is unchanged:
 - `window.__SCI_MOCK_RPC__` — short-circuits every contract read and write,
   records each call in `calls` (with `args`, index-aligned), and returns canned
   `{ hash, returnValue }` values. `delayMs` keeps a write in flight long enough
-  to observe a pending state; `reads` maps a method to the value it returns.
+  to observe a pending state; `reads` maps a method to the value it returns. A
+  write is recorded as `invoke` when the app prepares it and as `submit` once
+  the wallet has signed, so a refused write has the first and not the second.
+  `confirmations` scripts the network: `['timeout']` makes the next transaction
+  never confirm.
 - `window.__SCI_MOCK_SEP7__`, `__SCI_NO_TRUSTLINE__`, `__SCI_MOCK_SIGN_REJECT__`
   — the same idea for the funding and error paths.
 
@@ -53,6 +57,30 @@ Stellar addresses from fixed seeds, `PATIENT_IDENTIFIER` and `PATIENT_KEY`
 derive the same `beneficiaryRef` the app computes, and voucher states are
 chosen so no countdown renders. Add a fixture rather than inlining an address,
 or the contract-arg encoders will reject it.
+
+## Testing the wallet itself
+
+`useMockWallet` replaces the app's wallet code, which is right for a test about
+a page. It is wrong for a test about connecting, refusing or a wallet that does
+not answer. For those, `tests/e2e/mock-extension.ts` injects an extension that
+answers Freighter's `postMessage` protocol, so the real wallet kit and
+`WalletProvider` run (#510):
+
+```ts
+await useMockRpc(page); // the network, with no wallet connected
+await installMockExtension(page, FUNDER);
+await page.goto(`/clinics/${CLINIC.address}`);
+await connectExtension(page); // through the kit's own dialog
+
+await setWallet(page, { sign: 'reject' }); // or 'ignore', or 'approve'
+// …press the button, then:
+expect(await mockSubmissions(page)).toEqual([]);
+```
+
+It holds an address and no key: signing returns the transaction it was given.
+`tests/e2e/wallet-flows.spec.ts` drives funding, claiming and disputing through
+every outcome; add a flow to its `FLOWS` table to cover another action. For the
+signing deadline, call `page.clock.install()` before `goto` and fast-forward.
 
 ## Adding an end-to-end test for a new button
 

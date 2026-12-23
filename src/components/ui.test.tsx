@@ -16,6 +16,19 @@ import { Alert, Button, Modal, StatusBadge } from './ui';
 afterEach(cleanup);
 
 describe('Modal', () => {
+  it('keeps focus in a field while its parent re-renders', () => {
+    // An inline onClose is a new function each time, as callers write it.
+    const dialog = (value: string) => (
+      <Modal open onClose={() => {}} title="Split escrow">
+        <input aria-label="Amount" value={value} readOnly />
+      </Modal>
+    );
+    const { rerender } = render(dialog('2'));
+    screen.getByLabelText('Amount').focus();
+    rerender(dialog('2.'));
+    expect(document.activeElement).toBe(screen.getByLabelText('Amount'));
+  });
+
   it('is a modal dialog labelled by its title', () => {
     render(
       <Modal open onClose={() => {}} title="Confirm transaction">

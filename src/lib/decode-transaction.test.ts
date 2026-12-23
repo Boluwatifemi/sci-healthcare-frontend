@@ -14,10 +14,36 @@ describe('decodeTransactionDetails (#334)', () => {
   it('decodes mock XDR returning safe mock operation details', async () => {
     const details = await decodeTransactionDetails('sci-sep7-mock:create_voucher');
     expect(details.operations).toHaveLength(1);
-    expect(details.operations[0].method).toBe('create_voucher');
-    expect(details.operations[0].args?.find((a) => a.name === 'beneficiary_ref')?.value).toMatch(
+    expect(details.operations[0]!.method).toBe('create_voucher');
+    expect(details.operations[0]!.args?.find((a) => a.name === 'beneficiary_ref')?.value).toMatch(
       /^0x[0-9a-fA-F]+$/,
     );
+  });
+
+  it('never substitutes mock details for an envelope without base64 padding', async () => {
+    const funder = Keypair.random();
+    const contract = new Contract(
+      'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM',
+    );
+    // XDR grows in 4-byte steps, so one of three lengths has no padding.
+    const envelopes = ['a', 'abcde', 'abcdefghi'].map((text) =>
+      new TransactionBuilder(new Account(funder.publicKey(), '100'), {
+        fee: BASE_FEE,
+        networkPassphrase: Networks.TESTNET,
+      })
+        .addOperation(
+          contract.call('note', nativeToScVal(text, { type: 'string' })),
+        )
+        .setTimeout(100)
+        .build()
+        .toXDR(),
+    );
+    expect(envelopes.some((xdr) => !xdr.includes('='))).toBe(true);
+    for (const xdr of envelopes) {
+      const decoded = await decodeTransactionDetails(xdr, Networks.TESTNET);
+      expect(decoded.source).toBe(funder.publicKey());
+      expect(decoded.operations[0]!.method).toBe('note');
+    }
   });
 
   it('decodes a built Soroban transaction envelope directly from XDR', async () => {
@@ -50,7 +76,7 @@ describe('decodeTransactionDetails (#334)', () => {
     expect(decoded.sequence).toBe('101');
     expect(decoded.operations).toHaveLength(1);
 
-    const op = decoded.operations[0];
+    const op = decoded.operations[0]!;
     expect(op.type).toBe('invokeHostFunction');
     expect(op.contractId).toBe(contractId);
     expect(op.method).toBe('create_voucher');

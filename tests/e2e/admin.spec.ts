@@ -65,9 +65,9 @@ test('admin can approve clinics, resolve disputes, and manage attesters', async 
   await expect(
     page.getByRole('heading', { name: 'Admin console' }),
   ).toBeVisible();
-  if (page.viewportSize()?.width === 390) {
-    await page.getByRole('button', { name: 'Open menu' }).click();
-  }
+  // The links sit behind the menu button at phone widths.
+  const menu = page.getByRole('button', { name: 'Open menu' });
+  if (await menu.isVisible()) await menu.click();
   await expect(
     page.getByRole('link', { name: 'Admin', exact: true }),
   ).toBeVisible();

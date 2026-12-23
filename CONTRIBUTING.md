@@ -154,6 +154,12 @@ depends on the hook.
 - End-to-end tests drive the fund, claim, attest, dispute and refund flows
   (`npm run test:e2e`, mock wallet and RPC, no testnet needed).
 - No new dependency without saying in the PR why it is needed.
+- The **bundle report** comment on your pull request shows how much JavaScript
+  it adds and which package or file it comes from. `npm run bundle:budget` is
+  the check that fails when a page grows too much; the report tells you why. To
+  see it locally: `npm run bundle:analyze`, then
+  `npm run bundle:report -- collect head.json` and
+  `npm run bundle:report -- render head.json`.
 
 ## How pull requests are merged
 

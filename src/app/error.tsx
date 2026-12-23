@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 
 import { Button, Card } from '@/components/ui';
+import { useLocaleContext } from '@/i18n/LocaleContext';
+import { isChunkLoadError } from '@/lib/chunk-error';
 import { recordClientError } from '@/lib/diagnostics';
 
 /**
@@ -11,6 +13,9 @@ import { recordClientError } from '@/lib/diagnostics';
  * segment below the root layout throws, keeping the header and footer so a
  * reader can navigate away. Crashes above the layout (the layout itself)
  * still fall through to `global-error.tsx`.
+ *
+ * A page whose code could not be downloaded gets its own message (#511):
+ * `reset` would replay the same failed download, so it offers a reload.
  */
 export default function Error({
   error,
@@ -24,16 +29,22 @@ export default function Error({
     recordClientError(error);
   }, [error]);
 
+  const { t } = useLocaleContext();
+  const notDownloaded = isChunkLoadError(error);
+
   return (
     <div className="mx-auto max-w-xl">
       <Card className="space-y-4 p-6">
         <div className="space-y-1">
           <h1 className="text-xl font-semibold tracking-tight">
-            Something went wrong
+            {notDownloaded
+              ? t('resilience.chunkTitle')
+              : 'Something went wrong'}
           </h1>
           <p className="text-sm leading-relaxed text-[var(--color-ink-soft)]">
-            This page could not be shown. Your wallet was not asked to sign
-            anything, so no transaction was submitted.
+            {notDownloaded
+              ? t('resilience.chunkBody')
+              : 'This page could not be shown. Your wallet was not asked to sign anything, so no transaction was submitted.'}
           </p>
         </div>
 
@@ -44,7 +55,13 @@ export default function Error({
         )}
 
         <div className="flex flex-wrap items-center gap-4">
-          <Button onClick={() => reset()}>Try again</Button>
+          {notDownloaded ? (
+            <Button onClick={() => window.location.reload()}>
+              {t('resilience.reload')}
+            </Button>
+          ) : (
+            <Button onClick={() => reset()}>Try again</Button>
+          )}
           <Link
             href="/"
             className="text-sm font-medium text-[var(--color-brand)] underline underline-offset-2 hover:opacity-80"

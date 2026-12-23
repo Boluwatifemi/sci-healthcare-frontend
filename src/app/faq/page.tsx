@@ -27,58 +27,7 @@ export default function FaqPage() {
 
       <FaqAccordion />
 
-                  return (
-                    <div key={item.id} className="p-4 sm:p-5">
-                      <button
-                        type="button"
-                        id={buttonId}
-                        aria-expanded={isOpen}
-                        aria-controls={contentId}
-                        onClick={() => toggleItem(item.id)}
-                        className="flex w-full items-start justify-between gap-4 text-start font-medium text-[var(--color-ink)] transition hover:text-[var(--color-brand)]"
-                      >
-                        <span className="text-sm sm:text-base">{item.question}</span>
-                        <span
-                          aria-hidden="true"
-                          className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-[var(--color-line)] text-xs transition-transform duration-200 ${
-                            isOpen ? 'rotate-180 bg-[var(--color-canvas)] text-[var(--color-ink)]' : 'text-[var(--color-ink-soft)]'
-                          }`}
-                        >
-                          ▼
-                        </span>
-                      </button>
-
-                      {isOpen && (
-                        <div
-                          id={contentId}
-                          role="region"
-                          aria-labelledby={buttonId}
-                          className="mt-3 space-y-3 text-sm leading-relaxed text-[var(--color-ink-soft)]"
-                        >
-                          <p>{item.answer}</p>
-                          <div className="pt-1">
-                            <a
-                              href={item.docUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-brand)] hover:underline"
-                            >
-                              <span>Source: {item.docTitle}</span>
-                              <span aria-hidden="true">&rarr;</span>
-                            </a>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
-      <footer className="rounded-xl border border-[var(--color-line)] bg-[var(--color-canvas)] p-6 text-center space-y-2">
+      <footer className="space-y-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-canvas)] p-6 text-center">
         <h3 className="text-base font-semibold">Have more questions?</h3>
         <p className="mx-auto max-w-md text-xs text-[var(--color-ink-soft)]">
           Read our in-depth protocol architecture documentation or review how
