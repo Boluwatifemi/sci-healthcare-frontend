@@ -36,13 +36,9 @@ import { useLocaleContext } from '@/i18n/LocaleContext';
 import { SavedPatientControls } from '@/components/SavedPatientControls';
 import { RecentVouchers } from '@/components/RecentVouchers';
 import { TestUsdc } from '@/components/TestUsdc';
-import {
-  PatientCareHistory,
-  VoucherBulkActions,
-  VoucherFilterBar,
-  VoucherTable,
-  VoucherTotals,
-} from '@/components/my-vouchers';
+import { PatientCareHistory } from '@/components/my-vouchers';
+import { VoucherRow } from '@/components/VoucherRow';
+import { Alert, Button, Card, Empty, Field } from '@/components/ui';
 
 export default function MyPage() {
   const { address, signTransaction, connect } = useWallet();
@@ -135,8 +131,6 @@ export default function MyPage() {
     succeeded: string[];
     failed: { id: string; error: string }[];
   } | null>(null);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-  const selectVisibleRef = useRef<HTMLInputElement>(null);
 
   // SWR cached reads (#63)
   const {
@@ -463,7 +457,8 @@ export default function MyPage() {
         if (cancelled) return;
         const devices = await BrowserQRCodeReader.listVideoInputDevices();
         if (cancelled) return;
-        if (devices.length === 0) {
+        const device = devices[0];
+        if (!device) {
           throw new Error('No camera is available on this device.');
         }
 
@@ -485,7 +480,7 @@ export default function MyPage() {
         await cameraElement.play();
 
         controls = await reader.decodeFromVideoDevice(
-          devices[0].deviceId,
+          device.deviceId,
           cameraElement,
           async (result, error) => {
             if (cancelled) return;

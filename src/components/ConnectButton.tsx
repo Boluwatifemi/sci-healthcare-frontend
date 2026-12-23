@@ -28,7 +28,6 @@ export function ConnectButton() {
     connect,
     disconnect,
   } = useWallet();
-  const { t } = useLocaleContext();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   // Null until the wallet kit says nothing is installed; then the guidance

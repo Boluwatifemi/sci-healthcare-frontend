@@ -2,14 +2,17 @@ import { batchSettleMethod } from './batch-settle';
 import type { xdr } from '@stellar/stellar-sdk';
 
 import { claimOrQueue } from './claim-queue';
-import { config, isTestnet } from './config';
+import { config, isTestnet, sponsorEnabled } from './config';
 import {
   FaucetClient,
+  ProviderCategory,
+  ReceiptClient,
   RegistryClient,
   SponsorClient,
   VoucherClient,
 } from './contracts';
 import { ProviderStatus } from './contracts/generated/registry';
+import type { SponsorRules } from './sponsor-rules';
 import {
   arg,
   invokeContract,
@@ -23,7 +26,13 @@ import {
   type SignFn,
 } from './stellar';
 
-export { RegistryClient, VoucherClient, FaucetClient } from './contracts';
+export {
+  RegistryClient,
+  VoucherClient,
+  FaucetClient,
+  ReceiptClient,
+  ProviderCategory,
+} from './contracts';
 
 /**
  * Typed wrappers for every contract call the app makes.
@@ -59,6 +68,18 @@ function getFaucetClient() {
   });
 }
 
+function getReceiptClient() {
+  return new ReceiptClient({
+    contractId: config.contracts.receipt,
+    networkPassphrase: config.networkPassphrase,
+    rpcUrl: config.rpcUrl,
+  });
+}
+
+function getSponsorClient() {
+  return new SponsorClient(config.contracts.sponsor);
+}
+
 export type CreateVoucherParams = {
   funder: string;
   beneficiaryRef: string;
@@ -85,39 +106,6 @@ function createVoucherArgs(params: CreateVoucherParams): xdr.ScVal[] {
     amount: params.amount,
     expires_at: BigInt(params.expiresAt),
   });
-}
-
-/**
- * `create_voucher_with_options` arguments, encoded against the contract's
- * published ABI. Built here rather than through the checked-in voucher
- * bindings because those predate the options method.
- */
-async function createVoucherOptionsArgs(
-  params: CreateVoucherParams,
-  options: { presenceCommitment?: string; disputeWindow?: number },
-): Promise<xdr.ScVal[]> {
-  const clean = params.beneficiaryRef.startsWith('0x')
-    ? params.beneficiaryRef.slice(2)
-    : params.beneficiaryRef;
-  const commitment = options.presenceCommitment
-    ? await arg.bytes32(options.presenceCommitment)
-    : null;
-  return [
-    await arg.address(params.funder),
-    await arg.bytes32(clean),
-    await arg.address(params.provider),
-    await arg.u32(params.serviceCode),
-    await arg.i128(params.amount),
-    await arg.u64(params.expiresAt),
-    await arg.struct({
-      presence_commitment: await arg.option(commitment),
-      dispute_window: await arg.option(
-        options.disputeWindow === undefined
-          ? null
-          : await arg.u64(options.disputeWindow),
-      ),
-    }),
-  ];
 }
 
 export const voucher = {
@@ -496,13 +484,74 @@ export const voucher = {
     );
   },
 
-  /** resolve_dispute(admin, voucher_id, refund_funder) */
+  /** resolve_dispute(admin, voucher_id, refund_funder): admin routes escrow to one party. */
   async resolveDispute(
     admin: string,
     voucherId: string,
     refundFunder: boolean,
     sign: SignFn,
   ) {
+    const client = getVoucherClient();
+    const args = client.spec.funcArgsToScVals('resolve_dispute', {
+      admin,
+      voucher_id: BigInt(voucherId),
+      refund_funder: refundFunder,
+    });
+    return invokeContract(
+      config.contracts.voucher,
+      'resolve_dispute',
+      args,
+      admin,
+      sign,
+    );
+  },
+
+  /** resolve_split(admin, voucher_id, to_provider): admin splits escrow, routing `to_provider` to the clinic. */
+  async resolveSplit(
+    admin: string,
+    voucherId: string,
+    toProvider: bigint,
+    sign: SignFn,
+  ) {
+    const client = getVoucherClient();
+    const args = client.spec.funcArgsToScVals('resolve_split', {
+      admin,
+      voucher_id: BigInt(voucherId),
+      to_provider: toProvider,
+    });
+    return invokeContract(
+      config.contracts.voucher,
+      'resolve_split',
+      args,
+      admin,
+      sign,
+    );
+  },
+
+  /** redirect(funder, voucher_id, new_provider): move a funded voucher to another clinic (#287). */
+  async redirect(
+    funder: string,
+    voucherId: string,
+    newProvider: string,
+    sign: SignFn,
+  ) {
+    const client = getVoucherClient();
+    const args = client.spec.funcArgsToScVals('redirect', {
+      funder,
+      voucher_id: BigInt(voucherId),
+      new_provider: newProvider,
+    });
+    return invokeContract(
+      config.contracts.voucher,
+      'redirect',
+      args,
+      funder,
+      sign,
+    );
+  },
+
+  /** Current administrator of the voucher contract. */
+  async getAdmin(): Promise<string> {
     const client = getVoucherClient();
     const args = client.spec.funcArgsToScVals('get_admin', {});
     return readContract<string>(config.contracts.voucher, 'get_admin', args);
@@ -728,22 +777,6 @@ export const registry = {
     return invokeContract(
       config.contracts.registry,
       'remove_service',
-      args,
-      provider,
-      sign,
-    );
-  },
-
-  /** retire(provider_addr, reason_code). Moves a provider to Retired state permanently. */
-  async retire(provider: string, reasonCode: number, sign: SignFn) {
-    const client = getRegistryClient();
-    const args = client.spec.funcArgsToScVals('retire', {
-      provider_addr: provider,
-      reason_code: reasonCode,
-    });
-    return invokeContract(
-      config.contracts.registry,
-      'retire',
       args,
       provider,
       sign,

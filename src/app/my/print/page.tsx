@@ -273,25 +273,6 @@ export default function PrintableCareSummaryPage() {
                         />
                       </td>
                     </tr>
-                    {state.status === 'mismatch' && (
-                      <tr>
-                        <td colSpan={6} className="pb-3">
-                          <Alert>
-                            <div className="font-semibold">{t('print.mismatch')}</div>
-                            <ul className="mt-1 space-y-0.5">
-                              {state.mismatches.map((m) => (
-                                <li key={m.field}>
-                                  {t('print.fieldMismatch', {
-                                    field: fieldLabel(m.field),
-                                    displayed: fieldValue(m.field, m.displayed),
-                                    onChain: fieldValue(m.field, m.onChain),
-                                  })}
-                                </li>
-                              ))}
-                            </ul>
-                          </Alert>
-                        </td>
-                      </tr>
                       {state.status === 'mismatch' && (
                         <tr>
                           <td colSpan={6} className="pb-3">

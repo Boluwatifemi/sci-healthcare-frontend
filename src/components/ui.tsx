@@ -176,7 +176,15 @@ export function ExplorerLink( { href, children }: { href: string; children: Reac
   );
 }
 
-export function NavLink( { href, children }: { href: string; children: ReactNode }) {
+export function NavLink({
+  href,
+  children,
+  compact = false,
+}: {
+  href: string;
+  children: ReactNode;
+  compact?: boolean;
+}) {
   return (
     <Link
       href={href}

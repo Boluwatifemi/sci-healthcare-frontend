@@ -86,6 +86,8 @@ export type BackendState = {
   ready?: Record<string, unknown>;
   /** `GET /version` (#168). */
   version?: Record<string, unknown>;
+  /** `GET /governance` contract-governance snapshot. */
+  governance?: Record<string, unknown>;
   /**
    * `GET /services` service catalogue. Each item is a `ServiceCatalogueItem`
    * with `code`, `labels`, `clinicCount`, `minPrice`/`maxPrice` and an
@@ -310,6 +312,7 @@ export async function mockBackend(
         return json({ message: 'Not found' }, 404);
       }
       if (parts.length === 2) {
+        const voucherId = parts[1]!;
         const converge = state.voucherConverges;
         if (converge) {
           const seen = (readsByVoucher.get(voucherId) ?? 0) + 1;
@@ -326,7 +329,7 @@ export async function mockBackend(
             }
           }
         }
-        const v = state.voucherById?.[parts[1]];
+        const v = state.voucherById?.[voucherId];
         if (v) return json(v);
         return json({ message: 'Not found' }, 404);
       }

@@ -289,7 +289,7 @@ test('expiry reminders are opt-in and persist for offline delivery', async ({
     .toHaveLength(1);
 
   await context.setOffline(true);
-  const storedReminder = (await scheduledReminders())[0];
+  const storedReminder = (await scheduledReminders())[0]!;
   expect(storedReminder.expiresAt).toBe(expiresAt);
   expect(storedReminder.notifyAt).toBe(expiresAt - 3 * 24 * 60 * 60 * 1000);
 });

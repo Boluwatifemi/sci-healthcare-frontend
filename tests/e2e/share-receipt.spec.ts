@@ -103,7 +103,7 @@ test.describe('Share a receipt (#122)', () => {
       .click();
 
     await expect.poll(async () => (await sharedPayloads(page)).length).toBe(1);
-    const [shared] = await sharedPayloads(page);
+    const shared = (await sharedPayloads(page))[0]!;
     const origin = new URL(page.url()).origin;
     expect(shared.title).toBe('Care receipt #7');
     expect(shared.text).toContain(
@@ -194,7 +194,7 @@ test.describe('Share a receipt (#122)', () => {
       .click();
 
     await expect.poll(async () => (await sharedPayloads(page)).length).toBe(1);
-    const [shared] = await sharedPayloads(page);
+    const shared = (await sharedPayloads(page))[0]!;
     const origin = new URL(page.url()).origin;
     expect(shared.text).toContain(
       'Care receipt for voucher #7: Outpatient consult',

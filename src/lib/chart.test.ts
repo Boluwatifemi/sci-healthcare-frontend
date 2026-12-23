@@ -76,8 +76,8 @@ describe('Chart Utilities', () => {
       });
 
       expect(layout).toHaveLength(3);
-      expect(layout[0].height).toBeGreaterThan(0);
-      expect(layout[2].height).toBeGreaterThan(layout[0].height);
+      expect(layout[0]!.height).toBeGreaterThan(0);
+      expect(layout[2]!.height).toBeGreaterThan(layout[0]!.height);
     });
   });
 

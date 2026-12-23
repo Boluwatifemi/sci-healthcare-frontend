@@ -14,8 +14,8 @@ describe('decodeTransactionDetails (#334)', () => {
   it('decodes mock XDR returning safe mock operation details', async () => {
     const details = await decodeTransactionDetails('sci-sep7-mock:create_voucher');
     expect(details.operations).toHaveLength(1);
-    expect(details.operations[0].method).toBe('create_voucher');
-    expect(details.operations[0].args?.find((a) => a.name === 'beneficiary_ref')?.value).toMatch(
+    expect(details.operations[0]!.method).toBe('create_voucher');
+    expect(details.operations[0]!.args?.find((a) => a.name === 'beneficiary_ref')?.value).toMatch(
       /^0x[0-9a-fA-F]+$/,
     );
   });
@@ -50,7 +50,7 @@ describe('decodeTransactionDetails (#334)', () => {
     expect(decoded.sequence).toBe('101');
     expect(decoded.operations).toHaveLength(1);
 
-    const op = decoded.operations[0];
+    const op = decoded.operations[0]!;
     expect(op.type).toBe('invokeHostFunction');
     expect(op.contractId).toBe(contractId);
     expect(op.method).toBe('create_voucher');

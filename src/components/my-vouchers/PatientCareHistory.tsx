@@ -194,7 +194,7 @@ export function PatientCareHistory() {
         await cameraElement.play();
 
         controls = await reader.decodeFromVideoDevice(
-          devices[0].deviceId,
+          devices[0]?.deviceId,
           cameraElement,
           async (result, err) => {
             if (cancelled) return;
@@ -409,7 +409,7 @@ export function PatientCareHistory() {
                     receipt={{
                       voucherId: r.voucherId,
                       service: r.serviceLabel ?? `Service ${r.serviceCode}`,
-                      clinic: r.providerName,
+                      clinic: r.providerName ?? null,
                       amount: r.amountDisplay,
                       settledOn: formatDate(r.settledAt),
                     }}

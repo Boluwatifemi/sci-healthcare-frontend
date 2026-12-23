@@ -12,6 +12,12 @@
  * searchable.
  */
 import { isTransactionPending, subscribePendingTransactions } from './pending-tx';
+import {
+  STORAGE_KEYS,
+  getStorageItem,
+  removeStorageItem,
+  setStorageItem,
+} from './storage';
 
 export async function beneficiaryRef(identifier: string, key: string): Promise<string> {
   const id = identifier.trim().toLowerCase();
@@ -326,7 +332,7 @@ function encodeBytes(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
-function decodeBytes(value: string): Uint8Array {
+function decodeBytes(value: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
 }
 
@@ -365,7 +371,7 @@ function parseEncryptedPatients(
 
 async function deriveStorageKey(
   passphrase: string,
-  salt: Uint8Array,
+  salt: Uint8Array<ArrayBuffer>,
   iterations: number,
 ) {
   const material = await crypto.subtle.importKey(
@@ -464,7 +470,7 @@ async function persist(store: SavedPatientStore): Promise<boolean> {
         unlockedKey,
       );
       const existing = parseEncryptedPatients(
-        localStorage.getItem(PATIENTS_STORAGE),
+        getStorageItem(PATIENTS_STORAGE),
       );
       if (!existing) return false;
       envelope.salt = existing.salt;
@@ -527,7 +533,7 @@ export const localIdentity = {
           removeStorageItem(LEGACY_KEY_STORAGE);
         }
       }
-      const requested = localStorage.getItem(SELECTED_STORAGE) ?? '';
+      const requested = getStorageItem(SELECTED_STORAGE) ?? '';
       const selectedNickname = patients.some(
         (patient) => patient.nickname === requested,
       )
@@ -581,7 +587,7 @@ export const localIdentity = {
     if (typeof window === 'undefined') return false;
     try {
       const envelope = parseEncryptedPatients(
-        localStorage.getItem(PATIENTS_STORAGE),
+        getStorageItem(PATIENTS_STORAGE),
       );
       if (!envelope) return false;
       const result = await decryptPatients(envelope, passphrase);

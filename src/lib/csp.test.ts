@@ -6,6 +6,7 @@ import {
   TRUSTED_TYPES_POLICY,
 } from './csp';
 import { WALLET_INSTALL_ORIGINS } from './wallet-guidance';
+import { FX_RATES_ORIGIN, FX_RATES_URL } from './local-currency';
 
 /**
  * The policy is a pure function of the build environment so it can be

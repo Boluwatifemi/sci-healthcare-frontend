@@ -720,7 +720,7 @@ async function invoke(
     if (contractId !== config.contracts.voucher || method !== 'create_voucher' || args.length !== 6) {
       throw new Error('Only voucher funding can use sponsored fees.');
     }
-    const amount: unknown = scValToNative(args[4]);
+    const amount: unknown = scValToNative(args[4]!);
     if (typeof amount !== 'bigint') throw new Error('Invalid sponsored voucher amount.');
     sponsor.requireSponsorship(amount);
   }
@@ -738,6 +738,7 @@ async function invoke(
     !sponsored,
     180,
     fee,
+    sign,
   );
   if (isMockRpc() && !sponsored) {
     const delay = mockRpcDelayMs();
@@ -883,6 +884,8 @@ async function prepareInvocation(
   allowMock: boolean,
   timeoutSeconds = 180,
   fee?: bigint,
+  signForRestore?: SignFn,
+  restoreAttempted = false,
 ): Promise<PreparedInvocation> {
   if (allowMock && isMockRpc()) {
     recordMockCall({ kind: 'invoke', contractId, method }, recordArgs(args));
@@ -1205,7 +1208,7 @@ async function mockReadResult<T>(
       return '' as T;
     case 'quote': {
       const { scValToNative } = await loadSdk();
-      const amount = scValToNative(args[0]) as bigint;
+      const amount = scValToNative(args[0]!) as bigint;
       return [0n, amount] as unknown as T;
     }
     case 'get_provider':

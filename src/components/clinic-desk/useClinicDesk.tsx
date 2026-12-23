@@ -171,7 +171,7 @@ export function useClinicDesk() {
     if (!address || settleable.length === 0) return;
     setSettleAllBusy(true);
     setSettleSummary(null);
-    setSettleProgress({ done: 0, total: settleable.length, currentId: settleable[0].id });
+    setSettleProgress({ done: 0, total: settleable.length, currentId: settleable[0]!.id });
 
     try {
       const res = await protocol.settleMany(

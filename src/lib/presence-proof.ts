@@ -11,6 +11,11 @@
  */
 
 const SECRET_BYTES = 16;
+import {
+  getPrefixedStorageItem,
+  setPrefixedStorageItem,
+} from './storage';
+
 const SECRET_STORAGE_PREFIX = 'sci-presence-secret:';
 const SCANNED_STORAGE_PREFIX = 'sci-presence-code:';
 
@@ -55,24 +60,17 @@ export function parsePresenceQrPayload(
     value.trim(),
   );
   if (!match) return null;
-  return { voucherId: match[1], secret: match[2].toLowerCase() };
+  return { voucherId: match[1]!, secret: match[2]!.toLowerCase() };
 }
 
 /** Remember a secret locally so its funder can print the pass again. */
 export function savePresenceSecret(voucherId: string, secret: string): void {
-  try {
-    window.localStorage.setItem(`${SECRET_STORAGE_PREFIX}${voucherId}`, secret);
-  } catch {
-    // Storage disabled; the QR shown right after funding still works.
-  }
+  // Storage disabled; the QR shown right after funding still works.
+  setPrefixedStorageItem(SECRET_STORAGE_PREFIX, voucherId, secret);
 }
 
 export function getPresenceSecret(voucherId: string): string | null {
-  try {
-    return window.localStorage.getItem(`${SECRET_STORAGE_PREFIX}${voucherId}`);
-  } catch {
-    return null;
-  }
+  return getPrefixedStorageItem(SECRET_STORAGE_PREFIX, voucherId);
 }
 
 /**

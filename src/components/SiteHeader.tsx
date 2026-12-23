@@ -6,6 +6,7 @@ import { useEffect, useId, useState } from 'react';
 
 import { NavLink } from '@/components/ui';
 import { KeyboardShortcuts } from '@/components/KeyboardShortcuts';
+import { sponsorEnabled } from '@/lib/config';
 import { useAdminAccess } from '@/lib/hooks';
 import { useWallet } from '@/lib/wallet';
 import { useLocaleContext } from '@/i18n/LocaleContext';

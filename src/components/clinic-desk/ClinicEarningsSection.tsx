@@ -17,7 +17,7 @@ export interface ClinicEarningsSectionProps {
 }
 
 export function monthLabel(month: string, locale: string): string {
-  const [year, monthNumber] = month.split('-').map(Number);
+  const [year = 0, monthNumber = 1] = month.split('-').map(Number);
   const tag = locale === 'fr' ? 'fr-FR' : locale === 'sw' ? 'sw-KE' : 'en-GB';
   return new Intl.DateTimeFormat(tag, {
     month: 'short',

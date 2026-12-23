@@ -103,7 +103,7 @@ jobs:
           fi
           cat /tmp/build-without-config.log
           grep -q 'NEXT_PUBLIC_VOUCHER_CONTRACT_ID' /tmp/build-without-config.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: next-build
           path: .next/
@@ -141,13 +141,16 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: next-build
           path: .next
-      # Fails when LCP, total JS or accessibility exceed the budgets in
-      # lighthouserc.json. Uploads a temporary-public-storage report whose
-      # URL appears in the logs, linked from the PR.
+      # Runs on every pull request and fails the check when the performance
+      # score drops below 0.8, or when LCP, total JS or accessibility exceed
+      # the budgets in lighthouserc.json (#571). The auto-merge bot only merges
+      # a pull request whose checks all pass, so a red Lighthouse check blocks
+      # the merge. Uploads a temporary-public-storage report whose URL appears
+      # in the logs, linked from the PR.
       - run: npx lhci autorun
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
@@ -214,8 +217,8 @@ jobs:
       NEXT_PUBLIC_RECEIPT_CONTRACT_ID: CBCJRI2BCZBMZNX77WWDC2NGSV4ZNAN5Q23XHYNBH6UTOQMPJHZGX5C7
       NEXT_PUBLIC_USDC_CONTRACT_ID: CCRLJ7FEIKTR3GBT3VQQPSIJGRBO2WPNMVFKJDP6AYGJQWECOR4QVE5M
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
           cache: npm

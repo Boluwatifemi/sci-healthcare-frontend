@@ -27,6 +27,9 @@ export const STORAGE_KEYS = {
   FAVOURITES: 'sci-favourite-clinics',
   OFFLINE_TX: 'sci-offline-tx-v1',
   STAFF_NOTES: 'sci:staff-notes',
+  EXPIRY_REMINDERS: 'expiry-reminders-enabled',
+  LOCAL_CURRENCY: 'sci-local-currency',
+  FX_CACHE: 'sci-fx-rates',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
@@ -153,6 +156,24 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
     duration: 'Persistent',
     sensitive: false,
   },
+  {
+    key: STORAGE_KEYS.EXPIRY_REMINDERS,
+    purpose: 'Opt-in preference for browser expiry reminders on funded vouchers.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.LOCAL_CURRENCY,
+    purpose: 'Selected display-only local currency for approximate USDC amounts.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.FX_CACHE,
+    purpose: 'Cached daily exchange rates for display-only local currency estimates.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
 ] as const;
 
 function getStorage(): Storage | null {
@@ -205,6 +226,38 @@ export function removeStorageItem(key: StorageKey): boolean {
   if (!storage) return false;
   try {
     storage.removeItem(key);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Reads a key built from a registered prefix plus an id (for example a
+ * per-voucher presence secret). Dynamic keys cannot be declared as one
+ * literal in `STORAGE_KEYS`, so they use this helper instead of touching
+ * `localStorage` directly.
+ */
+export function getPrefixedStorageItem(prefix: string, id: string): string | null {
+  const storage = getStorage();
+  if (!storage) return null;
+  try {
+    return storage.getItem(`${prefix}${id}`);
+  } catch {
+    return null;
+  }
+}
+
+/** Writes a key built from a registered prefix plus an id. */
+export function setPrefixedStorageItem(
+  prefix: string,
+  id: string,
+  value: string,
+): boolean {
+  const storage = getStorage();
+  if (!storage) return false;
+  try {
+    storage.setItem(`${prefix}${id}`, value);
     return true;
   } catch {
     return false;

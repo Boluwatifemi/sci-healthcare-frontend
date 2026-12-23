@@ -13,6 +13,16 @@ four; the pull request template asks which ones you ran.
 `npm run test:e2e` and `npm run test:visual` build and serve the app on port
 3100 themselves (`playwright.config.ts`), so run them one at a time.
 
+## Lighthouse CI
+
+The `lighthouse` job in `.github/workflows/ci.yml` runs on every pull request
+against the production build on three routes (`/`, `/my`, `/clinic`).
+`lighthouserc.json` fails the job when the performance category score drops
+below **0.8**, or when accessibility (0.9), LCP (3000 ms) or total JavaScript
+(700 KiB) exceed their budgets. A red job fails CI, and the auto-merge bot
+will not merge a pull request while any check is red. Run the same check
+locally with `npm run build && npm run lighthouse` (Chrome is required).
+
 ## The test seam
 
 `src/lib/e2e-seam.ts` is the only place the app looks for test hooks, and

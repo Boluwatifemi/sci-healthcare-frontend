@@ -144,6 +144,20 @@ export const VoucherError = {
   15: { message: 'InvalidFee' },
   16: { message: 'MathOverflow' },
   17: { message: 'NoPendingAdmin' },
+  18: { message: 'ServiceUnavailable' },
+  19: { message: 'AttestationCapReached' },
+  20: { message: 'InvalidAttestationCap' },
+  21: { message: 'InvalidAttesterShare' },
+  22: { message: 'AmountNotReduced' },
+  23: { message: 'EscrowShortfall' },
+  24: { message: 'TokenTransferFailed' },
+  25: { message: 'ProviderAtCapacity' },
+  26: { message: 'EscrowCapReached' },
+  27: { message: 'InvalidEscrowCap' },
+  28: { message: 'PresenceProofRequired' },
+  29: { message: 'InvalidPresenceProof' },
+  30: { message: 'NoPresenceCommitment' },
+  31: { message: 'InvalidDisputeWindow' },
 };
 
 /**
