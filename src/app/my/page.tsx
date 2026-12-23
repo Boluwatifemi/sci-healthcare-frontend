@@ -47,6 +47,7 @@ import { ShareReceiptButton } from '@/components/ShareReceiptButton';
 import { SavedPatientControls } from '@/components/SavedPatientControls';
 import { SecretKeyInput } from '@/components/SecretKeyInput';
 import { RecentVouchers } from '@/components/RecentVouchers';
+import { VoucherRecommendations } from '@/components/VoucherRecommendations';
 import { ExpiryReminders } from '@/components/ExpiryReminders';
 import { TestUsdc } from '@/components/TestUsdc';
 import { VoucherRow } from '@/components/VoucherRow';
@@ -611,6 +612,7 @@ export default function MyPage() {
     <div className="space-y-8">
       <TestUsdc />
       <RecentVouchers />
+      <VoucherRecommendations providers={providers} vouchers={walletFunded} />
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">

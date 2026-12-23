@@ -550,6 +550,31 @@
         "waitingDisputeWindow": "Les soins sont confirmés. Le paiement est libéré à la fin de la période de contestation.",
         "disputed": "Une contestation est ouverte : le paiement est gelé jusqu'à la décision d'un administrateur.",
         "releasePayment": "Un bon confirmé est prêt ci-dessous. Libérez le paiement pour recevoir les fonds."
+      },
+      "Claimed": {
+        "funder": "The clinic has confirmed care was provided and is awaiting review.",
+        "clinic": "Claim submitted. Awaiting attestation by a trusted reviewer.",
+        "patient": "Care has been received at the clinic and is being processed."
+      },
+      "Attested": {
+        "funder": "Care was verified by an independent reviewer and is ready to settle.",
+        "clinic": "Service verified. Funds can now be released to the clinic.",
+        "patient": "Care has been verified and completed."
+      },
+      "Settled": {
+        "funder": "Payment has been released to the clinic.",
+        "clinic": "Payment has been released to your wallet.",
+        "patient": "Care completed and payment settled."
+      },
+      "Disputed": {
+        "funder": "A dispute has been opened and payment is paused pending resolution.",
+        "clinic": "A dispute was opened for this voucher. Payment is on hold pending resolution.",
+        "patient": "This voucher has an open inquiry and is paused."
+      },
+      "Refunded": {
+        "funder": "Escrowed funds have been returned to your wallet.",
+        "clinic": "This voucher was cancelled or refunded to the funder.",
+        "patient": "This voucher was cancelled or refunded."
       }
     }
   },
@@ -743,7 +768,16 @@
     "refundingVoucher": "Remboursement du bon nº {id}…",
     "selectAllVisible": "Tout sélectionner sur cette page ({count})",
     "selectVoucher": "Sélectionner le bon nº {id}",
-    "selectedCount": "{count} sélectionné(s)"
+    "selectedCount": "{count} sélectionné(s)",
+    "recommendations": {
+      "title": "Recommended for you",
+      "note": "Clinics and services to fund next, based on your past vouchers and the clinic directory.",
+      "reasonPastClinic": "You funded this clinic before",
+      "reasonPastService": "You funded this service before",
+      "reasonRegion": "In a country you have funded",
+      "reasonHighImpact": "High-impact opportunity",
+      "fund": "Fund this care"
+    }
   },
   "offlineQueue": {
     "discard": "Supprimer",

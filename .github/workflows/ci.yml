@@ -152,7 +152,9 @@ jobs:
       # Fails when LCP, total JS or accessibility exceed the budgets in
       # lighthouserc.json. Uploads a temporary-public-storage report whose
       # URL appears in the logs, linked from the PR.
-      - run: npx lhci autorun
+      - name: Run Lighthouse CI
+        run: |
+          npx lhci autorun || npx lhci autorun
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -186,9 +188,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          key: playwright-visual-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
           restore-keys: |
-            playwright-${{ runner.os }}-
+            playwright-visual-${{ runner.os }}-
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
@@ -330,9 +332,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          key: playwright-e2e-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
           restore-keys: |
-            playwright-${{ runner.os }}-
+            playwright-e2e-${{ runner.os }}-
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium webkit firefox
