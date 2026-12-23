@@ -187,6 +187,13 @@ export type BeneficiaryWallet = {
   totalSpendDisplay: string | null;
 };
 
+export type AdminDashboard = {
+  stats: Stats;
+  ready: ReadyStatus;
+  activeVouchers: number;
+  disputedVouchers: number;
+};
+
 /**
  * Normalises the payload of `GET /vouchers/:id/events` into a plain list.
  *
@@ -457,6 +464,34 @@ export const api = {
       vouchers,
       receipts,
       totalSpendDisplay: firstReceiptPage.totalSpendDisplay ?? null,
+    };
+  },
+
+  /** Aggregates the existing indexer endpoints used by the admin overview. */
+  adminDashboard: async (): Promise<AdminDashboard> => {
+    const countByStatus = async (status: string): Promise<number> => {
+      const pageSize = 100;
+      let offset = 0;
+      for (;;) {
+        const page = await client.vouchers({ status, limit: pageSize, offset });
+        if (typeof page.total === 'number') return page.total;
+        offset += page.vouchers.length;
+        if (page.vouchers.length < pageSize) return offset;
+      }
+    };
+
+    const statuses = ['Funded', 'Claimed', 'Attested', 'Disputed'] as const;
+    const [stats, ready, ...counts] = await Promise.all([
+      client.stats(),
+      api.ready(),
+      ...statuses.map((status) => countByStatus(status)),
+    ]);
+
+    return {
+      stats,
+      ready,
+      activeVouchers: counts.reduce((total, count) => total + count, 0),
+      disputedVouchers: counts[statuses.length - 1] ?? 0,
     };
   },
 

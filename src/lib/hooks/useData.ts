@@ -4,6 +4,7 @@ import useSWR, { mutate as globalMutate, type SWRConfiguration } from 'swr';
 
 import {
   api,
+  type AdminDashboard,
   type Attester,
   type BeneficiaryWallet,
   type DailyStats,
@@ -594,6 +595,28 @@ export function useAdminAccess(address: string | null | undefined) {
     isLoading,
     error:
       error instanceof Error ? error.message : error ? String(error) : null,
+  };
+}
+
+/** Admin-only operations and indexer health summary. */
+export function useAdminDashboard(
+  enabled: boolean,
+  config?: SWRConfiguration<AdminDashboard>,
+) {
+  const { data, error, isLoading, isValidating, mutate } =
+    useSWR<AdminDashboard>(
+      enabled ? 'admin-dashboard' : null,
+      () => api.adminDashboard(),
+      { refreshInterval: 30_000, shouldRetryOnError: false, ...config },
+    );
+
+  return {
+    dashboard: data ?? null,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+    isLoading,
+    isValidating,
+    mutate,
   };
 }
 

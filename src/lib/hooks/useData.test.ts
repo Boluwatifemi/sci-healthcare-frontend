@@ -8,6 +8,7 @@ import {
   invalidateProvider,
   invalidateVouchers,
   useAttesters,
+  useAdminDashboard,
   useBeneficiaryWallet,
   useDailyStats,
   useIsAttester,
@@ -643,6 +644,45 @@ describe('useBeneficiaryWallet', () => {
     expect(result.current.totalSpendDisplay).toBe('303.00');
     expect(result.current.error).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe('useAdminDashboard', () => {
+  it('loads aggregate counts and system health only when enabled', async () => {
+    respond((url) => {
+      if (url.pathname.endsWith('/ready')) {
+        return {
+          body: {
+            status: 'ready',
+            checks: { database: true, lagLedgers: 3, gapDetected: false },
+          },
+        };
+      }
+      if (url.pathname.endsWith('/stats')) return { body: stats };
+      if (url.pathname.endsWith('/vouchers')) {
+        return {
+          body: {
+            total: url.searchParams.get('status') === 'Disputed' ? 2 : 4,
+            vouchers: [],
+          },
+        };
+      }
+      throw new Error(`Unexpected dashboard request: ${url.pathname}`);
+    });
+
+    const disabled = renderHook(() => useAdminDashboard(false));
+    expect(disabled.result.current.dashboard).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+    disabled.unmount();
+
+    const { result } = renderHook(() =>
+      useAdminDashboard(true, { refreshInterval: 0 }),
+    );
+    await waitFor(() => expect(result.current.dashboard?.activeVouchers).toBe(14));
+    expect(result.current.dashboard?.disputedVouchers).toBe(2);
+    expect(result.current.dashboard?.stats.settledVouchers).toBe(1);
+    expect(result.current.dashboard?.ready.checks.lagLedgers).toBe(3);
+    expect(result.current.error).toBeNull();
   });
 });
 

@@ -11,11 +11,17 @@ import { formatCurrency, toAmountInput } from '@/lib/amounts';
 import { explorerTx } from '@/lib/config';
 import { disputeReasonLabel } from '@/lib/disputes';
 import { humaniseError, REGISTRY_ERRORS, VOUCHER_ERRORS } from '@/lib/errors';
-import { invalidateProvider, invalidateVouchers, useAdminAccess } from '@/lib/hooks';
+import {
+  invalidateProvider,
+  invalidateVouchers,
+  useAdminAccess,
+  useAdminDashboard,
+} from '@/lib/hooks';
 import { registry, voucher as voucherContract, type ProviderStanding } from '@/lib/protocol';
 import { parseSplitAmount, splitBreakdown } from '@/lib/split';
 import { useWallet } from '@/lib/wallet';
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { describeLag } from '@/lib/status';
 
 const PAGE_SIZE = 50;
 
@@ -33,6 +39,11 @@ export default function AdminPage() {
   const router = useRouter();
   const { address, signTransaction, connect } = useWallet();
   const { isAdmin, isLoading: checkingAdmin, error: accessError } = useAdminAccess(address);
+  const {
+    dashboard,
+    error: dashboardError,
+    isLoading: dashboardLoading,
+  } = useAdminDashboard(isAdmin);
   const { t } = useLocaleContext();
   const toast = useToast();
   const [offsets, setOffsets] = useState({ providers: 0, vouchers: 0, attesters: 0 });
@@ -229,6 +240,12 @@ export default function AdminPage() {
   if (!isAdmin) return null;
 
   const errors = [providerError, voucherError, attesterError].filter(Boolean);
+  const settlementRate =
+    dashboard && dashboard.stats.vouchers > 0
+      ? `${((dashboard.stats.settledVouchers / dashboard.stats.vouchers) * 100).toFixed(1)}%`
+      : dashboard
+        ? '0.0%'
+        : '—';
   const currentAction = action;
   const isProviderAction = currentAction?.kind === 'provider';
   const isResolution = currentAction?.kind === 'resolve';
@@ -269,6 +286,61 @@ export default function AdminPage() {
 
       {accessError && <Alert>{`Could not verify contract administrator: ${accessError}`}</Alert>}
       {errors.map((error) => <Alert key={String(error)}>{String(error)}</Alert>)}
+
+      <section aria-labelledby="system-health-heading" className="space-y-3">
+        <h2 id="system-health-heading" className="text-lg font-semibold">
+          System health overview
+        </h2>
+        {dashboardError && (
+          <Alert>{`Could not load the system health overview: ${dashboardError}`}</Alert>
+        )}
+        {dashboard?.ready.status === 'degraded' && (
+          <Alert>
+            The indexer reports degraded health. Check its readiness and ledger
+            lag before investigating missing or stale records.
+          </Alert>
+        )}
+        {dashboardLoading && !dashboard && (
+          <p role="status" className="text-sm text-[var(--color-ink-soft)]">
+            Loading system metrics…
+          </p>
+        )}
+        {dashboard && (
+          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: 'Active vouchers',
+                value: dashboard.activeVouchers.toLocaleString(),
+              },
+              {
+                label: 'Settlement rate',
+                value: settlementRate,
+                detail: `${dashboard.stats.settledVouchers.toLocaleString()} of ${dashboard.stats.vouchers.toLocaleString()} vouchers settled`,
+              },
+              {
+                label: 'Open disputes',
+                value: dashboard.disputedVouchers.toLocaleString(),
+              },
+              {
+                label: 'Indexer lag',
+                value: describeLag(dashboard.ready.checks.lagLedgers),
+              },
+            ].map((metric) => (
+              <Card key={metric.label} className="p-4">
+                <dt className="text-xs font-medium uppercase tracking-wide text-[var(--color-ink-soft)]">
+                  {metric.label}
+                </dt>
+                <dd className="mt-2 text-xl font-semibold">{metric.value}</dd>
+                {'detail' in metric && (
+                  <dd className="mt-1 text-xs text-[var(--color-ink-soft)]">
+                    {metric.detail}
+                  </dd>
+                )}
+              </Card>
+            ))}
+          </dl>
+        )}
+      </section>
 
       <section aria-labelledby="providers-heading" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
