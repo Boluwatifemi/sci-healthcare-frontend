@@ -28,6 +28,8 @@ test('keyboard shortcuts navigate, focus search, and stay out of text inputs', a
   await expect(help.getByText('Focus clinic search')).toBeVisible();
   await expect(help.getByText('Go to Clinics')).toBeVisible();
   await expect(help.getByText('Go to My vouchers')).toBeVisible();
+  await expect(help.getByText('Go to Clinic desk')).toBeVisible();
+  await expect(help.getByText('New voucher: find care to fund')).toBeVisible();
   await page.keyboard.press('Escape');
 
   await page.keyboard.press('g');
@@ -36,4 +38,10 @@ test('keyboard shortcuts navigate, focus search, and stay out of text inputs', a
   await page.keyboard.press('g');
   await page.keyboard.press('h');
   await expect(page).toHaveURL(/\/$/);
+
+  await page.keyboard.press('n');
+  await expect(page).toHaveURL(/\/services$/);
+  await page.keyboard.press('g');
+  await page.keyboard.press('c');
+  await expect(page).toHaveURL(/\/clinic$/);
 });
