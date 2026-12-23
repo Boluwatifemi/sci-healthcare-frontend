@@ -22,6 +22,7 @@ export const STORAGE_KEYS = {
   LEGACY_ID: 'sci:beneficiary-id',
   WALLET_CONNECTED: 'sci-wallet-connected',
   WALLET_ID: 'sci-wallet-id',
+  WALLET_ACTIVITY: 'sci:wallet-activity',
   THEME: 'sci-theme',
   ANALYTICS: 'sci-analytics',
   FAVOURITES: 'sci-favourite-clinics',
@@ -151,6 +152,12 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
   {
     key: STORAGE_KEYS.WALLET_ID,
     purpose: 'Identifier of the last connected wallet module.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.WALLET_ACTIVITY,
+    purpose: 'Recent wallet connection events for this browser; no wallet address or credentials.',
     duration: 'Persistent',
     sensitive: false,
   },

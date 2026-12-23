@@ -46,6 +46,7 @@ import {
   removeStorageItem,
   setStorageItem,
 } from './storage';
+import { recordWalletActivity } from './wallet-sessions';
 
 /**
  * Wallet connection.
@@ -387,6 +388,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     if (mocked) {
       setAddress(mocked);
       setWalletName('Mock Wallet');
+      recordWalletActivity('connected', 'Mock Wallet');
       return;
     }
     setConnecting(true);
@@ -421,6 +423,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       if (selectedId) {
         setStorageItem(SELECTED_WALLET_ID_KEY, selectedId);
       }
+      if (addr) {
+        recordWalletActivity('connected', getWalletDisplayName(selectedId));
+      }
     } catch (err) {
       // Closing the kit's own dialog is a change of mind, not a failure. A
       // refusal inside the wallet is answered, so the user knows it arrived.
@@ -451,6 +456,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       }
       removeStorageItem(CONNECTED_FLAG);
       removeStorageItem(SELECTED_WALLET_ID_KEY);
+      if (address) {
+        recordWalletActivity(
+          'disconnected',
+          walletName ?? 'Connected Wallet',
+        );
+      }
     } finally {
       setAddress(null);
       setWalletName(null);
@@ -460,7 +471,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       setWalletNetworkName(null);
       setNetworkMismatch(false);
     }
-  }, []);
+  }, [address, walletName]);
 
   const signTransaction = useCallback(
     async (xdr: string, context?: RestoreFootprintSignContext) => {
