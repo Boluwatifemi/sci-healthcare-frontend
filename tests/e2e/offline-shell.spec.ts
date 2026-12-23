@@ -236,7 +236,12 @@ test('indexer data is never cached, however patient-shaped it is', async ({ page
 test('expiry reminders are opt-in and persist for offline delivery', async ({
   page,
   context,
+  browserName,
 }) => {
+  test.skip(
+    browserName === 'webkit',
+    'WebKit never grants the notification permission to an automated page',
+  );
   const expiresAt = Date.now() + 10 * 24 * 60 * 60 * 1000;
   const voucher = FUNDED_VOUCHER('expiry-reminder');
   voucher.expiresAt = new Date(expiresAt).toISOString();

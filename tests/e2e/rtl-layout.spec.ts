@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { blockAnalytics } from '../analytics-guard';
 import { CLINIC } from './fixtures';
-import { mockBackend } from './helpers';
+import { hydrated, mockBackend } from './helpers';
 
 /**
  * Right-to-left layout (#131).
@@ -22,6 +22,8 @@ import { mockBackend } from './helpers';
 
 /** Flip the document by hand, as a translator checking a page would. */
 async function forceRtl(page: Page): Promise<void> {
+  // The app writes `dir` itself when it hydrates.
+  await hydrated(page.getByRole('main'));
   await page.evaluate(() => {
     document.documentElement.dir = 'rtl';
   });

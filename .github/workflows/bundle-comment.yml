@@ -1,0 +1,58 @@
+name: Bundle comment
+
+# Posts the bundle report (#512) on the pull request it describes, and keeps
+# that one comment up to date. Logic and tests: .github/scripts/bundle-comment.cjs.
+#
+# Security: CI runs pull request code with a read-only token, so it cannot
+# comment. This workflow can, and for that reason it runs the copy of itself on
+# the default branch and never checks out or executes code from the pull
+# request. It reads only the numbers CI measured, validates them, and writes
+# the text itself.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: bundle-comment-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  comment:
+    # Not a check on the pull request: workflow_run jobs report on main.
+    name: bundle comment
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            .github/scripts
+            scripts
+          persist-credentials: false
+
+      # Absent when the build failed, which CI already reports.
+      - id: report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        continue-on-error: true
+        with:
+          name: bundle-report
+          path: ${{ runner.temp }}/bundle-report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        if: steps.report.outcome == 'success'
+        env:
+          REPORT_DIR: ${{ runner.temp }}/bundle-report
+        with:
+          script: |
+            const run = require('./.github/scripts/bundle-comment.cjs');
+            await run({ github, context, core, directory: process.env.REPORT_DIR });

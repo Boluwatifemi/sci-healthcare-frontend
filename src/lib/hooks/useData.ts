@@ -425,9 +425,17 @@ export function useAttesters(
 /**
  * Hook for fetching and caching the service catalogue (GET /services).
  */
-export function useServices(config?: SWRConfiguration<ServicesResponse>) {
+export function useServices(
+  config?: SWRConfiguration<ServicesResponse>,
+  /** False skips the request, like `null` for `useProviders`. */
+  enabled = true,
+) {
   const { data, error, isLoading, isValidating, mutate } =
-    useSWR<ServicesResponse>('services', () => api.services(), config);
+    useSWR<ServicesResponse>(
+      enabled ? 'services' : null,
+      () => api.services(),
+      config,
+    );
 
   return {
     services: data?.services ?? [],

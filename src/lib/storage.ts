@@ -32,7 +32,17 @@ export const STORAGE_KEYS = {
   FX_CACHE: 'sci-fx-rates',
 } as const;
 
-export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
+/** Families of keys that end in a record id, one entry per record. */
+export const STORAGE_KEY_PREFIXES = {
+  PRESENCE_SECRET: 'sci-presence-secret:',
+} as const;
+
+type StorageKeyPrefix =
+  (typeof STORAGE_KEY_PREFIXES)[keyof typeof STORAGE_KEY_PREFIXES];
+
+export type StorageKey =
+  | (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS]
+  | `${StorageKeyPrefix}${string}`;
 
 export interface StorageEntry {
   key: StorageKey;
@@ -158,21 +168,28 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
   },
   {
     key: STORAGE_KEYS.EXPIRY_REMINDERS,
-    purpose: 'Opt-in preference for browser expiry reminders on funded vouchers.',
+    purpose: 'Whether voucher expiry reminders are turned on for this browser.',
     duration: 'Persistent',
     sensitive: false,
   },
   {
     key: STORAGE_KEYS.LOCAL_CURRENCY,
-    purpose: 'Selected display-only local currency for approximate USDC amounts.',
+    purpose: 'Currency chosen for the local estimate shown beside USDC prices.',
     duration: 'Persistent',
     sensitive: false,
   },
   {
     key: STORAGE_KEYS.FX_CACHE,
-    purpose: 'Cached daily exchange rates for display-only local currency estimates.',
+    purpose: 'Daily public exchange rates used for the local currency estimate.',
     duration: 'Persistent',
     sensitive: false,
+  },
+  {
+    // A prefix: one entry per voucher, ending in the voucher number.
+    key: STORAGE_KEY_PREFIXES.PRESENCE_SECRET,
+    purpose: 'Codes a patient must bring to the clinic, kept so the funder can print the pass again.',
+    duration: 'Persistent',
+    sensitive: true,
   },
 ] as const;
 
@@ -233,38 +250,6 @@ export function removeStorageItem(key: StorageKey): boolean {
 }
 
 /**
- * Reads a key built from a registered prefix plus an id (for example a
- * per-voucher presence secret). Dynamic keys cannot be declared as one
- * literal in `STORAGE_KEYS`, so they use this helper instead of touching
- * `localStorage` directly.
- */
-export function getPrefixedStorageItem(prefix: string, id: string): string | null {
-  const storage = getStorage();
-  if (!storage) return null;
-  try {
-    return storage.getItem(`${prefix}${id}`);
-  } catch {
-    return null;
-  }
-}
-
-/** Writes a key built from a registered prefix plus an id. */
-export function setPrefixedStorageItem(
-  prefix: string,
-  id: string,
-  value: string,
-): boolean {
-  const storage = getStorage();
-  if (!storage) return false;
-  try {
-    storage.setItem(`${prefix}${id}`, value);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
  * Clears all registered keys managed by this application.
  */
 export function clearAppStorage(): void {
@@ -274,6 +259,16 @@ export function clearAppStorage(): void {
     for (const entry of STORAGE_REGISTRY) {
       storage.removeItem(entry.key);
     }
+    // Collected first: removing while iterating shifts the indexes.
+    const prefixes = Object.values(STORAGE_KEY_PREFIXES);
+    const recordKeys: string[] = [];
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (key && prefixes.some((prefix) => key.startsWith(prefix))) {
+        recordKeys.push(key);
+      }
+    }
+    for (const key of recordKeys) storage.removeItem(key);
   } catch {
     // Ignore restricted access
   }

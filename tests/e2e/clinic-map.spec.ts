@@ -56,7 +56,7 @@ test('a map that fails to load leaves the rest of the directory up (#169)', asyn
   await page.route('**/_next/static/chunks/**', (route) => route.abort());
   await page.getByRole('button', { name: 'Map' }).click();
 
-  await expect(page.getByText('The map could not be shown')).toBeVisible();
+  await expect(page.getByText('The map could not be downloaded')).toBeVisible();
   await expect(
     page.getByText('Clinics without a published location'),
   ).toBeVisible();

@@ -39,12 +39,31 @@ function placeholders(text: string): string[] {
 
 const english = flatten(messages.en as unknown as Catalogue);
 
+/**
+ * Locales that shipped before they were translated. Hausa (#417) has a
+ * handful of strings and shows English for the rest. Delete the entry when
+ * the catalogue is finished: the last test fails if it is left behind.
+ */
+const INCOMPLETE: readonly string[] = ['ha'];
+
 describe('message catalogues', () => {
   it('holds every English key in every locale', () => {
     for (const locale of locales) {
+      if (INCOMPLETE.includes(locale)) continue;
       const catalogue = flatten(messages[locale] as unknown as Catalogue);
       const missing = [...english.keys()].filter((key) => !catalogue.has(key));
       expect(missing, `${locale} is missing keys`).toEqual([]);
+    }
+  });
+
+  it('lists only locales that really are incomplete', () => {
+    for (const locale of INCOMPLETE) {
+      const catalogue = flatten(
+        messages[locale as keyof typeof messages] as unknown as Catalogue,
+      );
+      expect([...english.keys()].every((key) => catalogue.has(key))).toBe(
+        false,
+      );
     }
   });
 

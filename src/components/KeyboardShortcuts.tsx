@@ -102,6 +102,8 @@ export function KeyboardShortcuts() {
       </button>
       <Modal open={helpOpen} onClose={closeHelp} title="Keyboard shortcuts">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+          <dt><kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd></dt>
+          <dd>Search everything</dd>
           <dt><kbd>/</kbd></dt>
           <dd>Focus clinic search</dd>
           <dt><kbd>g</kbd> then <kbd>h</kbd></dt>

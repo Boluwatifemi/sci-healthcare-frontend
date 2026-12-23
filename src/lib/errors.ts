@@ -1,4 +1,11 @@
+import { isChunkLoadError } from './chunk-error';
 import { config } from './config';
+import {
+  WalletRejectedError,
+  WalletTimeoutError,
+  errorText,
+} from './wallet-errors';
+import { CryptoUnavailableError } from './web-crypto';
 
 /**
  * Contract error codes, mirrored from the Rust `#[contracterror]` enums.
@@ -117,18 +124,18 @@ export const VOUCHER_ERRORS_I18N: Record<string, Record<number, string>> = {
     16: 'Le calcul a dépassé la capacité.',
     17: "Aucun transfert d'administration n'est en attente.",
     18: 'La clinique a suspendu ce service.',
+    19: "Cet attestateur a atteint la limite d'attestations du jour.",
+    20: "Le plafond d'attestations doit être d'au moins un.",
+    21: "La part de l'attestateur ne peut pas dépasser les frais du protocole.",
+    22: "Le nouveau montant n'est pas inférieur au montant sous séquestre.",
+    23: "Le contrat détient moins d'USDC que le montant sous séquestre de ce bon.",
+    24: "Le jeton a refusé le paiement. Rien n'a été transféré ; réessayez plus tard.",
     25: "Cette clinique est à capacité et n'accepte pas de nouveaux bons. Réessayez lorsque certains bons en cours seront réglés ou remboursés.",
+    26: 'Cette clinique a atteint sa limite de séquestre pour le moment.',
+    27: 'La limite de séquestre ne peut pas être négative.',
     28: "Ce bon nécessite le code apporté par le patient. Demandez-le à l'accueil et saisissez-le avant de réclamer.",
     29: 'Ce code ne correspond pas à ce bon.',
     30: 'Ce bon n’a pas été financé avec un code de présence.',
-    19: 'Ce certificateur a atteint sa limite quotidienne d’attestations.',
-    20: 'Le plafond d’attestations doit être d’au moins un.',
-    21: 'La part du certificateur ne peut pas dépasser les frais de protocole.',
-    22: 'Le nouveau montant n’est pas inférieur au montant séquestré.',
-    23: 'Le contrat détient moins d’USDC que ce bon n’en séquestre.',
-    24: 'Le jeton a refusé le paiement. Rien n’a été transféré ; réessayez plus tard.',
-    26: 'Cette clinique a atteint sa limite de séquestre pour le moment.',
-    27: 'La limite de séquestre ne peut pas être négative.',
     31: 'Cette période de contestation est hors de la plage autorisée.',
   },
   sw: {
@@ -150,18 +157,18 @@ export const VOUCHER_ERRORS_I18N: Record<string, Record<number, string>> = {
     16: 'Hesabu imezidi uwezo.',
     17: 'Hakuna makabidhiano ya usimamizi yanayosubiriwa.',
     18: 'Kliniki imesimamisha huduma hii.',
+    19: 'Mthibitishaji huyu amefikia kikomo cha uthibitisho cha leo.',
+    20: 'Kikomo cha uthibitisho lazima kiwe angalau kimoja.',
+    21: 'Sehemu ya mthibitishaji haiwezi kuzidi ada ya itifaki.',
+    22: 'Kiasi kipya si kidogo kuliko kiasi kilichoshikiliwa.',
+    23: 'Mkataba una USDC kidogo kuliko kiasi kinachoshikiliwa na vocha hii.',
+    24: 'Tokeni imekataa malipo. Hakuna kilichohamishwa; jaribu tena baadaye.',
     25: 'Kliniki hii imefikia uwezo wake na haipokei vocha mpya kwa sasa. Jaribu tena baadhi ya vocha zake zikitolewa au kurejeshwa.',
+    26: 'Kliniki hii imefikia kikomo chake cha fedha zinazoshikiliwa kwa sasa.',
+    27: 'Kikomo cha fedha zinazoshikiliwa hakiwezi kuwa hasi.',
     28: 'Vocha hii inahitaji msimbo alioletea mgonjwa. Mwombe apokeee na uuweke kabla ya kudai.',
     29: 'Msimbo huo haulingani na vocha hii.',
     30: 'Vocha hii haikufadhiliwa kwa msimbo wa uwepo.',
-    19: 'Mthibitishaji huyu amefikia kikomo chake cha uthibitishaji wa leo.',
-    20: 'Kikomo cha uthibitishaji lazima kiwe angalau kimoja.',
-    21: 'Sehemu ya mthibitishaji haiwezi kuzidi ada ya itifaki.',
-    22: 'Kiasi kipya si kidogo kuliko kiasi kilichowekwa kwenye akaunti ya udhamini.',
-    23: 'Mkataba unashikilia USDC kidogo kuliko kiasi cha vocha hii.',
-    24: 'Tokeni imekataa malipo. Hakuna kilichohamishwa; jaribu tena baadaye.',
-    26: 'Kliniki hii imefikia kikomo chake cha udhamini kwa sasa.',
-    27: 'Kikomo cha udhamini hakiwezi kuwa hasi.',
     31: 'Muda huo wa mzozo uko nje ya kiwango kinachoruhusiwa.',
   },
   yo: {
@@ -182,15 +189,6 @@ export const VOUCHER_ERRORS_I18N: Record<string, Record<number, string>> = {
     15: 'A kò gba owó ìsan yẹn.',
     16: 'Ìṣirò náà kọjá ààlà.',
     17: 'Kò sí ìfipáṣẹ́ alábòójútó tó ń dúró.',
-    19: 'Olùjẹ́rìí yìí ti dé ààlà ìjẹ́rìí rẹ̀ fún òní.',
-    20: 'Ààlà ìjẹ́rìí gbọ́dọ̀ jẹ́ ó kéré tán ọ̀kan.',
-    21: 'Ìpín olùjẹ́rìí kò lè kọjá owó ìlànà.',
-    22: 'Iye tuntun kò kéré sí iye tí a fi pamọ́.',
-    23: 'Àdéhùn náà kò ní USDC tó iye tí vóṣà yìí fi pamọ́.',
-    24: 'Tọ́kẹ̀nì kọ̀ ìsanwó náà. Kò sí ohun tí ó lọ; gbìyànjú lẹ́yìn.',
-    26: 'Kílíníkì yìí ti dé ààlà ìpamọ́ rẹ̀ báyìí.',
-    27: 'Ààlà ìpamọ́ kò lè jẹ́ òdì.',
-    31: 'Àkókò àríyànjiyàn yẹn wà níta ibi tí a gbà láàyè.',
   },
 };
 
@@ -310,7 +308,43 @@ export function humaniseError(
   table: Record<number, string> = VOUCHER_ERRORS,
   locale = 'en',
 ): string {
-  const message = err instanceof Error ? err.message : String(err);
+  if (err instanceof WalletRejectedError) {
+    if (locale === 'fr')
+      return "Vous avez refusé la demande dans votre portefeuille. Rien n'a été envoyé.";
+    if (locale === 'sw')
+      return 'Umekataa ombi kwenye pochi yako. Hakuna kilichotumwa.';
+    if (locale === 'yo')
+      return 'O kọ ìbéèrè náà nínú àpò rẹ. A kò fi nǹkan kan ránṣẹ́.';
+    return err.message;
+  }
+  if (err instanceof WalletTimeoutError) {
+    if (locale === 'fr')
+      return "Votre portefeuille n'a pas répondu à temps : rien n'a été envoyé. Ouvrez-le, puis réessayez.";
+    if (locale === 'sw')
+      return 'Pochi yako haikujibu kwa wakati, kwa hiyo hakuna kilichotumwa. Ifungue, kisha ujaribu tena.';
+    if (locale === 'yo')
+      return 'Àpò rẹ kò dáhùn ní àkókò, nítorí náà a kò fi nǹkan kan ránṣẹ́. Ṣí i, kí o sì tún gbìyànjú.';
+    return err.message;
+  }
+  if (isChunkLoadError(err)) {
+    if (locale === 'fr')
+      return "Une partie de l'application n'a pas pu être téléchargée. Vérifiez votre connexion, puis rechargez la page.";
+    if (locale === 'sw')
+      return 'Sehemu ya programu haikuweza kupakuliwa. Angalia muunganisho wako, kisha upakie ukurasa upya.';
+    if (locale === 'yo')
+      return 'Apá kan nínú ètò yìí kò lè wọlé. Ṣàyẹ̀wò ìsopọ̀ rẹ, kí o sì tún ojú-ìwé gbé.';
+    return 'Part of the app could not be downloaded. Check your connection, then reload the page.';
+  }
+  if (err instanceof CryptoUnavailableError) {
+    if (locale === 'fr')
+      return "Ce navigateur ne peut pas protéger les données du patient sur cette page : rien n'a été envoyé. Ouvrez l'application en https dans un navigateur à jour.";
+    if (locale === 'sw')
+      return 'Kivinjari hiki hakiwezi kulinda taarifa za mgonjwa kwenye ukurasa huu, kwa hiyo hakuna kilichotumwa. Fungua programu kwa https kwenye kivinjari kilichosasishwa.';
+    if (locale === 'yo')
+      return 'Aṣàwákiri yìí kò lè dáàbò bo ìsọfúnni aláìsàn lójú-ìwé yìí, nítorí náà a kò fi nǹkan kan ránṣẹ́. Ṣí ètò náà pẹ̀lú https nínú aṣàwákiri tuntun.';
+    return err.message;
+  }
+  const message = errorText(err);
   // Token failures surface through our contracts with the token's own error
   // number (a missing trustline is #13, which in the voucher table means
   // something else entirely), so recognise them by text before looking the

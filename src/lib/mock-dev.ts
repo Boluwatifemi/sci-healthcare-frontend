@@ -10,7 +10,7 @@
 
 import { config } from './config';
 
-export const isMockMode = config.mockMode;
+export const isMockMode = config.flags.mockMode;
 
 export const MOCK_FUNDER = 'GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR';
 export const MOCK_PROVIDER = 'GCATS5YOVB6ROX2WUNKGNQ2MP3GMXDMKSG2O4N5CLX3A6W4PZGZZI55U';

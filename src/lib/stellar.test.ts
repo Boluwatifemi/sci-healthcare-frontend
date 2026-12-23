@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   getAccountSpendableBalance,
+  invokeContract,
   simulateContractFee,
+  TransactionTimeoutError,
   usdcTrustlineFromAccount,
 } from './stellar';
 
@@ -175,5 +177,44 @@ describe('simulateContractFee', () => {
     expect(calls).toEqual([
       { kind: 'simulate', contractId: 'CCONTRACT', method: 'create_voucher' },
     ]);
+  });
+});
+
+/** The seam the wallet end-to-end tests stand on (#510). */
+describe('invokeContract against the mock network', () => {
+  const setup = (confirmations?: string[]) => {
+    const calls: { kind: string }[] = [];
+    vi.stubGlobal('window', {
+      __SCI_MOCK_RPC__: { calls, args: [], confirmations },
+    });
+    return () => calls.map(({ kind }) => kind);
+  };
+  const invoke = (sign: (xdr: string) => Promise<string>) =>
+    invokeContract('CCONTRACT', 'create_voucher', [], 'GACCOUNT', sign);
+
+  it('asks the wallet before it submits', async () => {
+    const kinds = setup();
+    const sign = vi.fn(async (xdr: string) => {
+      expect(kinds()).toEqual(['invoke']);
+      return xdr;
+    });
+    await expect(invoke(sign)).resolves.toMatchObject({ returnValue: 7n });
+    expect(sign).toHaveBeenCalledTimes(1);
+    expect(kinds()).toEqual(['invoke', 'submit']);
+  });
+
+  it('submits nothing when the wallet refuses', async () => {
+    const kinds = setup();
+    await expect(
+      invoke(() => Promise.reject(new Error('declined'))),
+    ).rejects.toThrow('declined');
+    expect(kinds()).toEqual(['invoke']);
+  });
+
+  it('can leave a transaction unconfirmed, then confirm the next', async () => {
+    setup(['timeout']);
+    const sign = async (xdr: string) => xdr;
+    await expect(invoke(sign)).rejects.toBeInstanceOf(TransactionTimeoutError);
+    await expect(invoke(sign)).resolves.toBeTruthy();
   });
 });

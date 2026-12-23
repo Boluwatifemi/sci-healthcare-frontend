@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { LocalEstimate } from '@/components/LocalEstimate';
 import { useServices } from '@/lib/hooks';
 import { formatCount, formatUsdc } from '@/lib/amounts';
 import { Alert, Button, Card, Empty } from '@/components/ui';
@@ -172,8 +173,11 @@ function ServiceCard({
               {t('services.clinicCount', { count: s.clinicCount })}
             </p>
           </div>
-          <span className="shrink-0 mono text-sm font-medium">
-            ${formatUsdc(s.minPrice, locale)}
+          <span className="flex shrink-0 flex-col items-end">
+            <span className="mono text-sm font-medium">
+              ${formatUsdc(s.minPrice, locale)}
+            </span>
+            <LocalEstimate amount={s.minPrice} />
           </span>
         </div>
 
@@ -182,7 +186,8 @@ function ServiceCard({
             {t('services.priceRange')}{' '}
             <span className="text-[var(--color-ink)]">
               ${formatUsdc(s.minPrice, locale)} – ${formatUsdc(s.maxPrice, locale)}
-            </span>
+            </span>{' '}
+            <LocalEstimate amount={s.minPrice} max={s.maxPrice} />
           </p>
         </div>
 

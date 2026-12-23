@@ -1,21 +1,36 @@
 'use client';
 
+import dynamic from 'next/dynamic';
+
 import { toBaseUnits } from '@/lib/amounts';
+import { saveScannedPresenceCode } from '@/lib/presence-proof';
 import { registry } from '@/lib/protocol';
 import { Button, Empty } from '@/components/ui';
 import { ClinicChecklist } from '@/components/ClinicChecklist';
-import { QrScannerModal } from '@/components/QrScannerModal';
 import { OfflineClaimQueue } from '@/components/OfflineClaimQueue';
 import { RecentVouchers } from '@/components/RecentVouchers';
 import { Sep24Cashout } from '@/components/Sep24Cashout';
+import { WidgetBoundary } from '@/components/WidgetBoundary';
 import {
+  ClinicCapacitySection,
+  ClinicDailySummarySection,
   ClinicEarningsSection,
+  ClinicPriceScheduleSection,
   ClinicRegistrationSection,
   ClinicServiceManagerSection,
   ClinicVoucherQueueSection,
   STANDING_TEXT,
   useClinicDesk,
 } from '@/components/clinic-desk';
+
+// The camera decoder is large, so it loads when the scanner is opened.
+const QrScannerModal = dynamic(
+  () =>
+    import('@/components/QrScannerModal').then(
+      (module) => module.QrScannerModal,
+    ),
+  { ssr: false },
+);
 
 export default function ClinicDeskPage() {
   const d = useClinicDesk();
@@ -25,13 +40,35 @@ export default function ClinicDeskPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="clinic-desk-page space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">{d.t('clinic.title')}</h1>
           <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
             {d.standing === null ? d.t('clinic.checking') : STANDING_TEXT[d.standing]}
           </p>
+          {d.standing !== null &&
+            d.standing !== 'Unregistered' &&
+            d.capacity !== undefined && (
+              <p
+                className={`mt-1 text-sm font-medium ${
+                  d.full
+                    ? 'text-[var(--color-danger)]'
+                    : 'text-[var(--color-brand)]'
+                }`}
+              >
+                {d.full
+                  ? d.t('clinic.capacityFull')
+                  : d.capacity === 0
+                    ? d.t('clinic.capacityUnlimitedShort', {
+                        open: d.outstanding ?? 0,
+                      })
+                    : d.t('clinic.capacityOutstanding', {
+                        open: d.outstanding ?? 0,
+                        max: d.capacity,
+                      })}
+              </p>
+            )}
         </div>
         <div>
           <Button
@@ -60,14 +97,22 @@ export default function ClinicDeskPage() {
         </div>
       </div>
 
-      <QrScannerModal
-        open={d.scannerOpen}
-        onClose={() => d.setScannerOpen(false)}
-        onScan={(voucherId) => {
-          d.setScannerOpen(false);
-          d.router.push(`/vouchers/${voucherId}`);
-        }}
-      />
+      {d.scannerOpen && (
+        <WidgetBoundary label="The scanner">
+          <QrScannerModal
+            open={d.scannerOpen}
+            onClose={() => d.setScannerOpen(false)}
+            onScan={(voucherId, presenceSecret) => {
+              d.setScannerOpen(false);
+              // The code stays in memory; it is never put in a URL or stored.
+              if (presenceSecret) {
+                saveScannedPresenceCode(voucherId, presenceSecret);
+              }
+              d.router.push(`/vouchers/${voucherId}`);
+            }}
+          />
+        </WidgetBoundary>
+      )}
 
       {d.standing !== null && (d.standing === 'Unregistered' || d.provider !== null) && (
         <ClinicChecklist
@@ -78,6 +123,20 @@ export default function ClinicDeskPage() {
       )}
       <RecentVouchers />
       <OfflineClaimQueue />
+
+      {d.standing !== null && d.standing !== 'Unregistered' && (
+        <ClinicDailySummarySection
+          dailyEarnings={d.dailyEarnings}
+          earningsLoading={d.loadingEarnings}
+          receiptsLoading={d.receiptsLoading}
+          earningsError={d.earningsError}
+          receiptsError={d.receiptsError}
+          now={d.now}
+          timeZone={d.timeZone}
+          locale={d.locale}
+          t={d.t}
+        />
+      )}
 
       {d.standing !== null && d.standing !== 'Unregistered' && (
         <ClinicEarningsSection
@@ -141,6 +200,45 @@ export default function ClinicDeskPage() {
           edit={d.edit}
           resetServiceForm={d.resetServiceForm}
           locale={d.locale}
+          t={d.t}
+        />
+      )}
+
+      {d.standing === 'Active' && (
+        <ClinicCapacitySection
+          capacity={d.capacity}
+          submitting={d.busy}
+          onSave={(maxOutstanding) =>
+            void d.submit(() =>
+              registry.setCapacity(
+                d.address!,
+                maxOutstanding,
+                d.signTransaction!,
+              ),
+            )
+          }
+          t={d.t}
+        />
+      )}
+
+      {d.standing === 'Active' && (
+        <ClinicPriceScheduleSection
+          services={(d.provider?.services ?? []).filter(
+            (service) => service.active !== false,
+          )}
+          now={d.now}
+          submitting={d.busy}
+          onSchedule={(code, price, effectiveAt) =>
+            void d.submit(() =>
+              registry.scheduleServicePrice(
+                d.address!,
+                code,
+                price,
+                effectiveAt,
+                d.signTransaction!,
+              ),
+            )
+          }
           t={d.t}
         />
       )}

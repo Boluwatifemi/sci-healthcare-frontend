@@ -43,6 +43,8 @@ vi.mock('./config', () => ({
     contracts: {
       voucher: 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM',
     },
+    // stellar.ts loads the e2e seam, which reads the mock-mode flag.
+    flags: { mockMode: false },
   },
 }));
 

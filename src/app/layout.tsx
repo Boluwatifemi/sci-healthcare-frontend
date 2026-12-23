@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { Analytics } from '@/components/Analytics';
 import { AnalyticsToggle } from '@/components/AnalyticsToggle';
+import { BootMarker } from '@/components/BootMarker';
 import { BuildVersion } from '@/components/BuildVersion';
 import { CommandPalette } from '@/components/CommandPalette';
 import { ErrorReporter } from '@/components/ErrorReporter';
@@ -21,6 +22,7 @@ import { config, isTestnet } from '@/lib/config';
 import { LocaleProvider } from '@/i18n/LocaleContext';
 import { resolveLocale } from '@/i18n/detect';
 import { directionForLocale } from '@/i18n/direction';
+import { translate } from '@/i18n/translate';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { LocalCurrencySelect } from '@/components/LocalCurrencySelect';
 
@@ -85,8 +87,35 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* eslint-disable-next-line @next/next/no-sync-scripts -- runs before
             paint on purpose; deferring it would flash the wrong theme */}
         <script src="/theme-init.js" />
+        {/* Explains a page whose scripts never ran (#511). Before the app's
+            own scripts for the same reason: it has to be listening first. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- see above */}
+        <script src="/boot-check.js" />
       </head>
       <body>
+        {/* Both messages are in the server's HTML, in the visitor's language,
+            because neither can depend on the app running (#511). */}
+        <noscript>
+          <div className="border-b border-amber-500 bg-amber-50 px-4 py-3 text-center text-sm text-amber-950">
+            {translate(initialLocale, 'resilience.noScript')}
+          </div>
+        </noscript>
+        <div
+          id="boot-fallback"
+          role="alert"
+          hidden
+          suppressHydrationWarning
+          className="border-b border-amber-500 bg-amber-50 px-4 py-3 text-center text-sm text-amber-950"
+        >
+          {translate(initialLocale, 'resilience.bootFailed')}{' '}
+          {/* An empty href is this page: a reload that needs no script. */}
+          {/* eslint-disable-next-line jsx-a11y/anchor-is-valid -- see above;
+              a button would need the script that did not load */}
+          <a href="" className="font-semibold underline underline-offset-2">
+            {translate(initialLocale, 'resilience.reload')}
+          </a>
+        </div>
+        <BootMarker />
         {config.plausibleDomain ? (
           <Analytics domain={config.plausibleDomain} />
         ) : null}
@@ -128,11 +157,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     : 'No patient health information is stored on chain — vouchers reference a service category and an opaque beneficiary reference only.'}
                   <BuildVersion />
                 </p>
-                {/* Language choice for translated text (#5). */}
-                <LanguageSwitcher />
-                {/* Explicit analytics opt-out (#143); hidden when analytics
-                    is not configured at build time. */}
-                <AnalyticsToggle />
+                {/* Per-browser preferences, kept together so they wrap as
+                    one group rather than squeezing the footer links. */}
+                <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+                  {/* Language choice for translated text (#5). */}
+                  <LanguageSwitcher />
+                  {/* Optional local-currency estimate beside USDC amounts
+                      (#132); off by default. */}
+                  <LocalCurrencySelect />
+                  {/* Explicit analytics opt-out (#143); hidden when analytics
+                      is not configured at build time. */}
+                  <AnalyticsToggle />
+                </div>
                 <nav aria-label="Footer navigation" className="flex flex-wrap gap-4 font-medium text-[var(--color-ink)]">
                   <Link href="/how-it-works" className="hover:text-[var(--color-brand)]">
                     How it works

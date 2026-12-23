@@ -25,19 +25,38 @@
       "dismiss": "Dismiss notification"
     },
     "commandPalette": {
-      "title": "Go to",
-      "search": "Search clinics, pages, or voucher number",
-      "results": "Navigation results",
-      "noResults": "No matching destinations",
+      "title": "Search",
+      "search": "Search clinics, services and your vouchers",
+      "results": "Search results",
+      "noResults": "Nothing matches",
       "resultCount": {
         "one": "{count} result",
         "other": "{count} results"
       },
       "openVoucher": "Open voucher #{id}",
-      "openVoucherDescription": "Go to voucher number",
+      "openVoucherDescription": "Open any voucher by its number",
       "clinicCountry": "{country} clinic",
+      "groups": {
+        "vouchers": "Your vouchers",
+        "clinics": "Clinics",
+        "services": "Services",
+        "pages": "Pages"
+      },
+      "serviceSummary": {
+        "one": "From {price} at {count} clinic",
+        "other": "From {price} at {count} clinics"
+      },
+      "more": {
+        "one": "{count} more. Keep typing to narrow it down.",
+        "other": "{count} more. Keep typing to narrow it down."
+      },
+      "loading": "Loading…",
+      "sourceFailed": "Some results could not be loaded, so this list may be incomplete.",
+      "connectHint": "Connect a wallet to search your vouchers too.",
+      "partialVouchers": "Not all of your vouchers are searched here. Type a full voucher number to open any other.",
       "pages": {
         "clinics": "Browse verified clinics",
+        "services": "Compare care by service",
         "howItWorks": "Learn about care vouchers",
         "myVouchers": "View funded vouchers",
         "clinicDesk": "Manage a clinic",
@@ -252,7 +271,15 @@
     "escrowSolvencyMismatch": "The contract's books do not match its balance: {escrow} is recorded as open escrow but the contract holds {balance}. Do not rely on the indexed totals until this is understood.",
     "escrowIndexerMismatch": "The chain and the indexer disagree about open escrow: the contract says {chain}, the indexer says {indexed}."
   },
+  "resilience": {
+    "noScript": "JavaScript is turned off, so clinics, vouchers and wallets cannot load. You can still read How it works, the FAQ and Privacy. Turn JavaScript on to do the rest.",
+    "bootFailed": "The app did not start, so buttons on this page will not work. Check your connection or update your browser.",
+    "reload": "Reload the page",
+    "chunkTitle": "This page did not finish downloading",
+    "chunkBody": "The connection dropped, or the app was updated while it was open. Reload the page to continue."
+  },
   "wallet": {
+    "connectDeclined": "Your wallet declined the connection, so nothing was shared. Press Connect wallet to try again.",
     "restoreFootprintConfirm": "Some archived contract data must be restored before this transaction can run. You will be asked to sign two transactions: restore the data (estimated network fee: {restoreFee} XLM), then complete your transaction (estimated network fee: {transactionFee} XLM). Estimated total network fees: {totalFee} XLM. Continue?",
     "restoreFootprintCancelled": "Restore cancelled. No transaction was submitted.",
     "restoreRequired": "This transaction needs archived contract data restored. Use the connected wallet to continue.",
@@ -493,31 +520,6 @@
         "waitingDisputeWindow": "Care is confirmed. The payment releases once the dispute window closes.",
         "disputed": "A dispute is open, so the payment is frozen until an administrator resolves it.",
         "releasePayment": "A confirmed voucher is ready below. Release the payment to receive the money."
-      },
-      "Claimed": {
-        "funder": "The clinic has confirmed care was provided and is awaiting review.",
-        "clinic": "Claim submitted. Awaiting attestation by a trusted reviewer.",
-        "patient": "Care has been received at the clinic and is being processed."
-      },
-      "Attested": {
-        "funder": "Care was verified by an independent reviewer and is ready to settle.",
-        "clinic": "Service verified. Funds can now be released to the clinic.",
-        "patient": "Care has been verified and completed."
-      },
-      "Settled": {
-        "funder": "Payment has been released to the clinic.",
-        "clinic": "Payment has been released to your wallet.",
-        "patient": "Care completed and payment settled."
-      },
-      "Disputed": {
-        "funder": "A dispute has been opened and payment is paused pending resolution.",
-        "clinic": "A dispute was opened for this voucher. Payment is on hold pending resolution.",
-        "patient": "This voucher has an open inquiry and is paused."
-      },
-      "Refunded": {
-        "funder": "Escrowed funds have been returned to your wallet.",
-        "clinic": "This voucher was cancelled or refunded to the funder.",
-        "patient": "This voucher was cancelled or refunded."
       }
     },
     "openInMaps": "Open in maps",
@@ -633,7 +635,27 @@
         "clinic": "This voucher was cancelled or refunded to the funder.",
         "patient": "This voucher was cancelled or refunded."
       }
-    }
+    },
+    "redirect": {
+      "action": "Use at a different clinic",
+      "choose": "Choose a clinic",
+      "confirm": "Move voucher",
+      "confirmIntro": "{clinic} will receive {price} and the voucher keeps its escrow of {amount}. Check the clinic and price before signing.",
+      "empty": "No other clinic currently offers this service at or below {amount}.",
+      "intro": "Only active clinics that offer this service at or below {amount} are listed.",
+      "loading": "Finding clinics…",
+      "moving": "Moving…",
+      "option": "{clinic} · {price}",
+      "success": "Voucher moved to {clinic}.",
+      "title": "Move voucher #{id}"
+    },
+    "staffNote": "Staff note",
+    "staffNoteAdd": "Add note",
+    "staffNoteClear": "Clear note",
+    "staffNoteEdit": "Edit note",
+    "staffNoteNote": "Kept on this device only. Not shared or backed up.",
+    "staffNotePlaceholder": "Patient called, coming Tuesday",
+    "staffNoteSave": "Save note"
   },
   "sponsor": {
     "title": "Matching sponsors",
@@ -703,5 +725,32 @@
     "estimateRange": "≈ {min}–{max} est.",
     "tooltip": "Estimate at the exchange rate of {date}. You pay and the clinic receives the USDC amount.",
     "help": "Show an approximate local-currency amount next to USDC. USDC is still the amount charged."
+  },
+  "my": {
+    "exportSelected": "Download selected CSV",
+    "refundAll": "Refund all ({count})",
+    "refundFailedSummary": "Failed to refund {count} voucher(s):",
+    "refundProgress": "{current} of {total}",
+    "refundSelected": "Refund selected ({count})",
+    "refundedSummary": "Refunded {count} voucher(s) successfully:",
+    "refundingCount": "Refunding {current}/{total}…",
+    "refundingVoucher": "Refunding voucher #{id}…",
+    "selectAllVisible": "Select all on this page ({count})",
+    "selectVoucher": "Select voucher #{id}",
+    "selectedCount": "{count} selected"
+  },
+  "offlineQueue": {
+    "discard": "Discard",
+    "expired": "A queued claim expired before it could be submitted, so it was discarded. Nothing was sent to the clinic; claim the voucher again if the patient is still at the desk.",
+    "expiredTitle": "Queued claim discarded",
+    "failed": "Not submitted: {error}",
+    "note": "These claims were signed on this device and will be submitted automatically when the connection returns.",
+    "queuedStatus": "Queued",
+    "queuedToast": "Saved on this device. The claim will be submitted when the connection returns.",
+    "submitNow": "Submit now",
+    "submitting": "Submitting…",
+    "title": "Waiting to submit",
+    "validUntil": "Valid until {time}",
+    "voucher": "Voucher #{id}"
   }
 }

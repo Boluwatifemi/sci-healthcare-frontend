@@ -17,8 +17,9 @@ const captureException = vi.hoisted(() => vi.fn());
 vi.mock('@sentry/browser', () => ({ captureException }));
 
 let shouldThrow = true;
+let thrown = new Error('chart exploded');
 function Flaky() {
-  if (shouldThrow) throw new Error('chart exploded');
+  if (shouldThrow) throw thrown;
   return createElement('p', null, 'Chart drawn');
 }
 
@@ -39,6 +40,7 @@ function page() {
 
 beforeEach(() => {
   shouldThrow = true;
+  thrown = new Error('chart exploded');
   captureException.mockClear();
   // React logs every caught render error; keep the test output readable.
   vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -84,5 +86,18 @@ describe('WidgetBoundary', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(screen.getByText('Chart drawn')).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('offers a reload when the widget could not be downloaded (#511)', () => {
+    thrown = new Error('Failed to load chunk /_next/static/chunks/a.js');
+    render(page());
+    expect(screen.getByRole('alert').textContent).toContain(
+      'This chart could not be downloaded.',
+    );
+    expect(
+      screen.getByRole('button', { name: 'Reload the page' }),
+    ).toBeTruthy();
+    // Rendering again would replay the failed import.
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
   });
 });

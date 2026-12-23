@@ -4,10 +4,8 @@ import { join } from 'node:path';
 
 import {
   appStorage,
-  getPrefixedStorageItem,
   getStorageItem,
   removeStorageItem,
-  setPrefixedStorageItem,
   setStorageItem,
   STORAGE_KEYS,
   STORAGE_REGISTRY,
@@ -68,44 +66,6 @@ describe('Storage Registry', () => {
     }
   });
 
-  it('reads and writes dynamic prefixed keys safely', () => {
-    const storage: Record<string, string> = {};
-    const originalWindow = globalThis.window;
-
-    globalThis.window = {
-      localStorage: {
-        getItem: (k: string) => storage[k] ?? null,
-        setItem: (k: string, v: string) => {
-          storage[k] = v;
-        },
-        removeItem: (k: string) => {
-          delete storage[k];
-        },
-        clear: () => {},
-        key: () => null,
-        length: 0,
-      },
-    } as unknown as Window & typeof globalThis;
-
-    try {
-      expect(setPrefixedStorageItem('sci-presence-secret:', '7', 'abc')).toBe(
-        true,
-      );
-      expect(getPrefixedStorageItem('sci-presence-secret:', '7')).toBe('abc');
-      expect(
-        getPrefixedStorageItem('sci-presence-secret:', 'missing'),
-      ).toBeNull();
-    } finally {
-      globalThis.window = originalWindow;
-    }
-
-    // With no browser window the helpers fail safely instead of throwing.
-    expect(getPrefixedStorageItem('sci-presence-secret:', '7')).toBeNull();
-    expect(setPrefixedStorageItem('sci-presence-secret:', '7', 'abc')).toBe(
-      false,
-    );
-  });
-
   it('fails if any module in src/ uses localStorage directly outside storage.ts', () => {
     const srcDir = join(process.cwd(), 'src');
 
@@ -151,10 +111,7 @@ describe('Storage Registry', () => {
         }
 
         // Exempt THEME_INIT_SCRIPT definition in theme.ts which is an inline HTML script string
-        if (
-          file.endsWith('/lib/theme.ts') &&
-          line.includes('THEME_INIT_SCRIPT')
-        ) {
+        if (file.endsWith('/lib/theme.ts') && line.includes('THEME_INIT_SCRIPT')) {
           return;
         }
 
@@ -163,11 +120,7 @@ describe('Storage Registry', () => {
           return;
         }
 
-        if (
-          /(window\.)?localStorage\.(getItem|setItem|removeItem|clear)/.test(
-            line,
-          )
-        ) {
+        if (/(window\.)?localStorage\.(getItem|setItem|removeItem|clear)/.test(line)) {
           violations.push({ file, line: index + 1, text: trimmed });
         }
       });

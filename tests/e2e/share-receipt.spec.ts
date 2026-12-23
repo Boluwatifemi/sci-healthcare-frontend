@@ -9,7 +9,7 @@ import {
   PATIENT_REF,
   SETTLEABLE_VOUCHER,
 } from './fixtures';
-import { mockBackend, useMockWallet } from './helpers';
+import { hydrated, mockBackend, useMockWallet } from './helpers';
 
 /**
  * Sharing a care receipt (#122).
@@ -117,7 +117,13 @@ test.describe('Share a receipt (#122)', () => {
   test('without a share sheet the receipt is copied instead', async ({
     page,
     context,
+    browserName,
   }) => {
+    // clipboard-read is not a grantable permission outside Chromium (#345).
+    test.skip(
+      browserName !== 'chromium',
+      'clipboard-read is not a grantable permission outside Chromium',
+    );
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await stubShare(page, 'absent');
     await mockBackend(page, {
@@ -140,7 +146,13 @@ test.describe('Share a receipt (#122)', () => {
   test('dismissing the share sheet neither copies nor reports an error', async ({
     page,
     context,
+    browserName,
   }) => {
+    // clipboard-read is not a grantable permission outside Chromium (#345).
+    test.skip(
+      browserName !== 'chromium',
+      'clipboard-read is not a grantable permission outside Chromium',
+    );
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await stubShare(page, 'dismiss');
     await mockBackend(page, {
@@ -185,6 +197,7 @@ test.describe('Share a receipt (#122)', () => {
     });
 
     await page.goto('/my');
+    await hydrated(page.getByLabel('Patient reference', { exact: true }));
     await page.getByLabel('Patient reference').fill(PATIENT_IDENTIFIER);
     await page.getByLabel('Secret key').fill(PATIENT_KEY);
     await page.getByRole('button', { name: 'Look up history' }).click();

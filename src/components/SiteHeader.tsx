@@ -15,6 +15,7 @@ import { ConnectButton } from './ConnectButton';
 import { LowBandwidthToggle } from './LowBandwidthToggle';
 import { MockModeBadge } from './MockModeBadge';
 import { NetworkBadge } from './NetworkBadge';
+import { SearchButton } from './SearchButton';
 import { ThemeToggle } from './ThemeToggle';
 
 const LINKS = [
@@ -76,7 +77,7 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-[var(--color-line)] bg-[var(--color-surface)] print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2.5 sm:px-6 sm:py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-2">
           <Link href="/" className="flex items-center gap-2 font-semibold">
             <span
@@ -105,6 +106,7 @@ export function SiteHeader() {
           <NetworkBadge />
           <MockModeBadge />
           <ConnectButton />
+          <SearchButton />
           <KeyboardShortcuts />
           <button
             type="button"

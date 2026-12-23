@@ -20,6 +20,32 @@ describe('decodeTransactionDetails (#334)', () => {
     );
   });
 
+  it('never substitutes mock details for an envelope without base64 padding', async () => {
+    const funder = Keypair.random();
+    const contract = new Contract(
+      'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM',
+    );
+    // XDR grows in 4-byte steps, so one of three lengths has no padding.
+    const envelopes = ['a', 'abcde', 'abcdefghi'].map((text) =>
+      new TransactionBuilder(new Account(funder.publicKey(), '100'), {
+        fee: BASE_FEE,
+        networkPassphrase: Networks.TESTNET,
+      })
+        .addOperation(
+          contract.call('note', nativeToScVal(text, { type: 'string' })),
+        )
+        .setTimeout(100)
+        .build()
+        .toXDR(),
+    );
+    expect(envelopes.some((xdr) => !xdr.includes('='))).toBe(true);
+    for (const xdr of envelopes) {
+      const decoded = await decodeTransactionDetails(xdr, Networks.TESTNET);
+      expect(decoded.source).toBe(funder.publicKey());
+      expect(decoded.operations[0]!.method).toBe('note');
+    }
+  });
+
   it('decodes a built Soroban transaction envelope directly from XDR', async () => {
     const funder = Keypair.random();
     const account = new Account(funder.publicKey(), '100');
