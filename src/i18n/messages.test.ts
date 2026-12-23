@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { localeLabels, locales, messages } from './config';
+import en from '@/messages/en.json';
+import fr from '@/messages/fr.json';
+import ha from '@/messages/ha.json';
+import sw from '@/messages/sw.json';
+import yo from '@/messages/yo.json';
+import { localeLabels, locales } from './config';
+
+const messages = { en, fr, sw, yo, ha };
 
 /**
  * Message catalogues (#5).

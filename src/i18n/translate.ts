@@ -1,9 +1,30 @@
+import en from '@/messages/en.json';
 import {
   defaultLocale,
   localeNumberFormats,
-  messages,
   type Locale,
 } from './config';
+
+type Catalogue = Record<string, unknown>;
+
+const catalogueCache: Partial<Record<Locale, Catalogue>> = {
+  en: en as unknown as Catalogue,
+};
+
+const catalogueLoaders: Record<Locale, () => Promise<Catalogue>> = {
+  en: () => Promise.resolve(en as unknown as Catalogue),
+  fr: () => import('@/messages/fr.json').then((module) => module.default as Catalogue),
+  ha: () => import('@/messages/ha.json').then((module) => module.default as Catalogue),
+  sw: () => import('@/messages/sw.json').then((module) => module.default as Catalogue),
+  yo: () => import('@/messages/yo.json').then((module) => module.default as Catalogue),
+};
+
+export async function loadLocaleMessages(locale: Locale): Promise<Catalogue> {
+  if (catalogueCache[locale]) return catalogueCache[locale];
+  const catalogue = await catalogueLoaders[locale]();
+  catalogueCache[locale] = catalogue;
+  return catalogue;
+}
 
 /**
  * Translation core (#5, #278).
@@ -72,8 +93,9 @@ export function translate(
 ): string {
   const keys = path.split('.');
 
-  let value = readPath(messages[locale], keys);
-  if (value === undefined) value = readPath(messages[defaultLocale], keys);
+  const catalogue = catalogueCache[locale] ?? catalogueCache[defaultLocale];
+  let value = readPath(catalogue, keys);
+  if (value === undefined) value = readPath(catalogueCache[defaultLocale], keys);
   if (value === undefined) return path;
 
   if (value && typeof value === 'object') {
