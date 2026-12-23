@@ -183,6 +183,12 @@
       "closeDialog": "Close dialog",
       "moreInformation": "More information"
     },
+    "multiStep": {
+      "progress": "Step {current} of {total}",
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit"
+    },
     "shareReceipt": {
       "action": "Share receipt",
       "label": "Share the care receipt for voucher #{id}",

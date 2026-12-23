@@ -183,6 +183,12 @@
       "closeDialog": "Funga kidirisha",
       "moreInformation": "Maelezo zaidi"
     },
+    "multiStep": {
+      "progress": "Hatua {current} kati ya {total}",
+      "back": "Rudi",
+      "next": "Endelea",
+      "submit": "Tuma"
+    },
     "shareReceipt": {
       "action": "Shiriki stakabadhi",
       "label": "Shiriki stakabadhi ya huduma ya vocha #{id}",

@@ -183,6 +183,12 @@
       "closeDialog": "Fermer la boîte de dialogue",
       "moreInformation": "Plus d'informations"
     },
+    "multiStep": {
+      "progress": "Étape {current} sur {total}",
+      "back": "Retour",
+      "next": "Suivant",
+      "submit": "Envoyer"
+    },
     "shareReceipt": {
       "action": "Partager le reçu",
       "label": "Partager le reçu de soins du bon #{id}",

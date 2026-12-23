@@ -623,6 +623,12 @@
       "title": "Rísíìtì ìtọ́jú #{id}",
       "text": "Rísíìtì ìtọ́jú fún vóṣà #{id}: {service}, ${amount} USDC, a sanwó ní {date}.",
       "textWithClinic": "Rísíìtì ìtọ́jú fún vóṣà #{id}: {service} ní {clinic}, ${amount} USDC, a sanwó ní {date}."
+    },
+    "multiStep": {
+      "progress": "Ìgbésẹ̀ {current} nínú {total}",
+      "back": "Padà",
+      "next": "Tẹ̀lé",
+      "submit": "Fi ránṣẹ́"
     }
   },
   "checkoutDraft": {
