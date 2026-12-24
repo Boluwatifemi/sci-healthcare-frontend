@@ -44,7 +44,8 @@ export function Button({
       'bg-[var(--color-brand)] text-[var(--color-brand-text)] hover:opacity-90 disabled:opacity-40',
     ghost:
       'border border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-canvas)] hover:text-[var(--color-ink)] disabled:opacity-40',
-    danger: 'bg-[var(--color-danger)] text-white hover:opacity-90 disabled:opacity-40',
+    danger:
+      'bg-[var(--color-danger)] text-white hover:opacity-90 disabled:opacity-40',
   }[variant];
 
   return (
@@ -163,7 +164,13 @@ export function Empty({
   );
 }
 
-export function ExplorerLink( { href, children }: { href: string; children: ReactNode }) {
+export function ExplorerLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) {
   return (
     <a
       href={href}
