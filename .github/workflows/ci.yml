@@ -364,4 +364,4 @@ jobs:
       # workflow-policy.test.cjs enforces the supply-chain rules from #336-#338:
       # every action pinned to a commit SHA and every workflow declaring
       # permissions. It needs no install, so it runs in this job too.
-      - run: node --test .github/scripts/automerge.test.cjs .github/scripts/security-scan.test.cjs .github/scripts/workflow-policy.test.cjs .github/scripts/bundle-comment.test.cjs
+      - run: node --test .github/scripts/automerge.test.cjs .github/scripts/security-scan.test.cjs .github/scripts/workflow-policy.test.cjs .github/scripts/bundle-comment.test.cjs .github/scripts/preview-comment.test.cjs

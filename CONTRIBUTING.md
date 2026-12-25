@@ -160,6 +160,9 @@ depends on the hook.
   see it locally: `npm run bundle:analyze`, then
   `npm run bundle:report -- collect head.json` and
   `npm run bundle:report -- render head.json`.
+  The comment opens with a warning when the bundle grows by 10 KiB or 5% or
+  more; if the growth is intended, say why in the pull request. The limits are
+  `BUNDLE_WARN_KIB` and `BUNDLE_WARN_PERCENT` in `.github/workflows/bundle-comment.yml`.
 
 ## How pull requests are merged
 

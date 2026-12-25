@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
   ownerOf,
   parseReport,
+  DEFAULT_WARN,
   renderReport,
   summarise,
+  warnLimits,
   // @ts-expect-error .mjs script without declaration file
 } from '../../scripts/bundle-report.mjs';
 
@@ -128,5 +130,58 @@ describe('parseReport', () => {
       routes: {},
       modules: { 'src/app/clinics/[address]/page.tsx': 5 },
     });
+  });
+});
+
+describe('the growth warning (#570)', () => {
+  const base = { total: 1000 * 1024, routes: {}, modules: {} };
+  const grown = (bytes: number) => ({ ...base, total: base.total + bytes });
+  const WARNING = '> [!WARNING]';
+
+  it('stays quiet below both thresholds', () => {
+    // +9 KiB of 1000 KiB: under 10 KiB and under 5%.
+    expect(renderReport(grown(9 * 1024), base)).not.toContain(WARNING);
+  });
+
+  it('warns at the absolute threshold, and says by how much', () => {
+    const text: string = renderReport(grown(10 * 1024), base);
+    expect(text).toContain(WARNING);
+    expect(text).toContain('**+10.0 KiB**');
+    expect(text).toContain('threshold of 10.0 KiB or 5%');
+    // The warning comes before the numbers it is about.
+    expect(text.indexOf(WARNING)).toBeLessThan(text.indexOf('What drove it'));
+  });
+
+  it('warns at the relative threshold even when the absolute one is not reached', () => {
+    const small = { total: 100 * 1024, routes: {}, modules: {} };
+    // +6 KiB of 100 KiB is 6%.
+    const text: string = renderReport({ ...small, total: 106 * 1024 }, small);
+    expect(text).toContain(WARNING);
+    expect(text).toContain('(+6.0%)');
+  });
+
+  it('never warns about a decrease, no change or a missing base', () => {
+    expect(renderReport(grown(-50 * 1024), base)).not.toContain(WARNING);
+    expect(renderReport(base, base)).not.toContain(WARNING);
+    expect(renderReport(grown(500 * 1024), null)).not.toContain(WARNING);
+  });
+
+  it('uses the limits it is given', () => {
+    const strict = { bytes: 1024, percent: 100 };
+    expect(renderReport(grown(2 * 1024), base, strict)).toContain(WARNING);
+    const lax = { bytes: 10 ** 9, percent: 10 ** 6 };
+    expect(renderReport(grown(500 * 1024), base, lax)).not.toContain(WARNING);
+  });
+
+  it('reads the limits from the environment and ignores nonsense', () => {
+    expect(warnLimits({})).toEqual(DEFAULT_WARN);
+    expect(
+      warnLimits({ BUNDLE_WARN_KIB: '25', BUNDLE_WARN_PERCENT: '2.5' }),
+    ).toEqual({ bytes: 25 * 1024, percent: 2.5 });
+    for (const bad of ['', '0', '-3', 'abc', 'NaN', 'Infinity']) {
+      expect(
+        warnLimits({ BUNDLE_WARN_KIB: bad, BUNDLE_WARN_PERCENT: bad }),
+      ).toEqual(DEFAULT_WARN);
+    }
   });
 });
