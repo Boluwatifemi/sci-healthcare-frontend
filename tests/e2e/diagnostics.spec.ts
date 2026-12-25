@@ -66,6 +66,11 @@ test('contains no wallet address, reference or secret', async ({ page }) => {
   await page.goto('/diagnostics');
   await expect(page.getByRole('heading', { name: 'Diagnostics' })).toBeVisible();
 
+  // The heading is in the server's HTML; the log starts once the app has.
+  await expect(
+    page.getByRole('button', { name: 'Copy support bundle' }),
+  ).toBeEnabled();
+
   // An error that mentions sensitive material, recorded by the app's own
   // uncaught-error log.
   await page.evaluate(
