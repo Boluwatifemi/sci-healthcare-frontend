@@ -70,6 +70,9 @@ test.describe('Testnet notice on first visit (#56)', () => {
     await expect(notice).toBeVisible();
     await expect(notice.getByText(/Stellar Testnet/)).toBeVisible();
 
+    // The notice is in the server's HTML, so wait until its button works.
+    await page.waitForFunction(() => window.__SCI_BOOTED__ === true);
+
     // Dismiss notice
     const dismissBtn = notice.getByRole('button', { name: 'Dismiss' });
     await dismissBtn.click();
@@ -78,6 +81,22 @@ test.describe('Testnet notice on first visit (#56)', () => {
     // Reload page; notice should remain dismissed
     await page.reload();
     await expect(page.getByRole('complementary', { name: 'Testnet notice' })).not.toBeVisible();
+  });
+
+  test('takes its space from the first paint, and none once dismissed', async ({ page }) => {
+    // Without the app's scripts, what shows is what the first paint shows.
+    await page.route('**/_next/static/**/*.js', (route) => route.abort());
+    const notice = page.getByRole('complementary', { name: 'Testnet notice' });
+
+    await page.goto('/');
+    await expect(notice).toBeVisible();
+
+    await page.evaluate(() =>
+      localStorage.setItem('sci:testnet-notice-dismissed', '1'),
+    );
+    await page.reload();
+    await expect(notice).toHaveCount(0);
+    await expect(page.getByRole('main')).toBeVisible();
   });
 });
 

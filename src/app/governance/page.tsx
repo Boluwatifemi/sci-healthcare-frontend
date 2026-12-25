@@ -4,6 +4,7 @@ import { formatDate, shortAddress } from '@/lib/amounts';
 import { explorerAccount, explorerTx } from '@/lib/config';
 import { useGovernance } from '@/lib/hooks';
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { SkeletonCard } from '@/components/Skeleton';
 import { CopyValue } from '@/components/CopyValue';
 import { Alert, Card, Empty, ExplorerLink } from '@/components/ui';
 import type { GovernanceContract } from '@/lib/api';
@@ -167,7 +168,10 @@ export default function GovernancePage() {
       )}
 
       {isLoading && (
-        <p className="text-sm text-[var(--color-ink-soft)]">{t('common.loading')}</p>
+        <div className="space-y-6">
+          <SkeletonCard />
+          <SkeletonCard />
+        </div>
       )}
 
       {!isLoading && !error && contracts.length === 0 && (

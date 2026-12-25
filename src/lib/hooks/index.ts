@@ -1,3 +1,4 @@
+export * from './useAppointments';
 export * from './useData';
 export * from './useLiveUpdates';
 export * from './useNames';

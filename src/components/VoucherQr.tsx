@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import { Button, Card } from '@/components/ui';
@@ -144,12 +145,12 @@ export function VoucherQr({
 
           <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--color-line)] bg-white p-3 shadow-xs">
             {dataUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={dataUrl}
                 alt={`QR code for voucher #${voucherId}`}
                 width={200}
                 height={200}
+                unoptimized
                 className="rounded-lg"
               />
             ) : error ? (
@@ -241,12 +242,12 @@ export function VoucherQr({
 
           <div className="flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white p-2">
             {dataUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={dataUrl}
                 alt={`QR code for voucher #${voucherId}`}
                 width={160}
                 height={160}
+                unoptimized
               />
             )}
             <span className="mono mt-1 text-[10px] text-slate-500">

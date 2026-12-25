@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { useToast } from '@/components/Toast';
 import { shortAddress } from '@/lib/amounts';
 import { config, explorerAccount, friendbotUrl } from '@/lib/config';
 import { PASSKEY_WALLET_ID } from '@/lib/passkey';
@@ -31,6 +32,7 @@ export function ConnectButton() {
   } = useWallet();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const toast = useToast();
   // The connection error the visitor has already dismissed.
   const [dismissedError, setDismissedError] = useState<string | null>(null);
   // Null until the wallet kit says nothing is installed; then the guidance
@@ -99,9 +101,10 @@ export function ConnectButton() {
     try {
       await navigator.clipboard.writeText(address);
       setCopied(true);
+      toast.success(t('components.toast.copied'));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard write failed
+      toast.error(t('components.toast.copyFailed'));
     }
   };
 

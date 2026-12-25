@@ -1,9 +1,14 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 
 import { Modal } from '@/components/ui';
+import {
+  GO_TO,
+  NEW_VOUCHER,
+  chordDestination,
+} from '@/lib/keyboard-shortcuts';
 
 function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -66,22 +71,23 @@ export function KeyboardShortcuts() {
         return;
       }
 
+      if (event.key.toLowerCase() === NEW_VOUCHER.key) {
+        event.preventDefault();
+        router.push(NEW_VOUCHER.href);
+        gPressedAt.current = 0;
+        return;
+      }
+
       const now = Date.now();
       if (event.key.toLowerCase() === 'g') {
         gPressedAt.current = now;
         return;
       }
 
-      if (now - gPressedAt.current <= 1000) {
-        const destination = event.key.toLowerCase() === 'h'
-          ? '/'
-          : event.key.toLowerCase() === 'm'
-            ? '/my'
-            : null;
-        if (destination) {
-          event.preventDefault();
-          router.push(destination);
-        }
+      const destination = chordDestination(event.key, now - gPressedAt.current);
+      if (destination) {
+        event.preventDefault();
+        router.push(destination);
       }
       gPressedAt.current = 0;
     };
@@ -106,10 +112,18 @@ export function KeyboardShortcuts() {
           <dd>Search everything</dd>
           <dt><kbd>/</kbd></dt>
           <dd>Focus clinic search</dd>
-          <dt><kbd>g</kbd> then <kbd>h</kbd></dt>
-          <dd>Go to Clinics</dd>
-          <dt><kbd>g</kbd> then <kbd>m</kbd></dt>
-          <dd>Go to My vouchers</dd>
+          <dt>
+            <kbd>{NEW_VOUCHER.key}</kbd>
+          </dt>
+          <dd>{NEW_VOUCHER.label}</dd>
+          {Object.entries(GO_TO).map(([key, { label }]) => (
+            <Fragment key={key}>
+              <dt>
+                <kbd>g</kbd> then <kbd>{key}</kbd>
+              </dt>
+              <dd>{label}</dd>
+            </Fragment>
+          ))}
           <dt><kbd>?</kbd></dt>
           <dd>Open this help</dd>
         </dl>

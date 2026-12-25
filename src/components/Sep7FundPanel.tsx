@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import QRCode from 'qrcode';
 import { useEffect, useRef, useState } from 'react';
 
@@ -248,12 +249,12 @@ export function Sep7FundPanel({
               {qr && (
                 // The URI is the payment request itself; the QR is only a
                 // second rendering of it.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={qr}
                   alt="SEP-7 payment QR code"
                   width={180}
                   height={180}
+                  unoptimized
                   className="mx-auto rounded-lg border border-[var(--color-line)] bg-white p-2"
                 />
               )}

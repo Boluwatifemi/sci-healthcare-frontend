@@ -279,6 +279,31 @@
         "waitingDisputeWindow": "A ti jẹ́rìí ìtọ́jú. A ó tu owó ní kété tí àkókò àríyànjiyàn bá parí.",
         "disputed": "Àríyànjiyàn wà ní ṣíṣí, nítorí náà owó dúró títí alábòójútó yóò fi yanjú rẹ̀.",
         "releasePayment": "Vóṣà tí a ti jẹ́rìí ti ṣetán nísàlẹ̀. Tu owó náà láti gbà á."
+      },
+      "Claimed": {
+        "funder": "The clinic has confirmed care was provided and is awaiting review.",
+        "clinic": "Claim submitted. Awaiting attestation by a trusted reviewer.",
+        "patient": "Care has been received at the clinic and is being processed."
+      },
+      "Attested": {
+        "funder": "Care was verified by an independent reviewer and is ready to settle.",
+        "clinic": "Service verified. Funds can now be released to the clinic.",
+        "patient": "Care has been verified and completed."
+      },
+      "Settled": {
+        "funder": "Payment has been released to the clinic.",
+        "clinic": "Payment has been released to your wallet.",
+        "patient": "Care completed and payment settled."
+      },
+      "Disputed": {
+        "funder": "A dispute has been opened and payment is paused pending resolution.",
+        "clinic": "A dispute was opened for this voucher. Payment is on hold pending resolution.",
+        "patient": "This voucher has an open inquiry and is paused."
+      },
+      "Refunded": {
+        "funder": "Escrowed funds have been returned to your wallet.",
+        "clinic": "This voucher was cancelled or refunded to the funder.",
+        "patient": "This voucher was cancelled or refunded."
       }
     },
     "openInMaps": "Ṣí i nínú máàpù",
@@ -304,7 +329,13 @@
     "priceNoticeError": "Yan àkókò tó jẹ́ ó kéré tán wákàtí 24 láti ìsinsìnyí.",
     "requirePresence": "Béèrè kóòdù ní kílíníkì",
     "requirePresenceNote": "Aláìsàn máa mú kóòdù kan wá nínú ìwé-ìrìnnà vóṣà rẹ̀. Kílíníkì kò lè béèrè owó láìsí i. Kóòdù náà wà nínú aṣàwákiri yìí, kò sì dé ọ̀dọ̀ API rárá.",
-    "requirePresenceReview": "A nílò kóòdù ìwàníbẹ̀"
+    "requirePresenceReview": "A nílò kóòdù ìwàníbẹ̀",
+    "tabs": {
+      "label": "Clinic desk sections",
+      "desk": "Desk",
+      "analytics": "Analytics",
+      "documents": "Documents"
+    }
   },
   "scanner": {
     "title": "Yẹ̀wò QR vóṣà aláìsàn",
@@ -347,7 +378,16 @@
     "refundProgress": "{current} of {total}",
     "refundingVoucher": "Refunding voucher #{id}…",
     "refundedSummary": "Refunded {count} voucher(s) successfully:",
-    "refundFailedSummary": "Failed to refund {count} voucher(s):"
+    "refundFailedSummary": "Failed to refund {count} voucher(s):",
+    "recommendations": {
+      "title": "Recommended for you",
+      "note": "Clinics and services to fund next, based on your past vouchers and the clinic directory.",
+      "reasonPastClinic": "You funded this clinic before",
+      "reasonPastService": "You funded this service before",
+      "reasonRegion": "In a country you have funded",
+      "reasonHighImpact": "High-impact opportunity",
+      "fund": "Fund this care"
+    }
   },
   "admin": {
     "split": {
@@ -395,7 +435,17 @@
     "discard": "Discard",
     "expiredTitle": "Queued claim discarded",
     "expired": "A queued claim expired before it could be submitted, so it was discarded. Nothing was sent to the clinic; claim the voucher again if the patient is still at the desk.",
-    "queuedToast": "Saved on this device. The claim will be submitted when the connection returns."
+    "queuedToast": "Saved on this device. The claim will be submitted when the connection returns.",
+    "failedStatus": "Failed",
+    "submittedStatus": "Submitted",
+    "submittedTitle": "Submitted this session",
+    "sync": {
+      "synced": "All claims submitted",
+      "waiting": "{count} waiting to submit",
+      "syncing": "Submitting…",
+      "offline": "Offline",
+      "attention": "{count} need attention"
+    }
   },
   "sessionRestore": {
     "restored": "O ti padà sí ibi tí o wà: èyí ni ojú-ìwé tí o wà kí áàpù tó tún bẹ̀rẹ̀.",
@@ -440,7 +490,10 @@
     },
     "toast": {
       "notifications": "Àwọn ìfitónilétí",
-      "dismiss": "Tì ìfitónilétí"
+      "dismiss": "Tì ìfitónilétí",
+      "copied": "A ti dà á kọ",
+      "copyFailed": "Kò ṣeé dà kọ",
+      "saved": "A ti fi pamọ́"
     },
     "commandPalette": {
       "title": "Wá",
@@ -609,6 +662,12 @@
       "title": "Rísíìtì ìtọ́jú #{id}",
       "text": "Rísíìtì ìtọ́jú fún vóṣà #{id}: {service}, ${amount} USDC, a sanwó ní {date}.",
       "textWithClinic": "Rísíìtì ìtọ́jú fún vóṣà #{id}: {service} ní {clinic}, ${amount} USDC, a sanwó ní {date}."
+    },
+    "multiStep": {
+      "progress": "Ìgbésẹ̀ {current} nínú {total}",
+      "back": "Padà",
+      "next": "Tẹ̀lé",
+      "submit": "Fi ránṣẹ́"
     }
   },
   "checkoutDraft": {
@@ -777,5 +836,164 @@
     "updatedAt": "Àtọ́ka tó kẹ́yìn",
     "loadingError": "Kò ṣeé ṣe láti gbé dátà ìṣàkóso. Indexer lè má sí.",
     "contract": "Kọ́ntírákì"
+  },
+  "earningsPage": {
+    "title": "Owó tí a gbà",
+    "viewHistory": "Wo ìtàn ìsanwó",
+    "backToDesk": "← Tábìlì ilé ìwòsàn",
+    "notRegistered": "Forúkọ àpamọ́wọ́ yìí sílẹ̀ gẹ́gẹ́ bí ilé ìwòsàn láti wo owó tí a gbà.",
+    "payoutHistory": "Ìtàn ìsanwó",
+    "payoutsUnavailable": "A kò lè gbé ìtàn ìsanwó jáde.",
+    "noPayouts": "Kò sí ìsanwó síbẹ̀.",
+    "date": "Ọjọ́",
+    "service": "Iṣẹ́",
+    "gross": "Àpapọ̀",
+    "fee": "Owó iṣẹ́",
+    "net": "Tí a gbà",
+    "voucher": "Fáòṣà"
+  },
+  "receiptView": {
+    "title": "Rísíìtì ìtọ́jú",
+    "voucher": "Vóṣà",
+    "clinic": "Kílíníkì",
+    "service": "Iṣẹ́",
+    "amount": "Iye tí a san",
+    "settled": "Ọjọ́ tí a san án",
+    "print": "Tẹ̀ ẹ́ jáde",
+    "pdf": "Gba PDF",
+    "back": "Padà sí vóṣà",
+    "notSettled": "Vóṣà yìí kò tíì ní rísíìtì. A máa ń fúnni ní rísíìtì nígbà tí a bá san owó kílíníkì.",
+    "view": "Wo rísíìtì"
+  },
+  "breadcrumbs": {
+    "label": "Ọ̀nà ojú-ewé",
+    "home": "Ilé"
+  },
+  "clinicCompare": {
+    "title": "Ìfiwéra àwọn ilé ìwòsàn",
+    "pin": "Lẹ̀ mọ́ fún ìfiwéra",
+    "pinned": "A ti lẹ̀ mọ́",
+    "pinName": "Fi {name} wéra",
+    "unpin": "Yọ kúrò",
+    "unpinName": "Dáwọ́ ìfiwéra {name} dúró",
+    "clinic": "Ilé ìwòsàn",
+    "country": "Orílẹ̀-èdè",
+    "distance": "Jíjìnnà láti {name}",
+    "notOffered": "Kò sí"
+  },
+  "analytics": {
+    "title": "Clinic analytics",
+    "note": "Patient flow, peak hours, service times and bottlenecks from this clinic's vouchers.",
+    "visits": "Vouchers",
+    "averageService": "Average service time",
+    "averageServiceNote": "From claim to attestation",
+    "peakHour": "Peak hour",
+    "peakHoursNote": "Patient arrivals by UTC hour",
+    "bottleneck": "Bottleneck",
+    "bottleneckShare": "{minutes} average · {share}% of total stage time",
+    "stalled": "{count} voucher(s) are waiting longer than expected in a stage.",
+    "patientFlow": "Patient flow over time",
+    "patientFlowNote": "Funded, claimed and settled care for the last 14 UTC days.",
+    "noData": "No voucher activity yet.",
+    "date": "Date",
+    "funded": "Funded",
+    "claimed": "Claimed",
+    "settled": "Settled",
+    "flow": "Flow",
+    "peakHours": "Peak hours",
+    "serviceTimes": "Average stage times",
+    "stageFundedToClaimed": "Funded to claimed",
+    "stageClaimedToAttested": "Claimed to attested (service)",
+    "stageAttestedToSettled": "Attested to settled (payout)",
+    "bottleneckNote": "The slowest stage is flagged to help the desk target delays."
+  },
+  "documents": {
+    "title": "Verification documents",
+    "note": "Upload and manage licences, certifications and verification evidence. File details are kept in this browser.",
+    "kind": "Document type",
+    "kinds": {
+      "licence": "Licence",
+      "certification": "Certification",
+      "verification": "Verification evidence"
+    },
+    "expiry": "Expiry date (optional)",
+    "chooseFile": "Choose file",
+    "maxSize": "{size} maximum per file. PDF, PNG, JPEG or WebP.",
+    "notes": "Notes (optional)",
+    "notesPlaceholder": "e.g. Health ministry licence 2026",
+    "upload": "Upload document",
+    "empty": "No documents uploaded yet.",
+    "uploaded": "Uploaded {date}",
+    "expires": "Expires {date}",
+    "expirySoon": "Expiring soon",
+    "remove": "Remove",
+    "errorFile": "Choose a file to upload.",
+    "errorName": "The file needs a name.",
+    "errorKind": "Choose a document type.",
+    "errorType": "Only PDF, PNG, JPEG and WebP files are allowed.",
+    "errorSize": "The file is empty.",
+    "errorTooLarge": "The file is larger than the 5 MB limit.",
+    "errorExpiry": "Enter a valid expiry date.",
+    "errorAddress": "Connect the clinic wallet first.",
+    "errorStorage": "The document could not be saved in this browser."
+  },
+  "feedback": {
+    "title": "Rate your visit",
+    "note": "Tell us about your experience at this clinic. Your feedback helps improve care.",
+    "rating": "Your rating",
+    "rate": "Rate {rating} out of 5",
+    "comment": "Comments (optional)",
+    "commentPlaceholder": "What went well? What could be better?",
+    "submit": "Send feedback",
+    "thanksTitle": "Thank you for your feedback",
+    "thanksNote": "You rated this visit {rating} out of 5.",
+    "errorVoucher": "This voucher is missing.",
+    "errorRating": "Choose a rating from 1 to 5.",
+    "errorComment": "Keep the comment under 500 characters.",
+    "errorStorage": "The feedback could not be saved in this browser."
+  },
+  "adminParams": {
+    "title": "Protocol parameters",
+    "note": "View and adjust fees, caps and timeouts. Preview every change before you confirm it.",
+    "preview": "Preview changes",
+    "reset": "Reset",
+    "defaults": "Restore defaults",
+    "noChanges": "No changes to apply.",
+    "previewTitle": "Preview of changes",
+    "parameter": "Parameter",
+    "current": "Current",
+    "proposed": "Proposed",
+    "confirmNote": "{count} parameter(s) will change.",
+    "localNote": "These values are reviewed locally in this browser. On-chain setters are applied by the protocol administrator.",
+    "confirm": "Confirm and save",
+    "cancel": "Cancel",
+    "saved": "Protocol parameters saved.",
+    "range": "Allowed: {min}–{max}",
+    "fields": {
+      "protocolFeeBps": "Protocol fee",
+      "attesterShareBps": "Attester share",
+      "maxOpenVouchers": "Max open vouchers per clinic",
+      "maxEscrowUsdc": "Max escrow per clinic",
+      "disputeWindowHours": "Dispute window",
+      "claimGraceHours": "Claim grace period",
+      "voucherExpiryDays": "Voucher expiry"
+    },
+    "units": {
+      "bps": "bps",
+      "count": "vouchers",
+      "usdc": "USDC",
+      "hours": "hours",
+      "days": "days"
+    },
+    "error": {
+      "protocolFeeBps": "Fee must be a whole number from 0 to 1000 basis points.",
+      "attesterShareBps": "Share must be a whole number from 0 to 1000 basis points.",
+      "maxOpenVouchers": "Enter a whole number from 0 to 100000 (0 means no cap).",
+      "maxEscrowUsdc": "Enter a whole number from 0 to 10000000 (0 means no cap).",
+      "disputeWindowHours": "Enter a whole number from 1 to 720 hours.",
+      "claimGraceHours": "Enter a whole number from 1 to 720 hours.",
+      "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
+      "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
+    }
   }
 }

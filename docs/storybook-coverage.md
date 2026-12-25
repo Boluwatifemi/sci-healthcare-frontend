@@ -8,15 +8,16 @@ a story that throws or introduces an accessibility violation fails
 
 ## Components with stories
 
-| Component                                                                                        | Story file               | States                                        |
-| ------------------------------------------------------------------------------------------------ | ------------------------ | --------------------------------------------- |
-| `ui.tsx` (Button, Card, Alert, Empty, Field, StatusBadge, ExplorerLink, Tooltip, InfoTip, Modal) | `ui.stories.tsx`         | variants, disabled, open modals, long content |
-| `Toast.tsx`                                                                                      | `Toast.stories.tsx`      | success, failure, long message                |
-| `CopyValue.tsx`                                                                                  | `CopyValue.stories.tsx`  | address, known name, button-only, long hash   |
-| `DataTable.tsx`                                                                                  | `DataTable.stories.tsx`  | sorted, empty, long content                   |
-| `Skeleton.tsx`                                                                                   | `Skeleton.stories.tsx`   | base block, list rows, cards                  |
-| `VoucherRow.tsx`                                                                                 | `VoucherRow.stories.tsx` | the statuses a row can show                   |
-| `TestUsdc.tsx`                                                                                   | `TestUsdc.stories.tsx`   | the testnet faucet panel                      |
+| Component                                                                                        | Story file                  | States                                        |
+| ------------------------------------------------------------------------------------------------ | --------------------------- | --------------------------------------------- |
+| `ui.tsx` (Button, Card, Alert, Empty, Field, StatusBadge, ExplorerLink, Tooltip, InfoTip, Modal) | `ui.stories.tsx`            | variants, disabled, open modals, long content |
+| `Toast.tsx`                                                                                      | `Toast.stories.tsx`         | success, failure, long message                |
+| `CopyValue.tsx`                                                                                  | `CopyValue.stories.tsx`     | address, known name, button-only, long hash   |
+| `DataTable.tsx`                                                                                  | `DataTable.stories.tsx`     | sorted, empty, long content                   |
+| `Skeleton.tsx`                                                                                   | `Skeleton.stories.tsx`      | base block, list rows, cards                  |
+| `VoucherRow.tsx`                                                                                 | `VoucherRow.stories.tsx`    | the statuses a row can show                   |
+| `TestUsdc.tsx`                                                                                   | `TestUsdc.stories.tsx`      | the testnet faucet panel                      |
+| `MultiStepForm.tsx`                                                                              | `MultiStepForm.stories.tsx` | first step with progress                      |
 
 ## Components without stories, and why
 

@@ -7,6 +7,7 @@ import type { LatLngBounds, Map as LeafletMap, Marker } from 'leaflet';
 import { useRouter } from 'next/navigation';
 import { prefetchDetail } from '@/lib/detail-prefetch';
 
+import { useLocaleContext } from '@/i18n/LocaleContext';
 import { providerLocation, type Provider, type ProviderLocation } from '@/lib/api';
 import {
   CLUSTER_MAX_ZOOM,
@@ -16,6 +17,7 @@ import {
   clusterSize,
   type Cluster,
 } from '@/lib/map-clusters';
+import { directionsLinks } from '@/lib/maps';
 
 /**
  * Map of clinics that have published coordinates.
@@ -53,6 +55,7 @@ type Located = { provider: Provider; location: ProviderLocation };
 
 export function ClinicMap({ providers }: { providers: Provider[] }) {
   const router = useRouter();
+  const { t } = useLocaleContext();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   // Leaflet loads and draws inside an async effect, where a throw would be
@@ -102,6 +105,16 @@ export function ClinicMap({ providers }: { providers: Provider[] }) {
         document.createElement('br'),
         clinicLink(provider, 'View clinic'),
       );
+      const location = providerLocation(provider);
+      const directions = location && directionsLinks(location, provider.name);
+      if (directions) {
+        const mapLink = document.createElement('a');
+        mapLink.href = directions.web;
+        mapLink.target = '_blank';
+        mapLink.rel = 'noreferrer';
+        mapLink.textContent = t('clinic.openInOpenStreetMap');
+        popup.append(document.createElement('br'), mapLink);
+      }
       return popup;
     };
 
@@ -242,7 +255,7 @@ export function ClinicMap({ providers }: { providers: Provider[] }) {
       map?.remove();
       mapRef.current = null;
     };
-  }, [providers, router]);
+  }, [providers, router, t]);
 
   if (failure) throw failure;
 

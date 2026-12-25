@@ -1,17 +1,15 @@
 'use client';
 
-import * as Sentry from '@sentry/browser';
 import { useEffect } from 'react';
 
-import { config } from '@/lib/config';
 import { installClientErrorLog } from '@/lib/diagnostics';
-import { scrubSentryEvent } from '@/lib/error-reporting';
+import { startErrorReporting } from '@/lib/sentry';
 
 /**
  * Error reporting (Sentry).
  *
- * Rendered unconditionally; the SDK initialises only when
- * NEXT_PUBLIC_SENTRY_DSN is set. Every report passes through
+ * Rendered unconditionally; the SDK is downloaded and initialised only
+ * when NEXT_PUBLIC_SENTRY_DSN is set (see src/lib/sentry.ts). Every report passes through
  * `scrubSentryEvent`, which redacts beneficiary references, secret material
  * and Stellar addresses before anything leaves the browser. Tracing and
  * session replay stay off: error reports only, no behaviour recording.
@@ -21,22 +19,8 @@ import { scrubSentryEvent } from '@/lib/error-reporting';
  * That log never leaves the browser unless the user copies it.
  */
 
-let initialised = false;
-
 export function ErrorReporter() {
   useEffect(() => installClientErrorLog(window), []);
-
-  useEffect(() => {
-    if (initialised || !config.flags.errorReporting) return;
-    initialised = true;
-    Sentry.init({
-      dsn: config.sentryDsn,
-      environment: config.network,
-      tracesSampleRate: 0,
-      replaysSessionSampleRate: 0,
-      replaysOnErrorSampleRate: 0,
-      beforeSend: scrubSentryEvent,
-    });
-  }, []);
+  useEffect(() => startErrorReporting(), []);
   return null;
 }

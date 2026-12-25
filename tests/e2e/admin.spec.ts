@@ -93,7 +93,7 @@ test('admin can approve clinics, resolve disputes, and manage attesters', async 
     `https://stellar.expert/explorer/testnet/tx/${'ab'.repeat(32)}`,
   );
 
-  await page.getByRole('button', { name: 'Suspend' }).click();
+  await page.getByRole('button', { name: 'Reject' }).click();
   await expect(page.getByRole('dialog')).toContainText('to Suspended');
   await page
     .getByRole('dialog')

@@ -4,6 +4,7 @@ import {
   dayKey,
   monthKey,
   monthlyEarnings,
+  payoutHistory,
   summariseDailyEarnings,
   summariseEarnings,
   type EarningsVoucher,
@@ -271,5 +272,47 @@ describe('monthlyEarnings', () => {
     expect(months).toHaveLength(1);
     expect(months[0]?.month).toBe('2026-05');
     expect(months[0]?.settled).toBe('30000000');
+  });
+});
+
+describe('payoutHistory', () => {
+  const settled = {
+    id: '1',
+    amount: '30000000',
+    status: 'Settled',
+    createdAt: '2026-10-01T10:00:00.000Z',
+    settledNet: '29400000',
+    settledFee: '600000',
+  };
+
+  it('lists one row per settled voucher, newest first, with fee and net', () => {
+    const rows = payoutHistory(
+      [
+        { voucherId: '1', amount: '30000000', settledAt: '2026-10-02T09:00:00Z' },
+        { voucherId: '2', amount: '10000000', settledAt: '2026-10-05T09:00:00Z', serviceLabel: 'Eye test' },
+      ],
+      [settled],
+    );
+
+    expect(rows.map((row) => row.voucherId)).toEqual(['2', '1']);
+    expect(rows[1]).toMatchObject({ gross: '30000000', fee: '600000', net: '29400000' });
+    expect(rows[0]?.serviceLabel).toBe('Eye test');
+  });
+
+  it('reports gross as received when the voucher is not loaded, and lists a voucher once', () => {
+    const rows = payoutHistory(
+      [
+        { voucherId: '9', amount: '5000000', settledAt: '2026-10-02T09:00:00Z' },
+        { voucherId: '9', amount: '5000000', settledAt: '2026-10-02T09:00:00Z' },
+      ],
+      [],
+    );
+
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ gross: '5000000', fee: '0', net: '5000000' });
+  });
+
+  it('returns nothing when there are no receipts', () => {
+    expect(payoutHistory([], [settled])).toEqual([]);
   });
 });

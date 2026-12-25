@@ -130,6 +130,29 @@ export function parseReport(text) {
   };
 }
 
+/**
+ * When a pull request grows the bundle by this much the comment opens with a
+ * warning (#570). Either limit trips it: the absolute one catches a big new
+ * dependency, the relative one a steady creep. Override with the
+ * BUNDLE_WARN_KIB and BUNDLE_WARN_PERCENT environment variables (set them on
+ * the comment workflow); anything that is not a positive number is ignored.
+ */
+export const DEFAULT_WARN = { bytes: 10 * 1024, percent: 5 };
+
+export function warnLimits(env = {}) {
+  const positive = (text) => {
+    const n = Number(text);
+    return text !== undefined && text !== '' && Number.isFinite(n) && n > 0
+      ? n
+      : null;
+  };
+  const kibLimit = positive(env.BUNDLE_WARN_KIB);
+  return {
+    bytes: kibLimit === null ? DEFAULT_WARN.bytes : kibLimit * 1024,
+    percent: positive(env.BUNDLE_WARN_PERCENT) ?? DEFAULT_WARN.percent,
+  };
+}
+
 const kib = (bytes) => `${(bytes / 1024).toFixed(1)} KiB`;
 const signed = (bytes) =>
   bytes === 0 ? '0' : `${bytes > 0 ? '+' : '−'}${kib(Math.abs(bytes))}`;
@@ -168,12 +191,21 @@ function changeTable(title, rows) {
 }
 
 /** The report as Markdown. Without `base` it only describes the bundle. */
-export function renderReport(head, base) {
+export function renderReport(head, base, limits = warnLimits(process.env)) {
   const lines = ['### Bundle report', ''];
 
   if (base) {
     const delta = head.total - base.total;
     const percent = base.total > 0 ? (delta / base.total) * 100 : 0;
+    if (delta > 0 && (delta >= limits.bytes || percent >= limits.percent)) {
+      lines.push(
+        '> [!WARNING]',
+        `> Client JavaScript grew by **${signed(delta)}** (+${percent.toFixed(1)}%), ` +
+          `at or over the warning threshold of ${kib(limits.bytes)} or ${limits.percent}%. ` +
+          'Check "What drove it" below; if the growth is intended, say why in the pull request.',
+        '',
+      );
+    }
     lines.push(
       `All client JavaScript: **${kib(head.total)}** gzipped, ` +
         (delta === 0
