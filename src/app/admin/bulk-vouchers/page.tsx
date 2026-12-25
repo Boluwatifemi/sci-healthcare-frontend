@@ -15,7 +15,7 @@ import {
 import { formatUsdc, toBaseUnits } from '@/lib/amounts';
 import { expiresAtFromDate } from '@/lib/expiry';
 import { humaniseError, VOUCHER_ERRORS } from '@/lib/errors';
-import { invalidateVouchers } from '@/lib/hooks';
+import { invalidateVouchers, useNow } from '@/lib/hooks';
 import { voucher } from '@/lib/protocol';
 import { explorerTx } from '@/lib/config';
 import { downloadCsv } from '@/lib/csv';
@@ -76,10 +76,10 @@ export default function BulkVouchersPage() {
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<BatchResult | null>(null);
 
+  const now = useNow();
   const rowErrors = useMemo(
-    () =>
-      rows.map((row) => validateBulkVoucherDraft(row, providers, Date.now())),
-    [providers, rows],
+    () => rows.map((row) => validateBulkVoucherDraft(row, providers, now)),
+    [now, providers, rows],
   );
   const canReview =
     rows.length > 0 && !providerError && rowErrors.every((message) => !message);

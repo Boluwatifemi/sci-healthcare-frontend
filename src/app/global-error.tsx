@@ -1,12 +1,12 @@
 'use client';
 
-import * as Sentry from '@sentry/browser';
 import { useEffect } from 'react';
 
 import { ErrorReporter } from '@/components/ErrorReporter';
 import { Button, Card } from '@/components/ui';
 
 import { isChunkLoadError } from '@/lib/chunk-error';
+import { reportError } from '@/lib/sentry';
 
 import './globals.css';
 
@@ -24,7 +24,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    Sentry.captureException(error);
+    reportError(error);
   }, [error]);
 
   return (

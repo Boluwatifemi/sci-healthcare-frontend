@@ -44,6 +44,11 @@
   --color-brand-text: #020617;
 }
 
+/* Set before paint by theme-init.js; see TestnetNotice. */
+:root[data-testnet-notice='dismissed'] [data-testnet-notice-banner] {
+  display: none;
+}
+
 html,
 body {
   background: var(--color-canvas);
