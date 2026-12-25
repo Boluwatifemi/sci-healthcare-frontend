@@ -122,7 +122,7 @@ Usage analytics is cookieless [Plausible](https://plausible.io), behind `NEXT_PU
 
 ## Error reporting
 
-Uncaught errors are reported to [Sentry](https://sentry.io), behind `NEXT_PUBLIC_SENTRY_DSN` — unset means the SDK never initialises. Every report passes through a `beforeSend` scrubber (`src/lib/error-reporting.ts`) that normalizes dynamic routes and redacts 64-hex digests, Stellar addresses and sensitive query parameters, so patient references, secret keys and beneficiary hashes never leave the browser. Tracing and session replay stay off.
+Uncaught errors are reported to [Sentry](https://sentry.io), behind `NEXT_PUBLIC_SENTRY_DSN` — unset means the SDK is never downloaded. Every report passes through a `beforeSend` scrubber (`src/lib/error-reporting.ts`) that normalizes dynamic routes and redacts 64-hex digests, Stellar addresses and sensitive query parameters, so patient references, secret keys and beneficiary hashes never leave the browser. Tracing and session replay stay off.
 
 ## Security headers
 

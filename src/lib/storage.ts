@@ -33,6 +33,7 @@ export const STORAGE_KEYS = {
   CLINIC_DOCUMENTS: 'sci:clinic-documents',
   BENEFICIARY_FEEDBACK: 'sci:beneficiary-feedback',
   PROTOCOL_PARAMETERS: 'sci:protocol-parameters',
+  APPOINTMENTS: 'sci-healthcare:appointment-prototype:v1',
 } as const;
 
 /** Families of keys that end in a record id, one entry per record. */
@@ -204,6 +205,12 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
     purpose: 'Locally saved protocol parameter drafts for admin review.',
     duration: 'Persistent',
     sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.APPOINTMENTS,
+    purpose: 'Clinic appointments booked in this browser: the clinic, service and time.',
+    duration: 'Persistent',
+    sensitive: true,
   },
   {
     // A prefix: one entry per voucher, ending in the voucher number.

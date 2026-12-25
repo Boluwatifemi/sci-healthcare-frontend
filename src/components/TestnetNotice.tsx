@@ -29,8 +29,10 @@ function getSnapshot(): boolean {
 }
 
 function getServerSnapshot(): boolean {
-  // Hide during SSR to prevent hydration markup mismatches
-  return true;
+  // In the server's HTML, so it takes its space from the first paint instead
+  // of pushing the page down once React starts. For a visitor who dismissed
+  // it, theme-init.js and globals.css hide it until React removes it.
+  return false;
 }
 
 export function TestnetNotice() {
@@ -52,6 +54,7 @@ export function TestnetNotice() {
   return (
     <aside
       aria-label="Testnet notice"
+      data-testnet-notice-banner
       className="border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">

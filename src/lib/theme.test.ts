@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
+import { STORAGE_KEYS } from './storage';
 import { THEME_INIT_SCRIPT } from './theme';
 
 /**
@@ -25,6 +26,13 @@ describe('theme init script', () => {
     expect(served).toContain("localStorage.getItem('sci-theme')");
     expect(served).toContain('document.documentElement.dataset.theme');
     expect(served).toContain('prefers-color-scheme: dark');
+  });
+
+  it('marks a dismissed testnet notice before paint', () => {
+    expect(served).toContain(
+      `localStorage.getItem('${STORAGE_KEYS.TESTNET_ACK}')==='1'`,
+    );
+    expect(served).toContain("dataset.testnetNotice='dismissed'");
   });
 
   it('cannot throw when storage is unavailable', () => {

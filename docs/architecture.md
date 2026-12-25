@@ -383,6 +383,7 @@ vendor/sci-healthcare-client/  The generated OpenAPI client
 | `src/lib/names.ts`           | Address → name for the loaded directories                              |
 | `src/lib/analytics.ts`       | The event allow-list and route normalisation                           |
 | `src/lib/error-reporting.ts` | The Sentry scrubber                                                    |
+| `src/lib/sentry.ts`          | Loads the Sentry SDK on demand; import it from here                    |
 | `src/lib/e2e-seam.ts`        | The mock wallet and mock RPC the e2e suites install                    |
 | `src/i18n/LocaleContext.tsx` | The locale store, `t()` and the formatters                             |
 | `docs/i18n.md`               | How to add a language                                                  |
