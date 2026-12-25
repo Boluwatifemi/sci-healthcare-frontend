@@ -1,3 +1,5 @@
+import { getStorageItem, STORAGE_KEYS } from './storage';
+
 export type AppointmentStatus =
   'scheduled' | 'checked-in' | 'completed' | 'cancelled';
 
@@ -13,7 +15,9 @@ export type Appointment = {
   status: AppointmentStatus;
 };
 
-const STORAGE_KEY = 'sci-healthcare:appointment-prototype:v1';
+const STORAGE_KEY = STORAGE_KEYS.APPOINTMENTS;
+/** Dispatched on the window when this tab changes a booking. */
+export const APPOINTMENTS_CHANGE_EVENT = 'sci-appointments-change';
 const STATUSES = new Set<AppointmentStatus>([
   'scheduled',
   'checked-in',
@@ -58,6 +62,18 @@ export function parseAppointments(raw: string | null): Appointment[] {
   return value;
 }
 
+/** The stored text, or null when there is none or storage is blocked. */
+export function readStoredAppointments(): string | null {
+  return getStorageItem(STORAGE_KEY);
+}
+
+function store(next: Appointment[], storage: AppointmentStorage): void {
+  storage.setItem(STORAGE_KEY, JSON.stringify(next));
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(APPOINTMENTS_CHANGE_EVENT));
+  }
+}
+
 export function loadAppointments(
   storage: AppointmentStorage = window.localStorage,
 ): Appointment[] {
@@ -77,7 +93,7 @@ export function saveAppointment(
   );
   if (slotTaken) throw new Error('That prototype time slot is already taken.');
   const next = [...current, appointment];
-  storage.setItem(STORAGE_KEY, JSON.stringify(next));
+  store(next, storage);
   return next;
 }
 
@@ -114,6 +130,6 @@ export function updateAppointmentStatus(
         }
       : item,
   );
-  storage.setItem(STORAGE_KEY, JSON.stringify(next));
+  store(next, storage);
   return next;
 }

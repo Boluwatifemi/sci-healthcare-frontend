@@ -3,26 +3,18 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { Alert, Button, Card, Empty } from '@/components/ui';
-import {
-  loadAppointments,
-  updateAppointmentStatus,
-  type Appointment,
-} from '@/lib/appointments';
+import { updateAppointmentStatus, type Appointment } from '@/lib/appointments';
 import { buildClinicQueue } from '@/lib/clinic-queue';
+import { useAppointments } from '@/lib/hooks';
 import { useWallet } from '@/lib/wallet';
 
 export default function ClinicQueuePage() {
   const { address, connect } = useWallet();
-  const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const { appointments, error: storageError } = useAppointments();
   const [error, setError] = useState('');
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    try {
-      setAppointments(loadAppointments());
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
-    }
     const timer = window.setInterval(() => setNow(new Date()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
@@ -37,7 +29,7 @@ export default function ClinicQueuePage() {
     const status =
       appointment.status === 'scheduled' ? 'checked-in' : 'completed';
     try {
-      setAppointments(updateAppointmentStatus(appointment.id, status));
+      updateAppointmentStatus(appointment.id, status);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -64,6 +56,7 @@ export default function ClinicQueuePage() {
         health information.
       </Alert>
 
+      {storageError && <Alert>{storageError}</Alert>}
       {error && <Alert>{error}</Alert>}
       {!address ? (
         <Empty

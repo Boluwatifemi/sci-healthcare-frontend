@@ -1,9 +1,9 @@
 'use client';
 
-import * as Sentry from '@sentry/browser';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 import { isChunkLoadError } from '@/lib/chunk-error';
+import { reportError } from '@/lib/sentry';
 
 import { Button } from './ui';
 
@@ -36,7 +36,7 @@ export class WidgetBoundary extends Component<
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
-    Sentry.captureException(error, {
+    reportError(error, {
       tags: { widget: this.props.label },
       extra: { componentStack: info.componentStack },
     });

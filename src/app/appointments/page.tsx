@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 
 import { Alert, Button, Card, Empty } from '@/components/ui';
-import { useProviders } from '@/lib/hooks';
+import { useAppointments, useNow, useProviders } from '@/lib/hooks';
 import {
-  loadAppointments,
   saveAppointment,
   updateAppointmentStatus,
   type Appointment,
@@ -33,6 +32,16 @@ function localDateInputValue(date: Date): string {
   return local.toISOString().slice(0, 10);
 }
 
+function isPastTime(date: Date): boolean {
+  return date.getTime() <= Date.now();
+}
+
+/** The clinic a link asked for (`?provider=`), read once the page hydrates. */
+function requestedProvider(): string {
+  return new URLSearchParams(window.location.search).get('provider') ?? '';
+}
+const noSubscription = () => () => {};
+
 export default function AppointmentsPage() {
   const {
     providers,
@@ -41,25 +50,20 @@ export default function AppointmentsPage() {
   } = useProviders({
     status: 'Active',
   });
-  const [appointments, setAppointments] = useState<Appointment[]>([]);
-  const [providerAddress, setProviderAddress] = useState('');
+  const { appointments, error: storageError } = useAppointments();
+  const now = useNow();
+  const linkedProvider = useSyncExternalStore(
+    noSubscription,
+    requestedProvider,
+    () => '',
+  );
+  const [chosenProvider, setChosenProvider] = useState<string | null>(null);
+  const providerAddress = chosenProvider ?? linkedProvider;
   const [serviceCode, setServiceCode] = useState('');
   const [date, setDate] = useState(() => localDateInputValue(new Date()));
   const [time, setTime] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-
-  useEffect(() => {
-    try {
-      setAppointments(loadAppointments());
-      const requestedProvider = new URLSearchParams(window.location.search).get(
-        'provider',
-      );
-      if (requestedProvider) setProviderAddress(requestedProvider);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
-    }
-  }, []);
 
   const selectedProvider = providers.find(
     (provider) => provider.address === providerAddress,
@@ -92,7 +96,7 @@ export default function AppointmentsPage() {
   );
 
   function chooseProvider(address: string) {
-    setProviderAddress(address);
+    setChosenProvider(address);
     setServiceCode('');
     setTime('');
     setNotice('');
@@ -106,10 +110,7 @@ export default function AppointmentsPage() {
       return;
     }
     const appointmentAt = new Date(`${date}T${time}:00`);
-    if (
-      Number.isNaN(appointmentAt.getTime()) ||
-      appointmentAt.getTime() <= Date.now()
-    ) {
+    if (Number.isNaN(appointmentAt.getTime()) || isPastTime(appointmentAt)) {
       setError('Choose a future appointment time.');
       return;
     }
@@ -124,7 +125,7 @@ export default function AppointmentsPage() {
       status: 'scheduled',
     };
     try {
-      setAppointments(saveAppointment(appointment));
+      saveAppointment(appointment);
       setNotice(
         `Prototype booking saved for ${selectedProvider.name} at ${time}. It is stored only in this browser.`,
       );
@@ -138,7 +139,7 @@ export default function AppointmentsPage() {
     setError('');
     setNotice('');
     try {
-      setAppointments(updateAppointmentStatus(appointment.id, 'cancelled'));
+      updateAppointmentStatus(appointment.id, 'cancelled');
       setNotice('Prototype booking cancelled on this browser.');
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
@@ -164,6 +165,7 @@ export default function AppointmentsPage() {
       {providersError && (
         <Alert>Clinics could not be loaded: {providersError}</Alert>
       )}
+      {storageError && <Alert>{storageError}</Alert>}
       {error && <Alert>{error}</Alert>}
       {notice && <Alert kind="success">{notice}</Alert>}
 
@@ -233,8 +235,7 @@ export default function AppointmentsPage() {
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {TIME_SLOTS.map((slot) => {
               const isTaken = occupiedSlots.has(slot);
-              const isPast =
-                new Date(`${date}T${slot}:00`).getTime() <= Date.now();
+              const isPast = new Date(`${date}T${slot}:00`).getTime() <= now;
               return (
                 <button
                   key={slot}
