@@ -38,6 +38,11 @@ import { useLocaleContext } from '@/i18n/LocaleContext';
 import { useTransactionStatus } from '@/lib/pending-tx';
 import { clearCheckoutDraft } from '@/lib/checkout-draft';
 import { Alert, Button, Card, ExplorerLink, Field } from '@/components/ui';
+import {
+  CheckboxField,
+  SelectField,
+  TextInput,
+} from '@/components/Form';
 
 export interface ClinicCheckoutProps {
   provider: Provider;
@@ -509,33 +514,25 @@ export function ClinicCheckout({
             }}
           />
 
-          <label className="block">
-            <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-              Patient reference
-            </span>
-            <input
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="e.g. clinic card number"
-              className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-            />
-          </label>
+          <TextInput
+            label="Patient reference"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            placeholder="e.g. clinic card number"
+          />
 
-          <label className="block">
-            <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-              Secret key (32+ characters)
-            </span>
-            <div className="mt-1 flex gap-2">
-              <input
-                type={generatedKey ? 'text' : 'password'}
-                value={secret}
-                onChange={(e) => {
-                  setSecret(e.target.value);
-                  setGeneratedKey(false);
-                }}
-                placeholder="stays on this device"
-                className="mono min-w-0 flex-1 rounded-lg border border-[var(--color-line)] px-3 py-2 text-xs"
-              />
+          <TextInput
+            label="Secret key (32+ characters)"
+            type={generatedKey ? 'text' : 'password'}
+            value={secret}
+            onChange={(e) => {
+              setSecret(e.target.value);
+              setGeneratedKey(false);
+            }}
+            placeholder="stays on this device"
+            className="mono text-xs"
+            hint="Used to derive an opaque reference. Never sent anywhere, and never written to the ledger."
+            action={
               <Button
                 variant="ghost"
                 onClick={() => {
@@ -545,12 +542,8 @@ export function ClinicCheckout({
               >
                 Generate
               </Button>
-            </div>
-            <span className="mt-1 block text-xs text-[var(--color-ink-soft)]">
-              Used to derive an opaque reference. Never sent anywhere, and never
-              written to the ledger.
-            </span>
-          </label>
+            }
+          />
 
           {generatedKey && (
             <Alert kind="info">
@@ -560,103 +553,84 @@ export function ClinicCheckout({
             </Alert>
           )}
 
-          <label className="block">
-            <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-              Amount (USDC)
-            </span>
-            <input
-              value={amount}
-              onChange={(e) => setAmountOverride(e.target.value)}
-              inputMode="decimal"
-              readOnly={selectedServices.length > 1}
-              aria-invalid={Boolean(amountError)}
-              aria-describedby={amountError ? 'clinic-amount-error' : undefined}
-              className={`mono mt-1 w-full rounded-lg border px-3 py-2 text-sm ${amountError ? 'border-red-500' : 'border-[var(--color-line)]'}`}
-            />
-            {amountError ? (
-              <span id="clinic-amount-error" className="mt-1 block text-xs text-red-600">
-                {amountError}
-              </span>
-            ) : selectedServices.length > 0 ? (
-              <span className="mt-1 block text-xs text-[var(--color-ink-soft)]">
-                Minimum ${formatUsdc(amountMinimum)}. Up to 7 decimal places.
-              </span>
-            ) : null}
-            <div className="mt-2 flex items-center justify-between gap-3 text-xs">
-              <span className="text-[var(--color-ink-soft)]">
-                Wallet USDC balance:{' '}
-                {wallet ? (
-                  walletBalance === null ? '—' : `$${formatUsdc(walletBalance)}`
-                ) : (
-                  'Connect wallet'
+          <TextInput
+            id="clinic-amount"
+            label="Amount (USDC)"
+            value={amount}
+            onChange={(e) => setAmountOverride(e.target.value)}
+            inputMode="decimal"
+            readOnly={selectedServices.length > 1}
+            className="mono"
+            error={amountError}
+            hint={
+              selectedServices.length > 0
+                ? `Minimum $${formatUsdc(amountMinimum)}. Up to 7 decimal places.`
+                : undefined
+            }
+            after={
+              <>
+                <div className="mt-2 flex items-center justify-between gap-3 text-xs">
+                  <span className="text-[var(--color-ink-soft)]">
+                    Wallet USDC balance:{' '}
+                    {wallet ? (
+                      walletBalance === null ? '—' : `$${formatUsdc(walletBalance)}`
+                    ) : (
+                      'Connect wallet'
+                    )}
+                  </span>
+                  {usdcShortfall !== null && (
+                    <span className="font-medium text-red-600">
+                      Need ${formatUsdc(usdcShortfall)} more
+                    </span>
+                  )}
+                </div>
+                {currentQuote && (
+                  <span className="mt-1 block text-xs text-[var(--color-ink-soft)]">
+                    Clinic receives ${formatUsdc(currentQuote.net)} after a $
+                    {formatUsdc(currentQuote.fee)} protocol fee. Refunds are free.
+                  </span>
                 )}
-              </span>
-              {usdcShortfall !== null && (
-                <span className="font-medium text-red-600">
-                  Need ${formatUsdc(usdcShortfall)} more
+                <span role="status" className="mt-1 block text-xs text-[var(--color-ink-soft)]">
+                  Estimated network fee: {networkFeeText}
                 </span>
-              )}
-            </div>
-            {currentQuote && (
-              <span className="mt-1 block text-xs text-[var(--color-ink-soft)]">
-                Clinic receives ${formatUsdc(currentQuote.net)} after a $
-                {formatUsdc(currentQuote.fee)} protocol fee. Refunds are free.
-              </span>
-            )}
-            <span role="status" className="mt-1 block text-xs text-[var(--color-ink-soft)]">
-              Estimated network fee: {networkFeeText}
-            </span>
-            {xlmSwapQuote && (
-              <span className="mt-2 block rounded-lg border border-amber-300/70 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-                XLM swap: {formatXlm(xlmSwapQuote.xlmCost)} XLM quoted to buy{' '}
-                {formatUsdc(xlmSwapQuote.usdcAmount)} USDC, with a 1% slippage cap of{' '}
-                {formatXlm(xlmSwapQuote.maxXlm)} XLM before the transaction aborts.
-              </span>
-            )}
-            {!xlmSwapQuote && insufficientUsdcBalance && (
-              <span className="mt-2 block text-xs text-red-600">
-                Not enough USDC in your wallet for this. You need ${formatUsdc(usdcShortfall ?? 0n)} more.
-              </span>
-            )}
-          </label>
+                {xlmSwapQuote && (
+                  <span className="mt-2 block rounded-lg border border-amber-300/70 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                    XLM swap: {formatXlm(xlmSwapQuote.xlmCost)} XLM quoted to buy{' '}
+                    {formatUsdc(xlmSwapQuote.usdcAmount)} USDC, with a 1% slippage cap of{' '}
+                    {formatXlm(xlmSwapQuote.maxXlm)} XLM before the transaction aborts.
+                  </span>
+                )}
+                {!xlmSwapQuote && insufficientUsdcBalance && (
+                  <span className="mt-2 block text-xs text-red-600">
+                    Not enough USDC in your wallet for this. You need ${formatUsdc(usdcShortfall ?? 0n)} more.
+                  </span>
+                )}
+              </>
+            }
+          />
 
-          <label className="block">
-            <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-              Patient must attend within
-            </span>
-            <select
-              value={expiryChoice}
-              onChange={(e) => setExpiryChoice(e.target.value as ExpiryChoice)}
-              className="mt-1 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm"
-            >
-              {EXPIRY_OPTIONS.map((d) => (
-                <option key={d} value={d}>
-                  {d} days
-                </option>
-              ))}
-              <option value="custom">Custom date</option>
-            </select>
-          </label>
+          <SelectField
+            label="Patient must attend within"
+            value={expiryChoice}
+            onChange={(e) => setExpiryChoice(e.target.value as ExpiryChoice)}
+          >
+            {EXPIRY_OPTIONS.map((d) => (
+              <option key={d} value={d}>
+                {d} days
+              </option>
+            ))}
+            <option value="custom">Custom date</option>
+          </SelectField>
 
           {expiryChoice === 'custom' && (
-            <div>
-              <label className="block">
-                <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
-                  Expiry date
-                </span>
-                <input
-                  type="date"
-                  value={customExpiry}
-                  min={minExpiryDate()}
-                  onChange={(e) => setCustomExpiry(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-                />
-              </label>
-              <span className="mt-1 block text-xs text-[var(--color-ink-soft)]">
-                The voucher is valid through this date (UTC). The contract
-                accepts any date in the future.
-              </span>
-            </div>
+            <TextInput
+              type="date"
+              label="Expiry date"
+              value={customExpiry}
+              min={minExpiryDate()}
+              onChange={(e) => setCustomExpiry(e.target.value)}
+              hint="The voucher is valid through this date (UTC). The contract accepts any date in the future."
+            />
           )}
 
           <TestUsdc compact trustlineHint={false} />
@@ -678,22 +652,13 @@ export function ClinicCheckout({
             </Alert>
           )}
           {sponsorshipAvailable() && (
-            <div className="space-y-2 text-sm">
-              <label className="flex items-start gap-2">
-                <input
-                  type="checkbox"
-                  checked={useSponsor}
-                  disabled={(!canSponsor && !sponsored) || busy}
-                  onChange={(event) => setSponsored(event.target.checked)}
-                />
-                <span>Request sponsored fees (first voucher)</span>
-              </label>
-              <p className="text-xs text-[var(--color-ink-soft)]">
-                Testnet only: one voucher up to 100 USDC, with fees up to 1 XLM.
-                You still need an active account and enough USDC. The sponsor checks
-                eligibility. If declined, you can turn this off to pay fees with XLM.
-              </p>
-            </div>
+            <CheckboxField
+              label="Request sponsored fees (first voucher)"
+              checked={useSponsor}
+              disabled={(!canSponsor && !sponsored) || busy}
+              onChange={(event) => setSponsored(event.target.checked)}
+              hint="Testnet only: one voucher up to 100 USDC, with fees up to 1 XLM. You still need an active account and enough USDC. The sponsor checks eligibility. If declined, you can turn this off to pay fees with XLM."
+            />
           )}
 
           <TestUsdc compact />

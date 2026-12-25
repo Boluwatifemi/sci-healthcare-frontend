@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 
 import { beneficiaryRef } from '@/lib/beneficiary';
 
+import { TextInput } from './Form';
 import { Alert, Button } from './ui';
 
 type CheckResult = 'idle' | 'checking' | 'match' | 'no-match';
@@ -29,8 +30,6 @@ export function VerifyPatient({
   /** Receives only the match result; the typed values stay here. */
   onVerifiedChange?: (verified: boolean) => void;
 }) {
-  const identifierId = useId();
-  const keyId = useId();
   const [identifier, setIdentifier] = useState('');
   const [key, setKey] = useState('');
   const [result, setResult] = useState<CheckResult>('idle');
@@ -99,42 +98,30 @@ export function VerifyPatient({
   return (
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label htmlFor={identifierId} className="block">
-          <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
-            Patient reference
-          </span>
-          <input
-            id={identifierId}
-            type="text"
-            value={identifier}
-            onChange={(event) => edited(setIdentifier, event.target.value)}
-            onKeyDown={onEnter}
-            disabled={checking}
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="the reference the funder gave them"
-            className="mt-1 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm"
-          />
-        </label>
-        <label htmlFor={keyId} className="block">
-          <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
-            Patient secret key
-          </span>
-          <input
-            id={keyId}
-            type="password"
-            value={key}
-            onChange={(event) => edited(setKey, event.target.value)}
-            onKeyDown={onEnter}
-            disabled={checking}
-            autoComplete="new-password"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="the key kept by the patient"
-            className="mt-1 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm"
-          />
-        </label>
+        <TextInput
+          label="Patient reference"
+          type="text"
+          value={identifier}
+          onChange={(event) => edited(setIdentifier, event.target.value)}
+          onKeyDown={onEnter}
+          disabled={checking}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="the reference the funder gave them"
+        />
+        <TextInput
+          label="Patient secret key"
+          type="password"
+          value={key}
+          onChange={(event) => edited(setKey, event.target.value)}
+          onKeyDown={onEnter}
+          disabled={checking}
+          autoComplete="new-password"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="the key kept by the patient"
+        />
       </div>
 
       <div className="flex flex-wrap items-center gap-3">

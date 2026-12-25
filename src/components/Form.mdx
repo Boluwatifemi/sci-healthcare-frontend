@@ -1,0 +1,42 @@
+import { Meta, Canvas } from '@storybook/blocks';
+import * as FormStories from './Form.stories';
+
+<Meta of={FormStories} />
+
+# Form components
+
+Reusable fields for forms across the app. Each field renders its own label,
+hint or validation error, and connects them to the control with
+`aria-describedby` and `aria-invalid`.
+
+## Usage guidelines
+
+- Use `TextInput` for single-line answers, `TextAreaField` for notes,
+  `SelectField` for a short fixed list, and `CheckboxField` for opt-in choices.
+- Give every field a short `label`. Use `hint` to explain the expected value.
+- Show a validation problem in `error`. The field turns red and screen readers
+  announce the error as the description. Do not show `hint` and `error` at
+  the same time.
+- Pass `action` to `TextInput` for an input group, such as a **Generate**
+  button beside a secret key. The input and action share one row.
+- Use `after` for supporting details below the field, such as fee estimates or
+  balance warnings.
+- Keep labels in the user's language when the form is translated. The
+  components only supply the layout and accessibility wiring.
+
+## Accessibility notes
+
+- The label is a real `<label htmlFor>` linked to the input id, so clicking the
+  label focuses the control and `getByLabel` works in tests.
+- The error or hint id is passed through `aria-describedby`; an invalid field
+  also sets `aria-invalid="true"`.
+- The secret key field is not inside a `<form>` and does not submit, so
+  password managers do not offer to save it.
+
+## Examples
+
+<Canvas of={FormStories.TextField} />
+<Canvas of={FormStories.ValidationError} />
+<Canvas of={FormStories.InputGroup} />
+<Canvas of={FormStories.Select} />
+<Canvas of={FormStories.Checkbox} />
