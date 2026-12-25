@@ -238,6 +238,9 @@
     "indexerCatchUp": "Les listes se mettent à jour dès que l'indexeur rattrape son retard.",
     "updateAvailable": "Une nouvelle version est prête.",
     "reloadToUpdate": "Recharger pour mettre à jour",
+    "installAvailable": "Installez SCI Healthcare pour y accéder rapidement.",
+    "installApp": "Installer l’application",
+    "installFailed": "L’installation a échoué. Veuillez réessayer.",
     "mockModeBadge": "Données fictives",
     "mockModeBanner": "Mode de développement fictif actif : développement sans portefeuille ni serveur. Toutes les transactions et données sont simulées."
   },

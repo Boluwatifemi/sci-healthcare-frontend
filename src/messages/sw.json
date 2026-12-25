@@ -238,6 +238,9 @@
     "indexerCatchUp": "Orodha zitasasishwa mara tu kielezo kinapofikia.",
     "updateAvailable": "Toleo jipya liko tayari.",
     "reloadToUpdate": "Pakia upya ili kusasisha",
+    "installAvailable": "Sakinisha SCI Healthcare ili uifikie haraka.",
+    "installApp": "Sakinisha programu",
+    "installFailed": "Programu haikuweza kusakinishwa. Tafadhali jaribu tena.",
     "mockModeBadge": "Data ya Mock",
     "mockModeBanner": "Hali ya majaribio inatumika: uundaji bila mkoba au mfumo wa nyuma. Miamala na data zote zinaigizwa."
   },

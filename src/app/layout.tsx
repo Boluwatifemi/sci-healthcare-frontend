@@ -9,6 +9,7 @@ import { BuildVersion } from '@/components/BuildVersion';
 import { CommandPalette } from '@/components/CommandPalette';
 import { ErrorReporter } from '@/components/ErrorReporter';
 import { PendingTransactionGuard } from '@/components/PendingTransactionGuard';
+import { PwaInstallPrompt } from '@/components/PwaInstallPrompt';
 import { ScrollRestorer } from '@/components/ScrollRestorer';
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration';
 import { SessionRestore } from '@/components/SessionRestore';
@@ -147,6 +148,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   wherever the user is looking (#80). */}
               <ToastProvider>
                 <ServiceWorkerRegistration />
+                <PwaInstallPrompt />
                 {/* Back/Forward returns to the reader's place in a list
                     (#498); a reload or relaunch returns to the last screen,
                     never replaying a transaction (#499). */}

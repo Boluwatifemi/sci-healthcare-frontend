@@ -238,6 +238,9 @@
     "indexerCatchUp": "Lists update once the indexer catches up.",
     "updateAvailable": "A new version is ready.",
     "reloadToUpdate": "Reload to update",
+    "installAvailable": "Install SCI Healthcare for quick access.",
+    "installApp": "Install app",
+    "installFailed": "The app could not be installed. Please try again.",
     "mockModeBadge": "Mock Data",
     "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated."
   },
