@@ -2,6 +2,7 @@
 
 import { BASE_FEE, StrKey } from '@stellar/stellar-sdk';
 import { DetailLink } from '@/components/DetailLink';
+import { LocalEstimate } from '@/components/LocalEstimate';
 import { notFound, useSearchParams } from 'next/navigation';
 import { use, useEffect, useMemo, useState } from 'react';
 

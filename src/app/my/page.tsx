@@ -52,14 +52,10 @@ import { SkeletonCard } from '@/components/Skeleton';
 import { VoucherRecommendations } from '@/components/VoucherRecommendations';
 import { ExpiryReminders } from '@/components/ExpiryReminders';
 import { TestUsdc } from '@/components/TestUsdc';
-import {
-  FunderAnalytics,
-  PatientCareHistory,
-  VoucherBulkActions,
-  VoucherFilterBar,
-  VoucherTable,
-  VoucherTotals,
-} from '@/components/my-vouchers';
+import { VoucherRow } from '@/components/VoucherRow';
+import { FunderAnalytics } from '@/components/my-vouchers/FunderAnalytics';
+import { VoucherFilterBar } from '@/components/my-vouchers/VoucherFilterBar';
+import { Alert, Button, Card, Empty, Field } from '@/components/ui';
 
 export default function MyPage() {
   const { address, signTransaction, connect } = useWallet();
