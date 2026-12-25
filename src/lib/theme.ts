@@ -81,5 +81,9 @@ export function useTheme(): 'light' | 'dark' {
  * Trusted Types rightly treats as a script-injection sink. Keeping the
  * source here and asserting the two are identical (see theme.test.ts) stops
  * the file and the app's notion of the theme from drifting apart.
+ *
+ * It also marks a dismissed testnet notice. The notice is in the server's
+ * HTML so it does not push the page down when React starts, and
+ * `globals.css` uses the mark to hide it before paint for those who closed it.
  */
-export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('${STORAGE_KEY}');var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch{}`;
+export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('${STORAGE_KEY}');var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';if(localStorage.getItem('${STORAGE_KEYS.TESTNET_ACK}')==='1')document.documentElement.dataset.testnetNotice='dismissed';}catch{}`;

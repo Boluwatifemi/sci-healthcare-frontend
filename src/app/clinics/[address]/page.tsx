@@ -69,6 +69,7 @@ import {
 } from '@/components/Form';
 import { SkeletonDetail } from '@/components/Skeleton';
 import { FavouriteButton } from '@/components/FavouriteButton';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ClinicMetadataLink } from '@/components/ClinicMetadataLink';
 import { clinicMetadataUrl } from '@/lib/clinic-metadata';
 import {
@@ -899,6 +900,9 @@ export default function ClinicPage({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="lg:col-span-full">
+        <Breadcrumbs items={[{ label: provider.name }]} />
+      </div>
       <div className="space-y-4">
         <Card className="p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1251,7 +1255,7 @@ export default function ClinicPage({
               error={amountError}
               hint={
                 selectedServices.length > 0
-                  ? `Minimum ${formatUsdc(amountMinimum)}. Up to 7 decimal places.`
+                  ? `Minimum $${formatUsdc(amountMinimum)}. Up to 7 decimal places.`
                   : undefined
               }
               after={

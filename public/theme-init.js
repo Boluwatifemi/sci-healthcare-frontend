@@ -1,1 +1,1 @@
-try{var t=localStorage.getItem('sci-theme');var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch{}
+try{var t=localStorage.getItem('sci-theme');var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';if(localStorage.getItem('sci:testnet-notice-dismissed')==='1')document.documentElement.dataset.testnetNotice='dismissed';}catch{}

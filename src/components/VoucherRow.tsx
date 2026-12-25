@@ -276,6 +276,7 @@ export function VoucherRow({
     const clean = draft.trim().slice(0, STAFF_NOTE_MAX_LENGTH);
     saveStaffNote(v.id, clean);
     setEditingNote(false);
+    toast.success(t('components.toast.saved'));
   }
 
   function clearNote() {

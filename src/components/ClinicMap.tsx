@@ -43,6 +43,7 @@ type Located = { provider: Provider; location: ProviderLocation };
 
 export function ClinicMap({ providers }: { providers: Provider[] }) {
   const router = useRouter();
+  const { t } = useLocaleContext();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   // Leaflet loads and draws inside an async effect, where a throw would be
@@ -85,6 +86,16 @@ export function ClinicMap({ providers }: { providers: Provider[] }) {
           router.push(link.getAttribute('href')!);
         });
         popup.append(link);
+        const directions = directionsLinks(location, provider.name);
+        if (directions) {
+          popup.append(document.createElement('br'));
+          const mapLink = document.createElement('a');
+          mapLink.href = directions.web;
+          mapLink.target = '_blank';
+          mapLink.rel = 'noreferrer';
+          mapLink.textContent = t('clinic.openInOpenStreetMap');
+          popup.append(mapLink);
+        }
         L.circleMarker([location.lat, location.lng], {
           radius: 8,
           color: '#0f766e',
@@ -108,7 +119,7 @@ export function ClinicMap({ providers }: { providers: Provider[] }) {
       map?.remove();
       mapRef.current = null;
     };
-  }, [providers, router]);
+  }, [providers, router, t]);
 
   if (failure) throw failure;
 

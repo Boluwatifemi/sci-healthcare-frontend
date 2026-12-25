@@ -52,6 +52,10 @@ jobs:
         if: steps.report.outcome == 'success'
         env:
           REPORT_DIR: ${{ runner.temp }}/bundle-report
+          # The comment opens with a warning when the bundle grows by at least
+          # this many KiB or this percent (#570). Edit here to tune it.
+          BUNDLE_WARN_KIB: '10'
+          BUNDLE_WARN_PERCENT: '5'
         with:
           script: |
             const run = require('./.github/scripts/bundle-comment.cjs');

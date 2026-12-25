@@ -564,7 +564,7 @@ export function ClinicCheckout({
             error={amountError}
             hint={
               selectedServices.length > 0
-                ? `Minimum ${formatUsdc(amountMinimum)}. Up to 7 decimal places.`
+                ? `Minimum $${formatUsdc(amountMinimum)}. Up to 7 decimal places.`
                 : undefined
             }
             after={
