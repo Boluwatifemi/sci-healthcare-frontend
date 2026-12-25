@@ -2,7 +2,9 @@ import type { ComponentProps } from 'react';
 import type { Voucher } from '@sci-healthcare/client';
 import type { VoucherStatus } from '@/lib/api';
 import { Button, Card, Empty, Alert } from '@/components/ui';
+import { FilterPresets } from '@/components/FilterPresets';
 import { VoucherRow } from '@/components/VoucherRow';
+import { parseStatus } from '@/lib/voucher-filters';
 import { VoucherAdvancedFilters } from '@/components/my-vouchers/VoucherAdvancedFilters';
 
 export interface ClinicVoucherQueueSectionProps {
@@ -207,6 +209,14 @@ export function ClinicVoucherQueueSection({
               </Button>
             )}
           </div>
+          <FilterPresets
+            scope="clinic-desk"
+            current={{ status: statusFilter, search }}
+            onApply={(filters) => {
+              setStatusFilter(parseStatus(filters.status ?? null));
+              setSearch(filters.search ?? '');
+            }}
+          />
         </Card>
       )}
 

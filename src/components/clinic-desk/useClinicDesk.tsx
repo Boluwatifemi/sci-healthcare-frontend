@@ -63,7 +63,6 @@ export function useClinicDesk() {
   const { t, locale } = useLocaleContext();
 
   const [busy, setBusy] = useState(false);
-  const [scannerOpen, setScannerOpen] = useState(false);
   const toast = useToast();
 
   const [name, setName] = useState('');
@@ -279,8 +278,6 @@ export function useClinicDesk() {
     t,
     locale,
     busy,
-    scannerOpen,
-    setScannerOpen,
     name,
     setName,
     country,

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { AnalyticsToggle } from '@/components/AnalyticsToggle';
+import { LocalDataControls } from '@/components/LocalDataControls';
 import { Card } from '@/components/ui';
 import { STORAGE_REGISTRY } from '@/lib/storage';
 
@@ -288,6 +289,8 @@ export default function PrivacyPage() {
             </tbody>
           </table>
         </div>
+
+        <LocalDataControls />
       </section>
 
       <section className="space-y-4">

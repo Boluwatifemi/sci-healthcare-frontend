@@ -990,5 +990,66 @@
       "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
       "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
     }
+  },
+  "scanDesk": {
+    "batchInstructions": "Scan each patient's pass in turn. Every voucher is added to the batch below; review them when you are done.",
+    "batchToggle": "Batch scan",
+    "batchToggleHint": "keeps the camera open and queues each voucher",
+    "batch": {
+      "added": "Added #{id} to the batch.",
+      "duplicate": "#{id} is already in the batch.",
+      "full": "The batch is full ({max} vouchers). Review it before scanning more."
+    },
+    "manualCodePrompt": "Presence code (only if the pass shows one)",
+    "invalidVoucher": "That is not a voucher number, voucher link or patient pass.",
+    "invalidPresenceCode": "A presence code is 32 characters, digits 0–9 and letters a–f. Check it against the patient's pass.",
+    "addToBatch": "Add",
+    "batchCount": {
+      "one": "{count} voucher in this batch",
+      "other": "{count} vouchers in this batch"
+    },
+    "batchListLabel": "Vouchers in this batch",
+    "removeFromBatch": "Remove #{id} from the batch",
+    "reviewBatch": {
+      "one": "Review {count} scanned voucher",
+      "other": "Review {count} scanned vouchers"
+    },
+    "review": {
+      "title": "Scanned vouchers ({count})",
+      "queuedBadge": "{count} queued",
+      "clear": "Clear batch",
+      "hint": "Vouchers scanned in batch mode. Claim or settle each one here, and remove it once it is dealt with.",
+      "presenceCaptured": "Presence code captured",
+      "remove": "Remove",
+      "otherClinic": "This voucher was issued to a different clinic, so this desk cannot claim it.",
+      "loadFailed": "Voucher #{id} could not be loaded. Check the number, or remove it from the batch.",
+      "loading": "Loading voucher #{id}…"
+    }
+  },
+  "filterPresets": {
+    "label": "Saved filters",
+    "saveCurrent": "Save these filters",
+    "nameLabel": "Name for these filters",
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Delete saved filters “{name}”",
+    "result": {
+      "saved": "Saved “{name}”.",
+      "updated": "Updated “{name}”.",
+      "removed": "Deleted “{name}”.",
+      "full": "You can keep {max} saved filters per list. Delete one first.",
+      "failed": "This browser could not store the change. Is storage blocked?"
+    }
+  },
+  "localData": {
+    "title": "Saved shortcuts",
+    "note": "Filters you named, clinics you starred and vouchers you opened recently. Patient keys, wallets, queued claims and staff notes are not included here and are never cleared by this button.",
+    "export": "Export shortcuts",
+    "clear": "Clear shortcuts",
+    "confirmTitle": "Clear saved shortcuts?",
+    "confirmBody": "This removes your saved filters, starred clinics and recent vouchers from this device. It cannot be undone.",
+    "confirm": "Clear shortcuts",
+    "cleared": "Saved shortcuts cleared.",
+    "clearFailed": "This browser could not clear the shortcuts. Is storage blocked?"
   }
 }

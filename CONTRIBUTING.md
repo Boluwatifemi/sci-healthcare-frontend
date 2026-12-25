@@ -72,6 +72,8 @@ The sponsor never receives a wallet key and must not submit transactions.
 
 ## UI conventions
 
+- Colours, spacing, type and radii, and when to use each shared component, are in
+  [`docs/design-tokens.md`](docs/design-tokens.md). Use a token, never a raw hex value.
 - Only offer an action the contract will currently accept. `VoucherRow` filters
   actions against voucher state — extend that rather than adding a button that
   fails on click.

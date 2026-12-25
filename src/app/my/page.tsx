@@ -15,6 +15,7 @@ import {
   serialisePatientBackup,
 } from '@/lib/beneficiary';
 import { humaniseError } from '@/lib/errors';
+import type { PresetFilters } from '@/lib/filter-presets';
 import {
   buildReceiptCsvRows,
   buildVoucherCsvRows,
@@ -46,6 +47,7 @@ import { useWallet } from '@/lib/wallet';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { ShareReceiptButton } from '@/components/ShareReceiptButton';
 import { SavedPatientControls } from '@/components/SavedPatientControls';
+import { FilterPresets } from '@/components/FilterPresets';
 import { SecretKeyInput } from '@/components/SecretKeyInput';
 import { RecentVouchers } from '@/components/RecentVouchers';
 import { SkeletonCard } from '@/components/Skeleton';
@@ -276,6 +278,15 @@ export default function MyPage() {
       if (!value || (key === 'sort' && value === DEFAULT_SORT))
         params.delete(key);
       else params.set(key, value);
+    });
+  }
+
+  function applyPreset(filters: PresetFilters) {
+    writeParams((params) => {
+      for (const key of ['status', 'clinic', 'sort']) {
+        if (filters[key]) params.set(key, filters[key]);
+        else params.delete(key);
+      }
     });
   }
 
@@ -813,25 +824,32 @@ export default function MyPage() {
         )}
 
         {funded.length > 0 && (
-          <VoucherFilterBar
-            statusFilter={statusFilter}
-            clinicFilter={clinicFilter}
-            sort={sort}
-            statusChoices={statusChoices}
-            clinicChoices={clinicChoices}
-            serviceChoices={serviceChoices}
-            fromDate={fromDate}
-            toDate={toDate}
-            minAmount={minAmount}
-            maxAmount={maxAmount}
-            serviceCode={serviceValue}
-            sortLabels={SORT_LABELS}
-            visibleCount={visible.length}
-            totalCount={funded.length}
-            isDefaultView={isDefaultView}
-            onParamChange={(key, value) => setParam(key, value)}
-            onResetFilters={resetFilters}
-          />
+          <>
+            <VoucherFilterBar
+              statusFilter={statusFilter}
+              clinicFilter={clinicFilter}
+              sort={sort}
+              statusChoices={statusChoices}
+              clinicChoices={clinicChoices}
+              serviceChoices={serviceChoices}
+              fromDate={fromDate}
+              toDate={toDate}
+              minAmount={minAmount}
+              maxAmount={maxAmount}
+              serviceCode={serviceValue}
+              sortLabels={SORT_LABELS}
+              visibleCount={visible.length}
+              totalCount={funded.length}
+              isDefaultView={isDefaultView}
+              onParamChange={(key, value) => setParam(key, value)}
+              onResetFilters={resetFilters}
+            />
+            <FilterPresets
+              scope="my-vouchers"
+              current={Object.fromEntries(searchParams)}
+              onApply={applyPreset}
+            />
+          </>
         )}
         {funded.length > 0 && visible.length === 0 && (
           <Empty>

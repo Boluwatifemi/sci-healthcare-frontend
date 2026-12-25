@@ -993,5 +993,66 @@
       "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
       "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
     }
+  },
+  "scanDesk": {
+    "batchInstructions": "Changanua pasi ya kila mgonjwa mmoja baada ya mwingine. Kila vocha inaongezwa kwenye kundi hapa chini; zikague ukimaliza.",
+    "batchToggle": "Changanua kwa kundi",
+    "batchToggleHint": "huacha kamera wazi na kupanga kila vocha kwenye foleni",
+    "batch": {
+      "added": "#{id} imeongezwa kwenye kundi.",
+      "duplicate": "#{id} tayari iko kwenye kundi.",
+      "full": "Kundi limejaa (vocha {max}). Likague kabla ya kuchanganua zaidi."
+    },
+    "manualCodePrompt": "Msimbo wa uwepo (ikiwa tu pasi inaonyesha mmoja)",
+    "invalidVoucher": "Hii si namba ya vocha, kiungo cha vocha wala pasi ya mgonjwa.",
+    "invalidPresenceCode": "Msimbo wa uwepo una herufi 32: tarakimu 0–9 na herufi a–f. Ulinganishe na pasi ya mgonjwa.",
+    "addToBatch": "Ongeza",
+    "batchCount": {
+      "one": "Vocha {count} kwenye kundi hili",
+      "other": "Vocha {count} kwenye kundi hili"
+    },
+    "batchListLabel": "Vocha kwenye kundi hili",
+    "removeFromBatch": "Ondoa #{id} kwenye kundi",
+    "reviewBatch": {
+      "one": "Kagua vocha {count} iliyochanganuliwa",
+      "other": "Kagua vocha {count} zilizochanganuliwa"
+    },
+    "review": {
+      "title": "Vocha zilizochanganuliwa ({count})",
+      "queuedBadge": "{count} kwenye foleni",
+      "clear": "Futa kundi",
+      "hint": "Vocha zilizochanganuliwa kwa kundi. Dai au lipa kila moja hapa, kisha iondoe ikishashughulikiwa.",
+      "presenceCaptured": "Msimbo wa uwepo umehifadhiwa",
+      "remove": "Ondoa",
+      "otherClinic": "Vocha hii ilitolewa kwa kliniki nyingine, kwa hivyo dawati hili haliwezi kuidai.",
+      "loadFailed": "Vocha #{id} haikuweza kupakiwa. Hakikisha namba, au iondoe kwenye kundi.",
+      "loading": "Inapakia vocha #{id}…"
+    }
+  },
+  "filterPresets": {
+    "label": "Vichujio vilivyohifadhiwa",
+    "saveCurrent": "Hifadhi vichujio hivi",
+    "nameLabel": "Jina la vichujio hivi",
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "remove": "Futa vichujio “{name}”",
+    "result": {
+      "saved": "“{name}” imehifadhiwa.",
+      "updated": "“{name}” imesasishwa.",
+      "removed": "“{name}” imefutwa.",
+      "full": "Unaweza kuhifadhi vichujio {max} kwa kila orodha. Futa kimoja kwanza.",
+      "failed": "Kivinjari hiki hakikuweza kuhifadhi mabadiliko. Je, hifadhi imezuiwa?"
+    }
+  },
+  "localData": {
+    "title": "Njia za mkato zilizohifadhiwa",
+    "note": "Vichujio ulivyovipa majina, kliniki ulizozipenda na vocha ulizofungua karibuni. Funguo za wagonjwa, pochi, madai yanayosubiri na maelezo ya wafanyakazi hayamo hapa na hayafutwi kamwe na kitufe hiki.",
+    "export": "Hamisha njia za mkato",
+    "clear": "Futa njia za mkato",
+    "confirmTitle": "Ufute njia za mkato zilizohifadhiwa?",
+    "confirmBody": "Hii itaondoa vichujio vyako, kliniki ulizozipenda na vocha za karibuni kwenye kifaa hiki. Haiwezi kutenduliwa.",
+    "confirm": "Futa njia za mkato",
+    "cleared": "Njia za mkato zimefutwa.",
+    "clearFailed": "Kivinjari hiki hakikuweza kufuta njia za mkato. Je, hifadhi imezuiwa?"
   }
 }

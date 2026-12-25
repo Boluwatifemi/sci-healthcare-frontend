@@ -37,9 +37,8 @@ export async function presenceCommitment(secretHex: string): Promise<string> {
   if (!/^[0-9a-fA-F]+$/.test(clean) || clean.length === 0) {
     throw new Error('Presence secret must be hexadecimal');
   }
-  const bytes = Uint8Array.from(
-    clean.match(/.{2}/g) ?? [],
-    (pair) => parseInt(pair, 16),
+  const bytes = Uint8Array.from(clean.match(/.{2}/g) ?? [], (pair) =>
+    parseInt(pair, 16),
   );
   const digest = await subtleCrypto().digest('SHA-256', bytes);
   return toHex(new Uint8Array(digest));
@@ -51,6 +50,22 @@ export async function presenceCommitment(secretHex: string): Promise<string> {
  */
 export function presenceQrPayload(voucherId: string, secret: string): string {
   return `sci-healthcare:presence:${voucherId}:${secret}`;
+}
+
+/** Hex characters in a presence code as this app generates it. */
+export const PRESENCE_CODE_LENGTH = SECRET_BYTES * 2;
+
+/**
+ * A presence code typed at the desk (#490), normalised to the form a scanned
+ * pass carries: lowercase hex, without the spaces or dashes a clerk may add
+ * while copying it off a printed pass. Null unless it is exactly the length
+ * this app generates, so a dropped or doubled character is caught at the desk
+ * rather than by a failed claim.
+ */
+export function normalisePresenceCode(input: string): string | null {
+  const clean = input.replace(/[\s-]/g, '').replace(/^0x/i, '').toLowerCase();
+  if (clean.length !== PRESENCE_CODE_LENGTH) return null;
+  return /^[0-9a-f]+$/.test(clean) ? clean : null;
 }
 
 /** Parses a presence payload scanned at the clinic desk. */

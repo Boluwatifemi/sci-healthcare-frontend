@@ -19,6 +19,7 @@ a story that throws or introduces an accessibility violation fails
 | `TestUsdc.tsx`                                                                                   | `TestUsdc.stories.tsx`      | the testnet faucet panel                      |
 | `MultiStepForm.tsx`                                                                              | `MultiStepForm.stories.tsx` | first step with progress                      |
 | `Form.tsx` (TextInput, SelectField, TextAreaField, CheckboxField)                                | `Form.stories.tsx`; guide in `Form.mdx`                                                                                                                         | hint, error, input group action, select, textarea, checkbox |
+| `FilterPresets.tsx`                                                                              | `FilterPresets.stories.tsx`| filters in use, not saved yet                 |
 
 ## Components without stories, and why
 
