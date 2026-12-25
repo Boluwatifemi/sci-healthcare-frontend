@@ -1,4 +1,8 @@
 import { Button, Card } from '@/components/ui';
+import {
+  VoucherAdvancedFilters,
+  type VoucherAdvancedFilterKey,
+} from './VoucherAdvancedFilters';
 
 export interface VoucherFilterBarProps {
   statusFilter: string | null;
@@ -6,11 +10,20 @@ export interface VoucherFilterBarProps {
   sort: string;
   statusChoices: string[];
   clinicChoices: { address: string; name: string }[];
+  serviceChoices: Array<{ code: number; label: string }>;
+  fromDate: string;
+  toDate: string;
+  minAmount: string;
+  maxAmount: string;
+  serviceCode: string;
   sortLabels: Record<string, string>;
   visibleCount: number;
   totalCount: number;
   isDefaultView: boolean;
-  onParamChange: (key: 'status' | 'clinic' | 'sort', value: string) => void;
+  onParamChange: (
+    key: 'status' | 'clinic' | 'sort' | VoucherAdvancedFilterKey,
+    value: string,
+  ) => void;
   onResetFilters: () => void;
 }
 
@@ -20,6 +33,12 @@ export function VoucherFilterBar({
   sort,
   statusChoices,
   clinicChoices,
+  serviceChoices,
+  fromDate,
+  toDate,
+  minAmount,
+  maxAmount,
+  serviceCode,
   sortLabels,
   visibleCount,
   totalCount,
@@ -81,6 +100,15 @@ export function VoucherFilterBar({
           </select>
         </label>
       </div>
+      <VoucherAdvancedFilters
+        fromDate={fromDate}
+        toDate={toDate}
+        minAmount={minAmount}
+        maxAmount={maxAmount}
+        serviceCode={serviceCode}
+        services={serviceChoices}
+        onChange={onParamChange}
+      />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-ink-soft)]">
         <span aria-live="polite">
           Showing {visibleCount} of {totalCount} voucher

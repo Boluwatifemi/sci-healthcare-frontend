@@ -1,13 +1,11 @@
 'use client';
 
-import { StrKey } from '@stellar/stellar-sdk';
-import { BASE_FEE } from '@stellar/stellar-sdk';
+import { BASE_FEE, StrKey } from '@stellar/stellar-sdk';
 import { DetailLink } from '@/components/DetailLink';
 import { LocalEstimate } from '@/components/LocalEstimate';
+import { notFound, useSearchParams } from 'next/navigation';
 import { use, useEffect, useMemo, useState } from 'react';
 import useSWR from 'swr';
-
-import { notFound, useSearchParams } from 'next/navigation';
 
 import { ApiError, type Service } from '@/lib/api';
 import {
@@ -23,6 +21,7 @@ import { beneficiaryRef, generateKey, localIdentity } from '@/lib/beneficiary';
 import {
   invalidateVouchers,
   useProvider,
+  useProviderStats,
   useUsdcTrustline,
   useVouchers,
 } from '@/lib/hooks';
@@ -126,6 +125,7 @@ export default function ClinicPage({
     error: loadError,
     rawError: loadRawError,
   } = useProvider(address);
+  const { stats: providerStats } = useProviderStats(address);
   const serviceParam = searchParams.get('service');
   const prefilledServiceCode =
     serviceParam && /^\d+$/.test(serviceParam) ? Number(serviceParam) : null;
@@ -944,6 +944,7 @@ export default function ClinicPage({
               />
               <span
                 className={`inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${status.className}`}
+                aria-label={`Provider verification status: ${status.label}`}
               >
                 {status.label}
               </span>
@@ -992,6 +993,16 @@ export default function ClinicPage({
                             open: openVouchers ?? 0,
                             max: capacity,
                           })}
+                  </dd>
+                </div>
+              )}
+              {providerStats && (
+                <div>
+                  <dt className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+                    Value of settled care
+                  </dt>
+                  <dd className="mt-0.5 text-sm tabular-nums">
+                    ${formatUsdc(providerStats.settledValue)}
                   </dd>
                 </div>
               )}
@@ -1067,6 +1078,18 @@ export default function ClinicPage({
             </p>
           )}
         </Card>
+
+        <section aria-labelledby="clinic-reviews-title">
+          <Card className="space-y-2 p-5">
+            <h2 id="clinic-reviews-title" className="font-medium">
+              Patient ratings and reviews
+            </h2>
+            <p className="text-sm text-[var(--color-ink-soft)]">
+              Ratings and written reviews are not published by the current
+              healthcare API, so no patient feedback is shown here.
+            </p>
+          </Card>
+        </section>
       </div>
 
       <Card className="h-fit space-y-4 p-5">

@@ -335,6 +335,26 @@ export const api = {
     }
   },
 
+  /** Every voucher funded by one wallet, across all pages. */
+  funderVouchers: async (address: string): Promise<Voucher[]> => {
+    const pageSize = 100;
+    const all: Voucher[] = [];
+    for (;;) {
+      const page = await client.vouchers({
+        funder: address,
+        limit: pageSize,
+        offset: all.length,
+      });
+      all.push(...page.vouchers);
+      if (
+        page.vouchers.length < pageSize ||
+        (typeof page.total === 'number' && all.length >= page.total)
+      ) {
+        return all;
+      }
+    }
+  },
+
   /** Every receipt paid to a clinic, across the paginated receipts route. */
   providerReceipts: async (address: string): Promise<Receipt[]> => {
     const pageSize = 100;

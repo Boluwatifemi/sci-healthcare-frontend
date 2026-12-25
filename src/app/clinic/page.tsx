@@ -316,6 +316,7 @@ export default function ClinicDeskPage() {
         search={d.search}
         setSearch={d.setSearch}
         filtering={d.filtering}
+        advancedFilters={d.advancedFilters}
         clearFilters={d.clearFilters}
         onSettleAll={() => void d.settleAll()}
         onDone={d.refreshAll}

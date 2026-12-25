@@ -94,7 +94,10 @@ test.describe('keyboard workflow', () => {
     await page.goto('/attest');
     await expect(page.getByText('#23')).toBeVisible();
 
-    await page.getByRole('main').getByRole('combobox').focus();
+    await page
+      .getByRole('main')
+      .getByRole('combobox', { name: /^Provider/ })
+      .focus();
     await page.keyboard.press('j');
     await page.keyboard.press('a');
     await expect(page.locator('[aria-current="true"]')).toHaveCount(0);

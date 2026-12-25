@@ -135,4 +135,39 @@ describe('filterVouchers', () => {
       [],
     );
   });
+
+  it('combines inclusive date, amount and service filters', () => {
+    const vouchers = [
+      voucher('before', { createdAt: '2026-04-30T23:59:59.999Z' }),
+      voucher('match', {
+        createdAt: '2026-05-31T23:59:59.999Z',
+        amount: '35000000',
+        serviceCode: 102,
+      }),
+      voucher('too-high', {
+        createdAt: '2026-05-15T12:00:00.000Z',
+        amount: '45000000',
+        serviceCode: 102,
+      }),
+      voucher('wrong-service', {
+        createdAt: '2026-05-15T12:00:00.000Z',
+        amount: '35000000',
+        serviceCode: 101,
+      }),
+    ];
+
+    expect(
+      ids(
+        filterVouchers(vouchers, {
+          status: null,
+          clinic: null,
+          fromDate: '2026-05-01',
+          toDate: '2026-05-31',
+          minAmount: '3.50',
+          maxAmount: '4.00',
+          serviceCode: 102,
+        }),
+      ),
+    ).toEqual(['match']);
+  });
 });

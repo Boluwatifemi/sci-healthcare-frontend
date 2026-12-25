@@ -38,6 +38,24 @@ export type RuleErrorKey =
   | 'sponsor.error.countries'
   | 'sponsor.error.services';
 
+export type SponsorBalance = {
+  deposited: bigint;
+  committed: bigint;
+  refunded: bigint;
+  withdrawn: bigint;
+};
+
+/** Net committed value as a share of deposits not withdrawn from the desk. */
+export function sponsorUtilizationPercent(
+  account: SponsorBalance,
+): number | null {
+  const retained = account.deposited - account.withdrawn;
+  if (retained <= 0n) return null;
+  const spent = account.committed - account.refunded;
+  if (spent < 0n) return null;
+  return Number((spent * 10_000n) / retained) / 100;
+}
+
 /** A percentage typed by a sponsor as basis points, or null if invalid. */
 export function percentToBps(value: string): number | null {
   const trimmed = value.trim();

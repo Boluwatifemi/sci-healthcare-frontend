@@ -19,9 +19,12 @@ for (const lowData of [false, true]) {
     await page.goto('/');
     const link = page.getByRole('link', { name: /Ikeja General Clinic/ });
     await expect(link).toBeVisible();
+    // The clinic itself; its statistics are a separate request.
     const detail = () =>
-      requests.filter((url) =>
-        url.startsWith(`http://localhost:8080/providers/${PROVIDER}`),
+      requests.filter(
+        (url) =>
+          url.startsWith(`http://localhost:8080/providers/${PROVIDER}`) &&
+          !url.endsWith('/stats'),
       );
     expect(detail()).toHaveLength(0);
     await link.focus();
