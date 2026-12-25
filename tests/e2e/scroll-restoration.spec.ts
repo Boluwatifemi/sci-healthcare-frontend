@@ -85,6 +85,8 @@ test('the reader scrolling during the restore wins', async ({ page }) => {
   await card.click();
   await expect(page).toHaveURL(/\/clinics\//);
   await page.goBack();
+  // The clinic's own page has the same heading; the search box is only here.
+  await expect(page.getByRole('searchbox')).toBeAttached();
   await expect(card).toBeVisible();
 
   // Taking over: whatever restoration was doing, the reader's own scroll

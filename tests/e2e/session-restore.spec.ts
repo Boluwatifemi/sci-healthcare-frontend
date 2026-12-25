@@ -60,6 +60,10 @@ test('a relaunch of the installed app returns to the last screen', async ({
   await runAsInstalledApp(page);
   await page.goto('/stats');
   await expect(page).toHaveURL(/\/stats$/);
+  // The app is not closed before it has started and noted the screen.
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('sci:last-screen')))
+    .toContain('"/stats"');
 
   // The launcher opens the start URL.
   await page.goto('/');
