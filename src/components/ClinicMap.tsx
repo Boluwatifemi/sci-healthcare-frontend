@@ -3,12 +3,20 @@
 import 'leaflet/dist/leaflet.css';
 
 import { useEffect, useRef, useState } from 'react';
-import type { Map as LeafletMap } from 'leaflet';
+import type { LatLngBounds, Map as LeafletMap, Marker } from 'leaflet';
 import { useRouter } from 'next/navigation';
 import { prefetchDetail } from '@/lib/detail-prefetch';
 
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { providerLocation, type Provider, type ProviderLocation } from '@/lib/api';
+import {
+  CLUSTER_MAX_ZOOM,
+  cannotSplitByZoom,
+  clusterLabel,
+  clusterPoints,
+  clusterSize,
+  type Cluster,
+} from '@/lib/map-clusters';
 import { directionsLinks } from '@/lib/maps';
 
 /**
@@ -23,21 +31,25 @@ import { directionsLinks } from '@/lib/maps';
  * Leaflet's bundled image assets rewritten for the Next asset pipeline.
  * Clinics without a location are not passed in; the caller lists them
  * beside the map.
+ *
+ * Dense areas are clustered (#501): clinics that would overlap at the
+ * current zoom share one marker showing their count (see
+ * `src/lib/map-clusters.ts`). Activating it — click, tap, or Enter when it
+ * has keyboard focus — zooms in until they split; clinics that can never be
+ * split by zooming (same building, or already at street level) are listed
+ * in a popup instead. The clusters are redrawn on every zoom. The home page
+ * also lists every mapped clinic under the map, so none of them depends on
+ * the map to be reached.
+ *
+ * Popups and cluster icons are built with DOM nodes and `textContent`, never
+ * HTML strings, so nothing from the API reaches an HTML sink.
  */
 
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
-/** Popups are raw HTML, so anything from the API is escaped first. */
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
+const BRAND = '#0f766e';
 
 type Located = { provider: Provider; location: ProviderLocation };
 
@@ -55,61 +67,185 @@ export function ClinicMap({ providers }: { providers: Provider[] }) {
     let cancelled = false;
     let map: LeafletMap | null = null;
 
+    /** "View clinic" link that navigates in-app and warms the page first. */
+    const clinicLink = (provider: Provider, text: string) => {
+      const link = document.createElement('a');
+      link.href = `/clinics/${encodeURIComponent(provider.address)}`;
+      link.textContent = text;
+      const warm = () =>
+        prefetchDetail({ kind: 'clinic', id: provider.address }, (href) =>
+          router.prefetch(href),
+        );
+      link.addEventListener('mouseenter', warm);
+      link.addEventListener('focus', warm);
+      link.addEventListener('click', (event) => {
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        event.preventDefault();
+        router.push(link.getAttribute('href')!);
+      });
+      return link;
+    };
+
+    /** One clinic: name, country, link. */
+    const clinicPopup = (provider: Provider) => {
+      const popup = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = provider.name;
+      popup.append(
+        name,
+        document.createElement('br'),
+        provider.country,
+        document.createElement('br'),
+        clinicLink(provider, 'View clinic'),
+      );
+      const location = providerLocation(provider);
+      const directions = location && directionsLinks(location, provider.name);
+      if (directions) {
+        const mapLink = document.createElement('a');
+        mapLink.href = directions.web;
+        mapLink.target = '_blank';
+        mapLink.rel = 'noreferrer';
+        mapLink.textContent = t('clinic.openInOpenStreetMap');
+        popup.append(document.createElement('br'), mapLink);
+      }
+      return popup;
+    };
+
+    /** Several clinics at one spot: a short list of links. */
+    const listPopup = (clinics: Provider[]) => {
+      const popup = document.createElement('div');
+      const heading = document.createElement('strong');
+      heading.textContent = `${clinics.length} clinics here`;
+      const list = document.createElement('ul');
+      list.style.margin = '0.375rem 0 0';
+      list.style.paddingInlineStart = '1rem';
+      list.style.maxHeight = '12rem';
+      list.style.overflowY = 'auto';
+      for (const provider of clinics) {
+        const item = document.createElement('li');
+        item.append(
+          clinicLink(provider, provider.name),
+          ` (${provider.country})`,
+        );
+        list.append(item);
+      }
+      popup.append(heading, list);
+      return popup;
+    };
+
     (async () => {
       const L = await import('leaflet');
       if (cancelled || !containerRef.current) return;
 
-      map = L.map(containerRef.current, { scrollWheelZoom: false });
-      mapRef.current = map;
+      const leafletMap = L.map(containerRef.current, { scrollWheelZoom: false });
+      map = leafletMap;
+      mapRef.current = leafletMap;
       L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 19 }).addTo(
-        map,
+        leafletMap,
       );
 
       const located: Located[] = providers
         .map((provider) => ({ provider, location: providerLocation(provider) }))
         .filter((x): x is Located => x.location !== null);
+      if (located.length === 0) return;
 
-      const bounds = L.latLngBounds([]);
-      for (const { provider, location } of located) {
-        bounds.extend([location.lat, location.lng]);
-        const popup = document.createElement('div');
-        popup.innerHTML = `<strong>${escapeHtml(provider.name)}</strong><br>${escapeHtml(provider.country)}<br>`;
-        const link = document.createElement('a');
-        link.href = `/clinics/${encodeURIComponent(provider.address)}`;
-        link.textContent = 'View clinic';
-        const warm = () => prefetchDetail({ kind: 'clinic', id: provider.address }, (href) => router.prefetch(href));
-        link.addEventListener('mouseenter', warm);
-        link.addEventListener('focus', warm);
-        link.addEventListener('click', (event) => {
-          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          router.push(link.getAttribute('href')!);
-        });
-        popup.append(link);
-        const directions = directionsLinks(location, provider.name);
-        if (directions) {
-          popup.append(document.createElement('br'));
-          const mapLink = document.createElement('a');
-          mapLink.href = directions.web;
-          mapLink.target = '_blank';
-          mapLink.rel = 'noreferrer';
-          mapLink.textContent = t('clinic.openInOpenStreetMap');
-          popup.append(mapLink);
+      const points = located.map(({ provider, location }) => ({
+        lat: location.lat,
+        lng: location.lng,
+        item: provider,
+      }));
+      const markers = L.layerGroup().addTo(leafletMap);
+
+      const toLatLngBounds = (cluster: Cluster<Provider>): LatLngBounds => {
+        const { south, west, north, east } = cluster.bounds;
+        return L.latLngBounds([south, west], [north, east]);
+      };
+
+      const expand = (cluster: Cluster<Provider>, marker: Marker) => {
+        const zoom = leafletMap.getZoom();
+        if (cannotSplitByZoom(cluster, zoom)) {
+          marker.bindPopup(listPopup(cluster.items)).openPopup();
+          return;
         }
-        L.circleMarker([location.lat, location.lng], {
-          radius: 8,
-          color: '#0f766e',
-          weight: 2,
-          fillColor: '#0f766e',
-          fillOpacity: 0.85,
-        })
-          .addTo(map)
-          .bindPopup(popup);
-      }
+        // Close enough to split the cluster, and always at least one level
+        // closer, so activating a marker can never do nothing.
+        const bounds = toLatLngBounds(cluster).pad(0.3);
+        const target = Math.min(
+          CLUSTER_MAX_ZOOM,
+          Math.max(zoom + 1, leafletMap.getBoundsZoom(bounds)),
+        );
+        leafletMap.setView(bounds.getCenter(), target);
+      };
 
-      if (located.length > 0) {
-        map.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
-      }
+      let drawnZoom: number | null = null;
+      const draw = () => {
+        const zoom = leafletMap.getZoom();
+        if (zoom === drawnZoom) return;
+        drawnZoom = zoom;
+        markers.clearLayers();
+
+        for (const cluster of clusterPoints(points, zoom)) {
+          const count = cluster.items.length;
+          if (count === 1) {
+            L.circleMarker([cluster.lat, cluster.lng], {
+              radius: 8,
+              color: BRAND,
+              weight: 2,
+              fillColor: BRAND,
+              fillOpacity: 0.85,
+            })
+              .bindPopup(clinicPopup(cluster.items[0]!))
+              .addTo(markers);
+            continue;
+          }
+
+          const size = clusterSize(count);
+          const label = clusterLabel(count);
+          const badge = document.createElement('span');
+          badge.className = 'clinic-cluster__count';
+          badge.textContent = String(count);
+          const marker = L.marker([cluster.lat, cluster.lng], {
+            icon: L.divIcon({
+              html: badge,
+              className: 'clinic-cluster',
+              iconSize: [size, size],
+            }),
+            title: label,
+            keyboard: true,
+            riseOnHover: true,
+          });
+          marker.on('add', () => {
+            const element = marker.getElement();
+            if (!element) return;
+            element.setAttribute('aria-label', label);
+            // Focusable (keyboard: true) and announced as a button by
+            // Leaflet; make Enter and Space act like a click too.
+            element.addEventListener('keydown', (event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              event.stopPropagation();
+              expand(cluster, marker);
+            });
+          });
+          marker.on('click', () => expand(cluster, marker));
+          marker.addTo(markers);
+        }
+      };
+
+      leafletMap.on('zoomend', draw);
+
+      const bounds = L.latLngBounds(
+        located.map(({ location }) => [location.lat, location.lng] as [number, number]),
+      );
+      leafletMap.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
+      draw();
     })().catch((err: unknown) => {
       if (!cancelled) setFailure(err ?? new Error('The map failed to load'));
     });

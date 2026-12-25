@@ -783,6 +783,26 @@
     "loadingError": "Could not load governance data. The indexer may be unavailable.",
     "contract": "Contract"
   },
+  "sessionRestore": {
+    "restored": "Back where you left off: this is the screen you were on before the app reloaded.",
+    "interruptedTx": "A transaction was still in progress when the page closed. It was not sent again — check whether it went through before you try again.",
+    "viewHistory": "View wallet history"
+  },
+  "diagnostics": {
+    "title": "Diagnostics",
+    "subtitle": "Copy these details into your message to support. They describe this app and this browser — not you, your wallet or any patient.",
+    "copy": "Copy support bundle",
+    "copied": "Support bundle copied. Paste it into your message to support.",
+    "copyFailed": "Could not copy automatically. Select the text in the box and copy it yourself.",
+    "bundleLabel": "Support bundle",
+    "recentErrors": "Recent errors in this tab: {count}",
+    "clearErrors": "Clear recent errors",
+    "includedTitle": "What is included",
+    "included": "App version and build, the network, the API and RPC servers (address only), your wallet type (never its address), the build's feature flags, browser, language and screen size, and the last few error messages from this tab.",
+    "excludedTitle": "What is never included",
+    "excluded": "Wallet addresses, secret keys, patient identifiers or keys, beneficiary references, voucher numbers, amounts, saved patients, staff notes and anything typed into a form. Error messages are scrubbed of anything shaped like a key or reference before they are kept.",
+    "statusLink": "Check whether the service itself is up"
+  },
   "localCurrency": {
     "select": "Local currency estimate",
     "off": "Local currency: off",

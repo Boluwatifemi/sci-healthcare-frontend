@@ -679,6 +679,26 @@
     "loadingError": "Impossible de charger les données de gouvernance. L'indexeur est peut-être indisponible.",
     "contract": "Contrat"
   },
+  "sessionRestore": {
+    "restored": "Vous revoilà où vous en étiez : c'est l'écran que vous consultiez avant le rechargement de l'application.",
+    "interruptedTx": "Une transaction était encore en cours à la fermeture de la page. Elle n'a pas été renvoyée — vérifiez si elle a abouti avant de réessayer.",
+    "viewHistory": "Voir l'historique du portefeuille"
+  },
+  "diagnostics": {
+    "title": "Diagnostic",
+    "subtitle": "Copiez ces informations dans votre message au support. Elles décrivent cette application et ce navigateur — pas vous, votre portefeuille ni un patient.",
+    "copy": "Copier le dossier de support",
+    "copied": "Dossier de support copié. Collez-le dans votre message au support.",
+    "copyFailed": "Copie automatique impossible. Sélectionnez le texte dans la zone et copiez-le vous-même.",
+    "bundleLabel": "Dossier de support",
+    "recentErrors": "Erreurs récentes dans cet onglet : {count}",
+    "clearErrors": "Effacer les erreurs récentes",
+    "includedTitle": "Ce qui est inclus",
+    "included": "Version et build de l'application, le réseau, les serveurs API et RPC (adresse seulement), le type de votre portefeuille (jamais son adresse), les options activées du build, le navigateur, la langue et la taille d'écran, et les derniers messages d'erreur de cet onglet.",
+    "excludedTitle": "Ce qui n'est jamais inclus",
+    "excluded": "Adresses de portefeuille, clés secrètes, identifiants ou clés de patient, références de bénéficiaire, numéros de bon, montants, patients enregistrés, notes du personnel et tout ce qui a été saisi dans un formulaire. Les messages d'erreur sont nettoyés de tout ce qui ressemble à une clé ou une référence avant d'être conservés.",
+    "statusLink": "Vérifier si le service lui-même fonctionne"
+  },
   "admin": {
     "split": {
       "button": "Partager le dépôt",
