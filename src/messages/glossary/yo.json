@@ -1,0 +1,48 @@
+{
+  "glossary": {
+    "title": "Atọ́ka ọ̀rọ̀",
+    "intro": "Àwọn ọ̀rọ̀ tí a ń lò nínú ètò yìí, ní ibì kan. Àlàyé kan náà máa ń hàn nígbà tí o bá gbé àmì-asín lé, yan, tàbí fọwọ́ kan ọ̀rọ̀ tí ó ní ìlà àmì-kékeré nísàlẹ̀.",
+    "terms": {
+      "voucher": {
+        "term": "Bọ́ńbù",
+        "definition": "Owó tí a ti san ṣáájú fún iṣẹ́ kan ní ilé-ìwòsàn kan tí a dárúkọ. Owó náà máa ń dúró nínú escrow títí a ó fi jẹ́rìí ìtọ́jú, tàbí kí ó padà sọ́dọ̀ olùsanwó."
+      },
+      "escrow": {
+        "term": "Escrow",
+        "definition": "USDC tí àdéhùn bọ́ńbù fúnra rẹ̀ ń dì mú, kì í ṣe ilé-ìwòsàn tàbí ètò yìí. Ó lè jáde nìkan gẹ́gẹ́ bí owó sí ilé-ìwòsàn lẹ́yìn tí a jẹ́rìí ìtọ́jú, tàbí gẹ́gẹ́ bí owó tí a dá padà fún olùsanwó."
+      },
+      "claim": {
+        "term": "Ìbéèrè owó",
+        "definition": "Ọ̀rọ̀ ilé-ìwòsàn, tí ó fi àpò owó rẹ̀ fọwọ́ sí, pé ó ti rí aláìsàn fún iṣẹ́ tí a sanwó fún. Ìbéèrè nìkan kò tú owó sílẹ̀."
+      },
+      "attestation": {
+        "term": "Ìjẹ́rìí",
+        "definition": "Ìfọwọ́sí lórí chain láti ọ̀dọ̀ ẹlẹ́rìí aládàáni pé a ṣe ìtọ́jú tí a béèrè fún. Ó ṣí àkókò àtakò sílẹ̀ kí owó tó lọ."
+      },
+      "attester": {
+        "term": "Ẹlẹ́rìí",
+        "definition": "Olùyẹ̀wò tí ó wà lórí àkójọ tí ìlànà fọwọ́ sí, tí ó ń jẹ́rìí ìtọ́jú. Àdéhùn kọ ìjẹ́rìí láti ọ̀dọ̀ ilé-ìwòsàn tí yóò gba owó."
+      },
+      "disputeWindow": {
+        "term": "Àkókò àtakò",
+        "definition": "Àkókò kan pàtó lẹ́yìn ìjẹ́rìí nígbà tí olùsanwó lè tako ìbéèrè náà. Owó máa ń lọ nìkan lẹ́yìn tí àkókò yìí bá parí láìsí àtakò."
+      },
+      "settlement": {
+        "term": "Ìsanwó",
+        "definition": "Fífi owó escrow ránṣẹ́ sí ilé-ìwòsàn, láìsí owó iṣẹ́ ìlànà, lẹ́yìn tí àkókò àtakò bá parí. Ẹnikẹ́ni lè bẹ̀rẹ̀ rẹ̀."
+      },
+      "refund": {
+        "term": "Ìdápadà owó",
+        "definition": "Dídá gbogbo USDC escrow padà fún olùsanwó, nígbà tí bọ́ńbù bá parí láìsí ìbéèrè tàbí tí a kò jẹ́rìí ìtọ́jú ní àkókò."
+      },
+      "beneficiaryRef": {
+        "term": "Ìtọ́kasí olùjàǹfààní",
+        "definition": "Iye tí a kò lè kà, tí a ṣe lórí ẹ̀rọ rẹ láti inú ìtọ́kasí aláìsàn àti kọ́kọ́rọ́ àṣírí. Iye yìí nìkan ló ń lọ sórí chain, nítorí náà kò sí ẹni tí ó lè mọ ẹni tí aláìsàn jẹ́ láti inú rẹ̀."
+      },
+      "trustline": {
+        "term": "Trustline",
+        "definition": "Ètò àpò owó Stellar tí ó jẹ́ kí àpò owó lè di USDC mú. A máa ń fi kún un lẹ́ẹ̀kan fún àpò kọ̀ọ̀kan, ó sì máa ń di XLM díẹ̀ mú gẹ́gẹ́ bí ìpamọ́."
+      }
+    }
+  }
+}

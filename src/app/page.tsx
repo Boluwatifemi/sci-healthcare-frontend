@@ -20,6 +20,7 @@ import { useLowBandwidth } from '@/lib/low-bandwidth';
 import { ClinicComparison } from '@/components/ClinicComparison';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { DemoTour } from '@/components/DemoTour';
+import { GlossaryTerm } from '@/components/GlossaryTerm';
 import { FilterPresets } from '@/components/FilterPresets';
 import { Alert, Button, Card, Empty } from '@/components/ui';
 import { Skeleton, SkeletonCard } from '@/components/Skeleton';
@@ -264,7 +265,9 @@ export default function HomePage() {
               <span className="grid h-5 w-5 place-items-center rounded bg-blue-100 text-[11px] font-bold text-blue-800">
                 1
               </span>
-              <span>Escrow (Funders)</span>
+              <span>
+                <GlossaryTerm term="escrow">Escrow (Funders)</GlossaryTerm>
+              </span>
             </div>
             <p className="mt-1 text-xs leading-normal text-[var(--color-ink-soft)]">
               Funders commit USDC bound to a named clinic and service. Money is
@@ -277,7 +280,11 @@ export default function HomePage() {
               <span className="grid h-5 w-5 place-items-center rounded bg-amber-100 text-[11px] font-bold text-amber-800">
                 2
               </span>
-              <span>Attestation (Attesters)</span>
+              <span>
+                <GlossaryTerm term="attestation">
+                  Attestation (Attesters)
+                </GlossaryTerm>
+              </span>
             </div>
             <p className="mt-1 text-xs leading-normal text-[var(--color-ink-soft)]">
               Clinics claim when seen, and independent third-party attesters
@@ -290,7 +297,9 @@ export default function HomePage() {
               <span className="grid h-5 w-5 place-items-center rounded bg-emerald-100 text-[11px] font-bold text-emerald-800">
                 3
               </span>
-              <span>Refunds (Protection)</span>
+              <span>
+                <GlossaryTerm term="refund">Refunds (Protection)</GlossaryTerm>
+              </span>
             </div>
             <p className="mt-1 text-xs leading-normal text-[var(--color-ink-soft)]">
               If the patient never attends or care is not verified, 100% of the

@@ -81,7 +81,10 @@
         "faq": "Questions fréquentes",
         "privacy": "Informations de confidentialité",
         "adminLabel": "Admin",
-        "admin": "Administration"
+        "admin": "Administration",
+        "help": "Résoudre les problèmes de portefeuille et de transaction",
+        "inbox": "Ce qui demande votre attention",
+        "import": "Financer des bons depuis un fichier CSV ou JSON"
       }
     },
     "demoTour": {
@@ -242,7 +245,8 @@
     "installApp": "Installer l’application",
     "installFailed": "L’installation a échoué. Veuillez réessayer.",
     "mockModeBadge": "Données fictives",
-    "mockModeBanner": "Mode de développement fictif actif : développement sans portefeuille ni serveur. Toutes les transactions et données sont simulées."
+    "mockModeBanner": "Mode de développement fictif actif : développement sans portefeuille ni serveur. Toutes les transactions et données sont simulées.",
+    "howToFix": "Comment résoudre ce problème"
   },
   "social": {
     "footer": "SCI Healthcare — bons de soins sur Stellar",
@@ -272,7 +276,11 @@
     "attesters": "Attestateurs",
     "privacy": "Confidentialité",
     "docs": "Documentation",
-    "sponsor": "Mécènes"
+    "sponsor": "Mécènes",
+    "help": "Aide",
+    "inbox": "À traiter",
+    "import": "Financer depuis une liste",
+    "inboxAllRoles": "Voir tout ce qui attend ce portefeuille."
   },
   "language": {
     "en": "English",

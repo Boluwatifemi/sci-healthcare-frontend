@@ -81,7 +81,10 @@
         "faq": "Frequently asked questions",
         "privacy": "Privacy information",
         "adminLabel": "Admin",
-        "admin": "Administration"
+        "admin": "Administration",
+        "help": "Fix wallet and transaction problems",
+        "inbox": "What needs your attention",
+        "import": "Fund vouchers from a CSV or JSON file"
       }
     },
     "demoTour": {
@@ -242,7 +245,8 @@
     "installApp": "Install app",
     "installFailed": "The app could not be installed. Please try again.",
     "mockModeBadge": "Mock Data",
-    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated."
+    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated.",
+    "howToFix": "How to fix this"
   },
   "social": {
     "footer": "SCI Healthcare — care vouchers on Stellar",
@@ -272,7 +276,11 @@
     "attesters": "Attesters",
     "privacy": "Privacy",
     "docs": "Docs",
-    "sponsor": "Sponsor"
+    "sponsor": "Sponsor",
+    "help": "Help",
+    "inbox": "Inbox",
+    "import": "Fund from a list",
+    "inboxAllRoles": "See everything waiting on this wallet."
   },
   "language": {
     "en": "English",

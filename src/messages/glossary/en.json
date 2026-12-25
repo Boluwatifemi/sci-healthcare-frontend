@@ -1,0 +1,48 @@
+{
+  "glossary": {
+    "title": "Glossary",
+    "intro": "The terms used across the app, in one place. The same definitions appear when you hover over, focus or tap a term with a dotted underline.",
+    "terms": {
+      "voucher": {
+        "term": "Voucher",
+        "definition": "A prepaid, purpose-bound payment for one service at one named clinic. The money waits in escrow until care is confirmed, or goes back to the funder."
+      },
+      "escrow": {
+        "term": "Escrow",
+        "definition": "USDC held by the voucher contract itself, not by the clinic or by this app. It can only leave as payment to the clinic after care is confirmed, or as a refund to the funder."
+      },
+      "claim": {
+        "term": "Claim",
+        "definition": "The clinic's statement, signed with its wallet, that it has seen the patient for the funded service. A claim on its own releases no money."
+      },
+      "attestation": {
+        "term": "Attestation",
+        "definition": "An independent attester's on-chain confirmation that the claimed care was delivered. It opens the dispute window before payment."
+      },
+      "attester": {
+        "term": "Attester",
+        "definition": "A reviewer on the protocol's allowlist who confirms care. The contract refuses an attestation from the clinic that would be paid."
+      },
+      "disputeWindow": {
+        "term": "Dispute window",
+        "definition": "A fixed period after attestation during which the funder can dispute the claim. Payment settles only once it has closed without a dispute."
+      },
+      "settlement": {
+        "term": "Settlement",
+        "definition": "Releasing the escrowed funds to the clinic, minus the protocol fee, once the dispute window has closed. Anyone can trigger it."
+      },
+      "refund": {
+        "term": "Refund",
+        "definition": "Returning the escrowed USDC to the funder in full, when the voucher expires unclaimed or the care is not confirmed in time."
+      },
+      "beneficiaryRef": {
+        "term": "Beneficiary reference",
+        "definition": "An opaque value derived on your device from the patient reference and a secret key. Only this value goes on chain, so no one can tell who the patient is from it."
+      },
+      "trustline": {
+        "term": "Trustline",
+        "definition": "A Stellar wallet setting that lets the wallet hold USDC. It is added once per wallet and locks a small XLM reserve."
+      }
+    }
+  }
+}

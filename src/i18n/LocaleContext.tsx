@@ -8,7 +8,12 @@ import React, {
   useMemo,
   useSyncExternalStore,
 } from 'react';
-import { defaultLocale, isLocale, type Locale } from './config';
+import {
+  defaultLocale,
+  isLocale,
+  type Locale,
+  type Messages,
+} from './config';
 import { bestLocale } from './detect';
 import { directionForLocale } from './direction';
 import { translate } from './translate';
@@ -84,6 +89,22 @@ const LocaleContext = createContext<LocaleContextValue>({
 
 export function useLocaleContext() {
   return useContext(LocaleContext);
+}
+
+/**
+ * `useLocaleContext` with a feature catalogue behind `t`. The catalogue is
+ * bundled with whoever imports it, so a page's own text is downloaded with
+ * that page instead of with every route.
+ */
+export function useFeatureLocale(feature: Messages): LocaleContextValue {
+  const context = useContext(LocaleContext);
+  const { locale } = context;
+  const t = useCallback(
+    (path: string, params?: Record<string, string | number>): string =>
+      translate(locale, path, params, feature),
+    [locale, feature],
+  );
+  return useMemo(() => ({ ...context, t }), [context, t]);
 }
 
 export function LocaleProvider({

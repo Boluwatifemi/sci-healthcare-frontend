@@ -58,7 +58,10 @@
         "faq": "Frequently asked questions",
         "privacy": "Privacy information",
         "adminLabel": "Admin",
-        "admin": "Administration"
+        "admin": "Administration",
+        "help": "Gyara matsalolin walat da ma'amaloli",
+        "inbox": "Abin da ke bukatar kulawarka",
+        "import": "Biya takardun shaida daga fayil na CSV ko JSON"
       }
     },
     "demoTour": {
@@ -210,7 +213,8 @@
     "updateAvailable": "A new version is ready.",
     "reloadToUpdate": "Reload to update",
     "mockModeBadge": "Mock Data",
-    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated."
+    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated.",
+    "howToFix": "Yadda za a gyara wannan"
   },
   "social": {
     "footer": "SCI Healthcare — care vouchers on Stellar",
@@ -240,7 +244,11 @@
     "attesters": "Attesters",
     "privacy": "Privacy",
     "docs": "Docs",
-    "sponsor": "Sponsor"
+    "sponsor": "Sponsor",
+    "help": "Taimako",
+    "inbox": "Abubuwan da ke jira",
+    "import": "Biya daga jeri",
+    "inboxAllRoles": "Duba duk abin da ke jiran wannan walat."
   },
   "language": {
     "en": "English",

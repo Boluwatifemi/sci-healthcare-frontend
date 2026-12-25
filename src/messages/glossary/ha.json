@@ -1,0 +1,48 @@
+{
+  "glossary": {
+    "title": "Kamus",
+    "intro": "Kalmomin da ake amfani da su a manhajar, a wuri guda. Bayani iri ɗaya yana bayyana idan ka ɗora linzami, ka zaɓa ko ka taɓa kalma mai layin ɗigo a ƙasa.",
+    "terms": {
+      "voucher": {
+        "term": "Takardar shaida",
+        "definition": "Biyan kuɗi da aka riga aka yi don hidima ɗaya a asibiti ɗaya da aka ambata. Kuɗin suna jira a escrow har sai an tabbatar da kulawa, ko su koma ga mai biya."
+      },
+      "escrow": {
+        "term": "Escrow",
+        "definition": "USDC da kwangilar takardar shaida ita kanta ke riƙe da su, ba asibiti ba kuma ba wannan manhajar ba. Za su iya fita ne kawai a matsayin biya ga asibiti bayan an tabbatar da kulawa, ko a matsayin mayar da kuɗi ga mai biya."
+      },
+      "claim": {
+        "term": "Buƙatar biya",
+        "definition": "Bayanin asibiti, wanda aka sa hannu da walat ɗinsa, cewa ya ga majiyyaci don hidimar da aka biya. Buƙata kaɗai ba ta saki kuɗi."
+      },
+      "attestation": {
+        "term": "Shaida",
+        "definition": "Tabbatarwa a kan chain daga mai shaida mai zaman kansa cewa an ba da kulawar da aka nema. Tana buɗe lokacin ƙalubale kafin biya."
+      },
+      "attester": {
+        "term": "Mai shaida",
+        "definition": "Mai bincike da ke cikin jerin da yarjejeniyar ta amince da shi, wanda ke tabbatar da kulawa. Kwangilar tana ƙin shaida daga asibitin da za a biya."
+      },
+      "disputeWindow": {
+        "term": "Lokacin ƙalubale",
+        "definition": "Wani ƙayyadadden lokaci bayan shaida wanda mai biya zai iya ƙalubalantar buƙatar. Biya yana kammala ne kawai bayan lokacin ya ƙare ba tare da ƙalubale ba."
+      },
+      "settlement": {
+        "term": "Kammala biya",
+        "definition": "Sakin kuɗin escrow ga asibiti, bayan cire kuɗin yarjejeniya, da zarar lokacin ƙalubale ya ƙare. Kowa zai iya fara shi."
+      },
+      "refund": {
+        "term": "Mayar da kuɗi",
+        "definition": "Mayar da dukkan USDC na escrow ga mai biya, idan takardar shaida ta ƙare ba a nema ba ko ba a tabbatar da kulawa a kan lokaci ba."
+      },
+      "beneficiaryRef": {
+        "term": "Lambar mai amfana",
+        "definition": "Wata ƙima da ba a iya karantawa, wadda ake samarwa a na'urarka daga lambar majiyyaci da maɓalli na sirri. Wannan ƙimar kaɗai ke zuwa chain, don haka babu wanda zai iya gane majiyyacin daga gare ta."
+      },
+      "trustline": {
+        "term": "Trustline",
+        "definition": "Saitin walat na Stellar da ke ba walat damar riƙe USDC. Ana ƙara shi sau ɗaya ga kowane walat, kuma yana riƙe ɗan ajiyar XLM."
+      }
+    }
+  }
+}

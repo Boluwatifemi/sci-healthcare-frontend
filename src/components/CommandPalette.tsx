@@ -106,6 +106,24 @@ const PAGES: PageCommand[] = [
     href: '/faq',
   },
   {
+    id: 'help',
+    labelKey: 'nav.help',
+    descriptionKey: 'components.commandPalette.pages.help',
+    href: '/help',
+  },
+  {
+    id: 'inbox',
+    labelKey: 'nav.inbox',
+    descriptionKey: 'components.commandPalette.pages.inbox',
+    href: '/inbox',
+  },
+  {
+    id: 'import',
+    labelKey: 'nav.import',
+    descriptionKey: 'components.commandPalette.pages.import',
+    href: '/my/import',
+  },
+  {
     id: 'privacy',
     labelKey: 'nav.privacy',
     descriptionKey: 'components.commandPalette.pages.privacy',

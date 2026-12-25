@@ -71,7 +71,11 @@
     "attesters": "Àwọn olùjẹ́rìí",
     "privacy": "Àṣírí",
     "docs": "Àwọn ìwé",
-    "sponsor": "Onígbọ̀wọ́"
+    "sponsor": "Onígbọ̀wọ́",
+    "help": "Ìrànlọ́wọ́",
+    "inbox": "Ohun tó ń dúró",
+    "import": "Sanwó láti inú àkójọ",
+    "inboxAllRoles": "Wo gbogbo ohun tí ó ń dúró de àpò owó yìí."
   },
   "footer": {
     "testnetDisclaimer": "Ìgbékalẹ̀ Testnet. Kò sí owó gidi, àti pé kò sí ìsọfúnni ìlera aláìsàn tí a tọ́jú lórí ẹ̀wọ̀n — àwọn vóṣà ń tọ́ka sí ẹ̀ka iṣẹ́ àti ìtọ́kasí olùjẹ́rè tí kò fi orúkọ hàn nìkan.",
@@ -99,7 +103,8 @@
     "mockModeBanner": "Ipo ìdàgbàsókè àwòkọ́ṣe ti ń ṣiṣẹ́: ìdàgbàsókè láìsí àpamọ́wọ́ tàbí ẹ̀rọ abẹ́lé. Gbogbo ìgbòkègbodò àti àkọsílẹ̀ jẹ́ àṣedánwò.",
     "installAvailable": "Fi SCI Healthcare sí ẹ̀rọ rẹ fún ìráàyèsí kíákíá.",
     "installApp": "Fi ohun èlò náà sí ẹ̀rọ",
-    "installFailed": "A kò lè fi ohun èlò náà sí ẹ̀rọ. Jọ̀wọ́ tún gbìyànjú."
+    "installFailed": "A kò lè fi ohun èlò náà sí ẹ̀rọ. Jọ̀wọ́ tún gbìyànjú.",
+    "howToFix": "Bí a ṣe lè yanjú èyí"
   },
   "resilience": {
     "noScript": "JavaScript ti wà ní pípa, nítorí náà àwọn kílíníkì, vóṣà àti àpò kò lè wọlé. O ṣì lè ka Bí ó ṣe ń ṣiṣẹ́, àwọn ìbéèrè tó wọ́pọ̀ àti Àṣírí. Tan JavaScript láti lo ìyókù.",
@@ -601,7 +606,10 @@
         "faq": "Àwọn ìbéèrè tó wọ́pọ̀",
         "privacy": "Ìsọfúnni àṣírí",
         "adminLabel": "Alábòójútó",
-        "admin": "Ìṣàkóso"
+        "admin": "Ìṣàkóso",
+        "help": "Yanjú ìṣòro àpò owó àti ìdúnàádúrà",
+        "inbox": "Ohun tó nílò àkíyèsí rẹ",
+        "import": "Sanwó fún àwọn bọ́ńbù láti inú fáìlì CSV tàbí JSON"
       }
     },
     "demoTour": {

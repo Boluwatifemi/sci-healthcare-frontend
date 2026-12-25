@@ -35,6 +35,12 @@ export default function FaqPage() {
         </p>
         <div className="flex justify-center gap-4 pt-2 text-xs font-medium">
           <Link
+            href="/help"
+            className="text-[var(--color-brand)] hover:underline"
+          >
+            Help &amp; troubleshooting &rarr;
+          </Link>
+          <Link
             href="/privacy"
             className="text-[var(--color-brand)] hover:underline"
           >

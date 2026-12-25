@@ -197,6 +197,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Link href="/status" className="hover:text-[var(--color-brand)]">
                     Status
                   </Link>
+                  <Link href="/help" className="hover:text-[var(--color-brand)]">
+                    Help
+                  </Link>
+                  <Link
+                    href="/inbox"
+                    className="hover:text-[var(--color-brand)]"
+                  >
+                    Inbox
+                  </Link>
                   {/* Support bundle in one click (#500). */}
                   <Link href="/diagnostics" className="hover:text-[var(--color-brand)]">
                     Diagnostics

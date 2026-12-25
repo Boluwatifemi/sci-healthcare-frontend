@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -11,6 +12,7 @@ import {
 import { useWallet } from '@/lib/wallet';
 import { VoucherRow, type VoucherRowHandle } from '@/components/VoucherRow';
 import { Alert, Empty, Button } from '@/components/ui';
+import { GlossaryTerm } from '@/components/GlossaryTerm';
 import { useNow } from '@/lib/hooks';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { VoucherAdvancedFilters } from '@/components/my-vouchers';
@@ -204,8 +206,15 @@ export default function AttestPage() {
           Awaiting confirmation
         </h1>
         <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
-          Confirm only care you have actually verified. Confirming opens a
-          dispute window, after which the clinic is paid.
+          Confirm only care you have actually verified. Confirming opens a{' '}
+          <GlossaryTerm term="disputeWindow">dispute window</GlossaryTerm>,
+          after which the clinic is paid.{' '}
+          <Link
+            href="/inbox"
+            className="text-[var(--color-brand)] underline underline-offset-2"
+          >
+            {t('nav.inboxAllRoles')}
+          </Link>
         </p>
       </div>
 

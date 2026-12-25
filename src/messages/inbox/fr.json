@@ -1,0 +1,48 @@
+{
+  "inbox": {
+    "title": "À traiter",
+    "intro": "Tout ce qui attend le portefeuille connecté, en tant que financeur, clinique ou attestateur. Ouvrez un élément pour agir.",
+    "connectTitle": "Connectez un portefeuille pour voir ce qui demande votre attention",
+    "connectBody": "La boîte de réception liste les bons qui attendent ce portefeuille, pour chacun de ses rôles.",
+    "connect": "Connecter le portefeuille",
+    "allClear": "Rien ne demande votre attention pour le moment.",
+    "count": {
+      "one": "{count} élément demande votre attention.",
+      "many": "{count} éléments demandent votre attention.",
+      "other": "{count} éléments demandent votre attention."
+    },
+    "serviceCode": "Service {code}",
+    "summary": "n° {id} · {service} chez {clinic} · {amount} $",
+    "roles": {
+      "funder": "En tant que financeur",
+      "clinic": "En tant que clinique",
+      "attester": "En tant qu'attestateur"
+    },
+    "rolePages": {
+      "funder": "Mes bons",
+      "clinic": "Bureau de la clinique",
+      "attester": "File d'attestation"
+    },
+    "empty": {
+      "funder": "Aucun bon que vous avez financé n'a besoin de vous pour le moment.",
+      "clinic": "Rien à réclamer ni à régler pour ce portefeuille.",
+      "attester": "Aucune réclamation n'attend de confirmation."
+    },
+    "kinds": {
+      "refund": "Remboursement disponible",
+      "reviewClaim": "Réclamation à vérifier avant son règlement",
+      "expiringSoon": "Expire bientôt — prévenez le patient",
+      "claim": "À réclamer une fois le patient reçu",
+      "settle": "Prêt à régler — encaissez le paiement",
+      "attest": "Réclamation en attente de votre confirmation"
+    },
+    "due": {
+      "refund": "Échéance {time}",
+      "reviewClaim": "La période de contestation se termine {time}",
+      "expiringSoon": "Expire {time}",
+      "claim": "Expire {time}",
+      "settle": "Échéance {time}",
+      "attest": "Remboursable au financeur {time}"
+    }
+  }
+}

@@ -81,7 +81,10 @@
         "faq": "Maswali yanayoulizwa mara kwa mara",
         "privacy": "Taarifa za faragha",
         "adminLabel": "Msimamizi",
-        "admin": "Utawala"
+        "admin": "Utawala",
+        "help": "Tatua matatizo ya pochi na miamala",
+        "inbox": "Mambo yanayohitaji umakini wako",
+        "import": "Fadhili vocha kutoka faili ya CSV au JSON"
       }
     },
     "demoTour": {
@@ -242,7 +245,8 @@
     "installApp": "Sakinisha programu",
     "installFailed": "Programu haikuweza kusakinishwa. Tafadhali jaribu tena.",
     "mockModeBadge": "Data ya Mock",
-    "mockModeBanner": "Hali ya majaribio inatumika: uundaji bila mkoba au mfumo wa nyuma. Miamala na data zote zinaigizwa."
+    "mockModeBanner": "Hali ya majaribio inatumika: uundaji bila mkoba au mfumo wa nyuma. Miamala na data zote zinaigizwa.",
+    "howToFix": "Jinsi ya kutatua hili"
   },
   "social": {
     "footer": "SCI Healthcare — vocha za huduma kwenye Stellar",
@@ -272,7 +276,11 @@
     "attesters": "Wathibitishaji",
     "privacy": "Faragha",
     "docs": "Nyaraka",
-    "sponsor": "Wadhamini"
+    "sponsor": "Wadhamini",
+    "help": "Msaada",
+    "inbox": "Yanayosubiri",
+    "import": "Fadhili kutoka orodha",
+    "inboxAllRoles": "Ona kila kitu kinachosubiri pochi hii."
   },
   "language": {
     "en": "English",

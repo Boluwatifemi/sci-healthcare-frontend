@@ -1,0 +1,86 @@
+{
+  "help": {
+    "title": "Msaada na utatuzi",
+    "intro": "Suluhisho kwa matatizo yanayotokea mara nyingi kwenye pochi na miamala. Kila sehemu inaeleza utakachoona na la kufanya.",
+    "contents": "Kwenye ukurasa huu",
+    "symptomLabel": "Unachoona:",
+    "fixLabel": "La kufanya",
+    "stillStuckTitle": "Bado umekwama?",
+    "stillStuckBody": "Angalia kama huduma inafanya kazi, au soma majibu ya maswali yanayoulizwa mara kwa mara. Hakuna kitu hapa kinachoomba ufunguo wako wa siri, na hakuna anayekusaidia anayepaswa kuuomba.",
+    "statusLink": "Hali ya huduma",
+    "faqLink": "Maswali",
+    "howItWorksLink": "Jinsi inavyofanya kazi",
+    "topics": {
+      "noWallet": {
+        "title": "Hakuna pochi iliyopatikana",
+        "symptom": "Kuunganisha hakuonyeshi pochi yoyote, au kunasema hakuna iliyosakinishwa.",
+        "steps": {
+          "1": "Sakinisha pochi ya Stellar: Freighter kwenye kivinjari cha kompyuta, au LOBSTR kwenye simu. Kisha pakia upya ukurasa huu.",
+          "2": "Au tumia pochi ya passkey, iliyo ndani ya kivinjari chako na haihitaji kusakinishwa.",
+          "3": "Ikiwa pochi imesakinishwa lakini haionekani, ifungue na uhakikishe inaruhusu tovuti hii."
+        }
+      },
+      "lowXlm": {
+        "title": "XLM haitoshi",
+        "symptom": "Menyu ya pochi inasema akaunti haina fedha au XLM ni kidogo, au muamala unashindwa kwa “underfunded” au “account not found”.",
+        "steps": {
+          "1": "Kila akaunti ya Stellar inahitaji XLM kidogo: salio la chini ili iwepo, pamoja na ada ndogo ya mtandao kwa kila muamala.",
+          "2": "Tuma XLM kwenye pochi kutoka soko la kubadilishana au pochi nyingine. Kwenye testnet, tumia kiungo cha Friendbot kwenye menyu ya pochi.",
+          "3": "Jaribu tena salio likishaonekana kwenye pochi yako."
+        }
+      },
+      "noTrustline": {
+        "title": "Pochi haiwezi kushikilia USDC",
+        "symptom": "Unaombwa kuongeza USDC, au hitilafu inataja trustline.",
+        "steps": {
+          "1": "Bonyeza Ongeza USDC na uidhinishe ombi kwenye pochi yako. Hii inaongeza trustline, inayoiruhusu pochi kushikilia USDC.",
+          "2": "Trustline hufunga XLM 0.5 kama akiba, kwa hiyo hakikisha pochi ina XLM kidogo kwanza."
+        }
+      },
+      "lowUsdc": {
+        "title": "USDC haitoshi",
+        "symptom": "Ufadhili unashindwa kwa “Huna USDC ya kutosha”, au salio linaloonyeshwa ni chini ya kiasi.",
+        "steps": {
+          "1": "Angalia salio la USDC kwenye pochi yako.",
+          "2": "Ongeza USDC, au punguza kiasi au idadi ya vocha.",
+          "3": "Kwenye testnet, chukua USDC za majaribio kutoka bomba kwenye Vocha zangu."
+        }
+      },
+      "rejectedSignature": {
+        "title": "Sahihi imekataliwa",
+        "symptom": "Hakuna kinachotokea baada ya kubonyeza kitufe, au pochi inasema ombi limekataliwa au kughairiwa.",
+        "steps": {
+          "1": "Tafuta dirisha la pochi: huenda liko nyuma ya hili, au linasubiri chini ya ikoni ya kiendelezi.",
+          "2": "Ikiwa ulikataa kwa makosa, bonyeza kitufe tena na uidhinishe. Hakuna kilichowasilishwa wakati ombi lilikataliwa.",
+          "3": "Hakikisha ombi linalingana na unachotarajia kabla ya kuidhinisha. Programu hii hukagua kila muamala kabla ya kukuomba, na haiombi kamwe ufunguo wako wa siri."
+        }
+      },
+      "wrongNetwork": {
+        "title": "Pochi iko kwenye mtandao mwingine",
+        "symptom": "Miamala inashindwa mara moja, au salio ni tofauti na linaloonyeshwa na pochi yako.",
+        "steps": {
+          "1": "Linganisha beji ya mtandao kwenye kichwa (testnet au mainnet) na mtandao uliochaguliwa kwenye pochi yako.",
+          "2": "Badilisha pochi iwe kwenye mtandao huo huo, kisha pakia upya ukurasa huu."
+        }
+      },
+      "apiDown": {
+        "title": "Data haipakii",
+        "symptom": "Orodha zinabaki tupu, au zinaonyesha “Cannot reach the API” au “Failed to fetch”.",
+        "steps": {
+          "1": "Angalia muunganisho wako wa intaneti, kisha pakia upya ukurasa.",
+          "2": "Fungua ukurasa wa Hali kuona kama indexer inafanya kazi na iko sawa. Seva iliyolala inaweza kuchukua dakika moja kuamka.",
+          "3": "Fedha zako ziko salama wakati huu: vocha ziko kwenye mnyororo, na ukurasa wa vocha unaweza kuisoma moja kwa moja kutoka mnyororoni."
+        }
+      },
+      "transactionFailed": {
+        "title": "Muamala umekataliwa",
+        "symptom": "Mtandao au mkataba umekataa ombi, mara nyingi kwa namba ya hitilafu.",
+        "steps": {
+          "1": "Soma ujumbe: hitilafu nyingi za mkataba zinaeleza hasa kisichoruhusiwa bado, kama kipindi cha pingamizi kilicho bado wazi.",
+          "2": "Pakia upya ukurasa, kwa kuwa vocha huenda imebadilika tangu ilipopakiwa, kisha jaribu tena.",
+          "3": "Ikiendelea kushindwa, andika namba ya hitilafu na uangalie Maswali au ukurasa wa Hali."
+        }
+      }
+    }
+  }
+}

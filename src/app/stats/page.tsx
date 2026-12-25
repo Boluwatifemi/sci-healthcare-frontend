@@ -23,6 +23,7 @@ import {
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { Alert, Button, Card, Empty } from '@/components/ui';
 import { DataTable } from '@/components/DataTable';
+import { GlossaryTerm } from '@/components/GlossaryTerm';
 import { SkeletonCard } from '@/components/Skeleton';
 import { WidgetBoundary } from '@/components/WidgetBoundary';
 
@@ -387,7 +388,9 @@ export default function StatsPage() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold">
-                {t('stats.escrowTitle')}
+                <GlossaryTerm term="escrow">
+                  {t('stats.escrowTitle')}
+                </GlossaryTerm>
               </h2>
               <p className="mt-0.5 text-xs text-[var(--color-ink-soft)]">
                 {t('stats.escrowNote')}

@@ -1,0 +1,108 @@
+{
+  "import": {
+    "back": "Back to My vouchers",
+    "title": "Fund vouchers from a list",
+    "intro": "Load a CSV or JSON file of patients, clinics and services to prepare up to {max} vouchers at once. Every row is checked here first, and nothing is signed until you have reviewed the batch and pressed Fund.",
+    "privacy": "The file is read on this device and never uploaded. Patient references and keys reach the chain only as a",
+    "step1": "1. Load the recipients",
+    "formatTitle": "File format",
+    "columns": {
+      "patient": "patient — the patient reference you use (required; stays on this device)",
+      "clinic": "clinic — the clinic's Stellar address, starting with G (required)",
+      "service": "service — a service code the clinic lists (required)",
+      "amount": "amount — in USDC; leave empty for the listed price, never below it",
+      "expires": "expires_on (YYYY-MM-DD) or expires_in_days — when the patient must attend by; 30 days if empty",
+      "key": "key — this patient's own secret key, at least 32 characters; leave empty to use the batch key below"
+    },
+    "formatJson": "JSON works too: a list of objects with the same names, or an object with a “recipients” list.",
+    "chooseFile": "Choose a file",
+    "template": "Download a template",
+    "pasteLabel": "Or paste CSV or JSON",
+    "check": "Check pasted text",
+    "step2": "2. Patient key",
+    "keyHelp": "Rows without their own key use this one to derive each patient's beneficiary reference. Use the key you already use for these patients, or generate a new one.",
+    "keyLabel": "Batch key",
+    "generateKey": "Generate",
+    "keyShort": "The key must be at least {min} characters.",
+    "keyKeep": "Keep this key safe. You need it, with each patient reference, to look up that patient's care later.",
+    "copyKey": "Copy batch key",
+    "step3": "3. Review",
+    "summary": "Rows ready: {ready} of {rows}. Problems found: {issues}.",
+    "issuesTitle": {
+      "one": "{count} problem to fix. These rows will not be funded:",
+      "other": "{count} problems to fix. These rows will not be funded:"
+    },
+    "lineLabel": "Line {line}:",
+    "tableCaption": "Vouchers that will be created",
+    "fields": {
+      "line": "Line",
+      "patient": "Patient",
+      "clinic": "Clinic",
+      "service": "Service",
+      "amount": "Amount",
+      "expiresOn": "Attend by",
+      "expiresInDays": "Days",
+      "key": "Key",
+      "status": "Status"
+    },
+    "include": "Include",
+    "funded": "Funded",
+    "fundedAs": "Voucher #{id}",
+    "failed": "Failed",
+    "step4": "4. Fund",
+    "toFund": "Vouchers",
+    "vouchersCount": {
+      "one": "{count} voucher",
+      "other": "{count} vouchers"
+    },
+    "total": "Total into escrow",
+    "signNote": "Your wallet asks you to approve each voucher separately ({count} in all). Each one is checked against the contract before you are asked.",
+    "lowBalance": "Your wallet holds ${balance} USDC, less than the ${total} this batch needs.",
+    "noTrustline": "This wallet cannot hold USDC yet. Add USDC from a clinic's page first.",
+    "needKey": "Enter or generate a batch key, or give every row its own key, before funding.",
+    "progress": "Funding voucher {current} of {total}. Check your wallet.",
+    "connect": "Connect wallet to fund",
+    "funding": "Funding…",
+    "fund": {
+      "one": "Fund {count} voucher",
+      "other": "Fund {count} vouchers"
+    },
+    "retry": {
+      "one": "Retry the remaining {count} voucher",
+      "other": "Retry the remaining {count} vouchers"
+    },
+    "fundedSummary": {
+      "one": "{count} voucher funded.",
+      "other": "{count} vouchers funded."
+    },
+    "viewFunded": "View them in My vouchers",
+    "failedRow": "Stopped at line {line}: {error} Later rows were not attempted.",
+    "issues": {
+      "emptyFile": "The file has no recipient rows.",
+      "tooLarge": "The file is larger than {max}. Split it into smaller files.",
+      "tooManyRows": "The file has {count} rows; one batch can hold at most {max}. Split it into smaller files.",
+      "unreadableJson": "This is not valid JSON.",
+      "notAList": "The JSON must be a list of recipients, or an object with a “recipients” list.",
+      "notAnObject": "This item is not an object with recipient fields.",
+      "unclosedQuote": "A quoted value starts here but never ends.",
+      "missingColumn": "The header has no “{column}” column.",
+      "missingValue": "“{column}” is empty.",
+      "invalidClinic": "“{value}” is not a Stellar address (56 characters, starting with G).",
+      "unknownClinic": "No verified clinic has the address {value}.",
+      "inactiveClinic": "{clinic} is not active, so it cannot receive vouchers.",
+      "invalidService": "“{value}” is not a service code (a whole number).",
+      "unknownService": "{clinic} does not list service {code}.",
+      "inactiveService": "{service} is not offered at the moment.",
+      "invalidAmount": "“{value}” is not an amount in USDC.",
+      "tooManyDecimals": "{value} has more than 7 decimal places.",
+      "belowPrice": "The amount is below the listed price of ${price}.",
+      "invalidDate": "“{value}” is not a date in YYYY-MM-DD form.",
+      "pastDate": "{value} has already passed.",
+      "invalidDays": "“{value}” must be a whole number of days from 1 to {max}.",
+      "bothExpiries": "Give expires_on or expires_in_days, not both.",
+      "shortKey": "The key must be at least {min} characters.",
+      "noKey": "This row has no key and there is no batch key.",
+      "duplicate": "Same patient, clinic and service as line {line}."
+    }
+  }
+}

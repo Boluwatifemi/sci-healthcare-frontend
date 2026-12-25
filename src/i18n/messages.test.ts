@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { localeLabels, locales, messages } from './config';
+import { glossaryMessages } from './glossary-messages';
+import { helpMessages } from './help-messages';
+import { importMessages } from './import-messages';
+import { inboxMessages } from './inbox-messages';
+import { translate } from './translate';
 
 /**
  * Message catalogues (#5).
@@ -45,6 +50,45 @@ const english = flatten(messages.en as unknown as Catalogue);
  * the catalogue is finished: the last test fails if it is left behind.
  */
 const INCOMPLETE: readonly string[] = ['ha'];
+
+/** Text loaded only by the routes that show it. No locale may lag here. */
+describe.each([
+  ['glossary', glossaryMessages],
+  ['help', helpMessages],
+  ['import', importMessages],
+  ['inbox', inboxMessages],
+])('%s catalogue', (name, feature) => {
+  const source = flatten(feature.en as unknown as Catalogue);
+
+  it.each(locales)('is complete in %s', (locale) => {
+    const catalogue = flatten(feature[locale] as unknown as Catalogue);
+    for (const [key, text] of source) {
+      const translated = catalogue.get(key);
+      expect(translated?.trim(), `${locale}: ${key}`).toBeTruthy();
+      expect(placeholders(translated!), `${locale}: ${key}`).toEqual(
+        placeholders(text),
+      );
+    }
+  });
+
+  it('stays out of the catalogue every page downloads', () => {
+    for (const locale of locales) {
+      expect(messages[locale]).not.toHaveProperty(name);
+    }
+  });
+});
+
+describe('feature catalogue lookup', () => {
+  it('reads the feature first and the shared catalogue for the rest', () => {
+    expect(translate('fr', 'help.title', undefined, helpMessages)).toBe(
+      (helpMessages.fr.help as { title: string }).title,
+    );
+    expect(translate('fr', 'nav.help', undefined, helpMessages)).toBe(
+      translate('fr', 'nav.help'),
+    );
+    expect(translate('fr', 'help.title')).toBe('help.title');
+  });
+});
 
 describe('message catalogues', () => {
   it('holds every English key in every locale', () => {

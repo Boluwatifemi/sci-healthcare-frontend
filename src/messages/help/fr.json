@@ -1,0 +1,86 @@
+{
+  "help": {
+    "title": "Aide et dépannage",
+    "intro": "Des solutions aux problèmes les plus fréquents avec les portefeuilles et les transactions. Chaque section décrit ce que vous voyez et ce qu'il faut faire.",
+    "contents": "Sur cette page",
+    "symptomLabel": "Ce que vous voyez :",
+    "fixLabel": "Que faire",
+    "stillStuckTitle": "Toujours bloqué ?",
+    "stillStuckBody": "Vérifiez que le service fonctionne, ou consultez les réponses aux questions fréquentes. Rien ici ne vous demande votre clé secrète, et personne qui vous aide ne devrait le faire.",
+    "statusLink": "État du service",
+    "faqLink": "FAQ",
+    "howItWorksLink": "Comment ça marche",
+    "topics": {
+      "noWallet": {
+        "title": "Aucun portefeuille trouvé",
+        "symptom": "La connexion n'affiche aucun portefeuille, ou indique qu'aucun n'est installé.",
+        "steps": {
+          "1": "Installez un portefeuille Stellar : Freighter dans un navigateur d'ordinateur, ou LOBSTR sur un téléphone. Rechargez ensuite cette page.",
+          "2": "Ou utilisez le portefeuille à clé d'accès (passkey), qui vit dans votre navigateur et ne demande aucune installation.",
+          "3": "Si un portefeuille est installé mais n'apparaît pas, déverrouillez-le et vérifiez qu'il autorise ce site."
+        }
+      },
+      "lowXlm": {
+        "title": "Pas assez de XLM",
+        "symptom": "Le menu du portefeuille indique un compte non approvisionné ou à court de XLM, ou une transaction échoue avec « underfunded » ou « account not found ».",
+        "steps": {
+          "1": "Chaque compte Stellar a besoin d'un peu de XLM : un solde minimum pour exister, plus de petits frais de réseau pour chaque transaction.",
+          "2": "Envoyez des XLM au portefeuille depuis une plateforme d'échange ou un autre portefeuille. Sur le testnet, utilisez le lien Friendbot du menu du portefeuille.",
+          "3": "Réessayez dès que le solde apparaît dans votre portefeuille."
+        }
+      },
+      "noTrustline": {
+        "title": "Le portefeuille ne peut pas détenir d'USDC",
+        "symptom": "On vous demande d'ajouter des USDC, ou une erreur mentionne une trustline.",
+        "steps": {
+          "1": "Appuyez sur Ajouter des USDC et approuvez la demande dans votre portefeuille. Cela ajoute une trustline, qui permet au portefeuille de détenir des USDC.",
+          "2": "Une trustline immobilise 0,5 XLM en réserve : assurez-vous d'abord que le portefeuille contient un peu de XLM."
+        }
+      },
+      "lowUsdc": {
+        "title": "Pas assez d'USDC",
+        "symptom": "Le financement échoue avec « Solde USDC insuffisant », ou le solde affiché est inférieur au montant.",
+        "steps": {
+          "1": "Vérifiez le solde USDC de votre portefeuille.",
+          "2": "Ajoutez des USDC, ou réduisez le montant ou le nombre de bons.",
+          "3": "Sur le testnet, obtenez des USDC de test depuis le robinet de Mes bons."
+        }
+      },
+      "rejectedSignature": {
+        "title": "Signature refusée",
+        "symptom": "Rien ne se passe après avoir appuyé sur un bouton, ou le portefeuille indique que la demande a été refusée ou annulée.",
+        "steps": {
+          "1": "Cherchez la fenêtre du portefeuille : elle peut être derrière celle-ci, ou en attente sous l'icône de l'extension.",
+          "2": "Si vous avez refusé par erreur, appuyez de nouveau sur le bouton et approuvez. Rien n'a été soumis tant que la demande était refusée.",
+          "3": "Vérifiez que la demande correspond à ce que vous attendez avant d'approuver. Cette application vérifie chaque transaction avant de vous la présenter et ne demande jamais votre clé secrète."
+        }
+      },
+      "wrongNetwork": {
+        "title": "Portefeuille sur le mauvais réseau",
+        "symptom": "Les transactions échouent immédiatement, ou les soldes diffèrent de ceux de votre portefeuille.",
+        "steps": {
+          "1": "Comparez le badge de réseau dans l'en-tête (testnet ou mainnet) avec le réseau choisi dans votre portefeuille.",
+          "2": "Passez le portefeuille sur le même réseau, puis rechargez cette page."
+        }
+      },
+      "apiDown": {
+        "title": "Les données ne se chargent pas",
+        "symptom": "Les listes restent vides, ou affichent « Cannot reach the API » ou « Failed to fetch ».",
+        "steps": {
+          "1": "Vérifiez votre connexion internet, puis rechargez la page.",
+          "2": "Ouvrez la page État pour voir si l'indexeur fonctionne et est à jour. Un serveur en veille peut mettre une minute à se réveiller.",
+          "3": "Vos fonds restent en sécurité entre-temps : les bons vivent sur la chaîne, et la page d'un bon peut le lire directement depuis la chaîne."
+        }
+      },
+      "transactionFailed": {
+        "title": "Transaction rejetée",
+        "symptom": "Le réseau ou le contrat a rejeté une demande, souvent avec un code d'erreur.",
+        "steps": {
+          "1": "Lisez le message : la plupart des erreurs du contrat disent précisément ce qui n'est pas encore permis, par exemple une période de contestation encore ouverte.",
+          "2": "Rechargez la page, car le bon a pu changer depuis son chargement, puis réessayez.",
+          "3": "Si l'échec persiste, notez le code d'erreur et consultez la FAQ ou la page État."
+        }
+      }
+    }
+  }
+}
