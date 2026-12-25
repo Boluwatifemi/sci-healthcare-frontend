@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 
+import { ErrorReportLink } from '@/components/ErrorReportLink';
 import { Button, Card } from '@/components/ui';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { isChunkLoadError } from '@/lib/chunk-error';
@@ -55,13 +56,8 @@ export default function Error({
         )}
 
         <div className="flex flex-wrap items-center gap-4">
-          {notDownloaded ? (
-            <Button onClick={() => window.location.reload()}>
-              {t('resilience.reload')}
-            </Button>
-          ) : (
-            <Button onClick={() => reset()}>Try again</Button>
-          )}
+          <Button onClick={() => reset()}>Try again</Button>
+          <ErrorReportLink digest={error.digest} />
           <Link
             href="/"
             className="text-sm font-medium text-[var(--color-brand)] underline underline-offset-2 hover:opacity-80"

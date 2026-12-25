@@ -136,3 +136,29 @@ test('a map that fails to load leaves the rest of the directory up (#169)', asyn
   await expect(page.getByText('Lekki Care Centre')).toBeVisible();
   await expect(page.getByText('Something went wrong')).toHaveCount(0);
 });
+
+test('full map filters clinics by search, service, and service availability', async ({
+  page,
+}) => {
+  await page.goto('/clinics/map');
+  await expect(page.getByRole('heading', { name: 'Clinic map' })).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: 'Map of 1 clinic with published locations' }),
+  ).toBeVisible();
+
+  await page.getByLabel('Search').fill('Lekki');
+  await expect(page.getByText('Lekki Care Centre')).toBeVisible();
+  await expect(page.getByRole('img', { name: /Map of/ })).toHaveCount(0);
+
+  await page.getByLabel('Search').fill('');
+  await page.getByLabel('Service type').selectOption({ label: 'Malaria test' });
+  await expect(
+    page.getByRole('img', { name: 'Map of 1 clinic with published locations' }),
+  ).toBeVisible();
+  await expect(page.getByText('Lekki Care Centre')).toHaveCount(0);
+
+  await page
+    .getByLabel('Service availability')
+    .selectOption('unavailable');
+  await expect(page.getByText('No clinics match these filters.')).toBeVisible();
+});

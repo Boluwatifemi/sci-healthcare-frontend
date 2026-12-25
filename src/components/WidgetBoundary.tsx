@@ -2,6 +2,7 @@
 
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 
+import { ErrorReportLink } from './ErrorReportLink';
 import { isChunkLoadError } from '@/lib/chunk-error';
 import { reportError } from '@/lib/sentry';
 
@@ -55,17 +56,19 @@ export class WidgetBoundary extends Component<
           {notDownloaded ? 'downloaded' : 'shown'}. The rest of the page still
           works.
         </p>
-        <Button
-          variant="ghost"
-          className="mt-3"
-          onClick={() =>
-            notDownloaded
-              ? window.location.reload()
-              : this.setState({ failed: false })
-          }
-        >
-          {notDownloaded ? 'Reload the page' : 'Try again'}
-        </Button>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
+          <Button
+            variant="ghost"
+            onClick={() =>
+              notDownloaded
+                ? window.location.reload()
+                : this.setState({ failed: false })
+            }
+          >
+            {notDownloaded ? 'Reload the page' : 'Try again'}
+          </Button>
+          <ErrorReportLink />
+        </div>
       </div>
     );
   }

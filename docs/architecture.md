@@ -120,11 +120,13 @@ keep in sync. Two routes are static server components (`/how-it-works`,
 | Route                       | File                                 | Reads                                                                        | Notes                                                                              |
 | --------------------------- | ------------------------------------ | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `/`                         | `src/app/page.tsx`                   | `useLiveUpdates`, `useProviders`, `useStats`, `useLowBandwidth`              | Clinic directory; the map is a `next/dynamic` import with `ssr: false`             |
+| `/clinics/map`              | `src/app/clinics/map/page.tsx`       | `useProviders`                                                               | Full-height map with search, service and availability filters; nearby markers cluster by viewport |
 | `/clinics/[address]`        | `src/app/clinics/[address]/page.tsx` | `useProvider`, `useVouchers`, `useSavedIdentity`                             | The funding flow: quote, create, XLM swap                                          |
 | `/my`                       | `src/app/my/page.tsx`                | `useLiveUpdates`, `useProviders`, `useReceipts`, `useVouchers`               | Funded vouchers, care-history lookup, CSV export                                   |
 | `/my/transactions`          | `src/app/my/transactions/page.tsx`   | `useLiveUpdates`, `useWalletHistory`                                         | The wallet's own transactions, newest first, each linked to the chain              |
 | `/my/print`                 | `src/app/my/print/page.tsx`          | `useProviders`, `useReceipts`, `useSavedIdentity`                            | Printable care summary                                                             |
 | `/clinic`                   | `src/app/clinic/page.tsx`            | `useProvider`, `useVouchers`, `useLiveUpdates`                               | Clinic-side writes: register, list services, mark seen                             |
+| `/admin/disputes`           | `src/app/admin/disputes/page.tsx`    | `useAdminAccess`, `api.vouchers`                                             | Filter and prioritize disputes; browser-session evidence is not uploaded or on-chain |
 | `/attest`                   | `src/app/attest/page.tsx`            | `useIsAttester`, `useLiveUpdates`, `useVouchers`, `useNow`                   | Attester queue, sorted by urgency                                                  |
 | `/attesters`                | `src/app/attesters/page.tsx`         | `useAttesters({ all })`                                                      | Attester directory                                                                 |
 | `/stats`                    | `src/app/stats/page.tsx`             | `useStats`, `useDailyStats`, `useProviders`                                  | Protocol statistics                                                                |
@@ -447,6 +449,9 @@ vendor/sci-healthcare-client/  The generated OpenAPI client
 | `src/lib/voucher-actions.ts` | Which actions a voucher currently allows (`availableActions`)          |
 | `src/lib/timeline.ts`        | The voucher timeline and its per-step transaction hashes               |
 | `src/lib/disputes.ts`        | Dispute reason codes and their labels                                  |
+| `src/lib/dispute-management.ts` | Dispute filtering and default priority rules                        |
+| `src/lib/clinic-form-draft.ts` | Wallet-scoped clinic form drafts in local storage; excludes patient data |
+| `src/lib/clinic-map.ts`      | Clinic map search, service and availability filtering                  |
 | `src/lib/errors.ts`          | Contract error codes → plain language, per locale                      |
 | `src/lib/reconcile.ts`       | Polling the indexer until it agrees with a write                       |
 | `src/lib/pending-tx.ts`      | The in-flight write count that arms the unload guard                   |
@@ -456,7 +461,7 @@ vendor/sci-healthcare-client/  The generated OpenAPI client
 | `src/lib/csv.ts`             | CSV row building and download                                          |
 | `src/lib/names.ts`           | Address → name for the loaded directories                              |
 | `src/lib/analytics.ts`       | The event allow-list and route normalisation                           |
-| `src/lib/error-reporting.ts` | The Sentry scrubber                                                    |
+| `src/lib/error-reporting.ts` | The Sentry scrubber and privacy-safe prefilled error report             |
 | `src/lib/scroll-restoration.ts` | Per-screen scroll offsets restored on Back/Forward (`ScrollRestorer`) |
 | `src/lib/session-restore.ts` | Which last screen a reload or relaunch returns to (`SessionRestore`)   |
 | `src/lib/diagnostics.ts`     | The `/diagnostics` support bundle allowlist and the client error log   |

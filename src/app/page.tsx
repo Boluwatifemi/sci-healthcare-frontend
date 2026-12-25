@@ -309,23 +309,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      <DemoTour />
+      <WidgetBoundary label="The introduction tour">
+        <DemoTour />
+      </WidgetBoundary>
 
       {stats && (
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <StatTile label="Clinics" value={String(stats.activeProviders)} />
-          <StatTile label="Vouchers funded" value={String(stats.vouchers)} />
-          <StatTile
-            label="Care settled"
-            value={String(stats.settledVouchers)}
-          />
-          <StatTile
-            label="Value settled"
-            value={`$${formatUsdc(stats.settledValue)}`}
-          />
-        </section>
+        <WidgetBoundary label="Clinic statistics">
+          <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <StatTile label="Clinics" value={String(stats.activeProviders)} />
+            <StatTile label="Vouchers funded" value={String(stats.vouchers)} />
+            <StatTile
+              label="Care settled"
+              value={String(stats.settledVouchers)}
+            />
+            <StatTile
+              label="Value settled"
+              value={`$${formatUsdc(stats.settledValue)}`}
+            />
+          </section>
+        </WidgetBoundary>
       )}
 
+      <WidgetBoundary label="The clinic directory">
       <section id="directory" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Verified clinics</h2>
@@ -348,6 +353,12 @@ export default function HomePage() {
               disabledReason="Map tiles are skipped in low-data mode"
             />
           </div>
+          <Link
+            href="/clinics/map"
+            className="text-sm font-medium text-[var(--color-brand)] underline underline-offset-2"
+          >
+            Full map
+          </Link>
         </div>
 
         <div role="search" className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_12rem]">
@@ -515,6 +526,7 @@ export default function HomePage() {
           </div>
         )}
       </section>
+      </WidgetBoundary>
     </div>
   );
 }

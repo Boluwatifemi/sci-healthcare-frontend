@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { directionsLinks } from './maps';
+import { clusterMapPoints, directionsLinks } from './maps';
 
 const LOCATION = { lat: 6.5244, lng: 3.3792 };
 
@@ -9,6 +9,21 @@ describe('directionsLinks', () => {
     expect(directionsLinks(LOCATION)?.geo).toBe(
       'geo:6.5244,3.3792?q=6.5244,3.3792',
     );
+  });
+
+  describe('clusterMapPoints', () => {
+    it('groups points in the same screen-space cell and preserves isolated points', () => {
+      expect(
+        clusterMapPoints(
+          [
+            { x: 10, y: 10, value: 'clinic-a' },
+            { x: 45, y: 20, value: 'clinic-b' },
+            { x: 90, y: 10, value: 'clinic-c' },
+          ],
+          56,
+        ),
+      ).toEqual([['clinic-a', 'clinic-b'], ['clinic-c']]);
+    });
   });
 
   it('carries the clinic name when there is one', () => {

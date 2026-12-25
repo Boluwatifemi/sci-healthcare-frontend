@@ -34,6 +34,12 @@ export default function AdminLayout({
         >
           Bulk vouchers
         </Link>
+        <Link
+          href="/admin/disputes"
+          className="rounded-md px-3 py-2 font-medium hover:bg-[var(--color-canvas)]"
+        >
+          Dispute management
+        </Link>
       </nav>
       {children}
     </div>

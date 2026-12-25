@@ -68,6 +68,7 @@ describe('WidgetBoundary', () => {
     expect(screen.getByText('Protocol statistics')).toBeTruthy();
     expect(screen.getByText('Clinics by country')).toBeTruthy();
     expect(screen.queryByText('Chart drawn')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Report a bug' })).toBeTruthy();
   });
 
   it('reports the error with the widget it came from', () => {

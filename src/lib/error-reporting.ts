@@ -2,6 +2,28 @@ import type { ErrorEvent } from '@sentry/browser';
 
 import { normalizePath } from './analytics';
 
+const ERROR_REPORT_REPOSITORY =
+  'https://github.com/Godgift-care/sci-healthcare-frontend';
+
+/** Builds a prefilled public report without including an exception message. */
+export function errorReportUrl(digest?: string): string {
+  const safeDigest =
+    digest && /^[A-Za-z0-9._-]{1,128}$/.test(digest) ? digest : null;
+  const body = [
+    '## What happened',
+    '',
+    'The app displayed its error page. Please describe what you were doing.',
+    ...(safeDigest ? ['', `Reference: ${safeDigest}`] : []),
+    '',
+    'Do not include patient names, identifiers, references, keys, or medical details.',
+  ].join('\n');
+  const params = new URLSearchParams({
+    title: 'Report an app error',
+    body,
+  });
+  return `${ERROR_REPORT_REPOSITORY}/issues/new?${params}`;
+}
+
 /**
  * Error-report scrubbing for Sentry (`beforeSend`).
  *
@@ -61,15 +83,12 @@ export function scrubSentryEvent(event: ErrorEvent): ErrorEvent | null {
   const normalized: ErrorEvent = {
     ...event,
     ...(commit ? { tags: { ...event.tags, app_commit: commit } } : {}),
+    ...(typeof event.request?.url === 'string'
+      ? { request: { ...event.request, url: normalizeUrl(event.request.url) } }
+      : {}),
+    ...(typeof event.transaction === 'string'
+      ? { transaction: normalizePath(event.transaction) }
+      : {}),
   };
-  if (event.request) {
-    normalized.request =
-      typeof event.request.url === 'string'
-        ? { ...event.request, url: normalizeUrl(event.request.url) }
-        : event.request;
-  }
-  if (typeof event.transaction === 'string') {
-    normalized.transaction = normalizePath(event.transaction);
-  }
   return scrubValue(normalized) as ErrorEvent;
 }

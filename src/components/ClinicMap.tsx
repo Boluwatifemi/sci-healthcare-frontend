@@ -53,7 +53,14 @@ const BRAND = '#0f766e';
 
 type Located = { provider: Provider; location: ProviderLocation };
 
-export function ClinicMap({ providers }: { providers: Provider[] }) {
+export function ClinicMap({
+  providers,
+  className,
+}: {
+  providers: Provider[];
+  /** Overrides the default height, for pages that show a full-screen map. */
+  className?: string | undefined;
+}) {
   const router = useRouter();
   const { t } = useLocaleContext();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -266,7 +273,10 @@ export function ClinicMap({ providers }: { providers: Provider[] }) {
       aria-label={`Map of ${providers.length} clinic${
         providers.length === 1 ? '' : 's'
       } with published locations`}
-      className="relative z-0 h-80 w-full overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-canvas)]"
+      className={
+        className ??
+        'relative z-0 h-80 w-full overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-canvas)]'
+      }
     />
   );
 }
