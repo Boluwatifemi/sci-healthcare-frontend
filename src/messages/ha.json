@@ -652,7 +652,27 @@
         "clinic": "The voucher was refunded to the funder and cannot be claimed.",
         "patient": "This voucher was refunded. No care payment will be made for it."
       }
-    }
+    },
+    "redirect": {
+      "action": "Use at a different clinic",
+      "choose": "Choose a clinic",
+      "confirm": "Move voucher",
+      "confirmIntro": "{clinic} will receive {price} and the voucher keeps its escrow of {amount}. Check the clinic and price before signing.",
+      "empty": "No other clinic currently offers this service at or below {amount}.",
+      "intro": "Only active clinics that offer this service at or below {amount} are listed.",
+      "loading": "Finding clinics…",
+      "moving": "Moving…",
+      "option": "{clinic} · {price}",
+      "success": "Voucher moved to {clinic}.",
+      "title": "Move voucher #{id}"
+    },
+    "staffNote": "Staff note",
+    "staffNoteAdd": "Add note",
+    "staffNoteClear": "Clear note",
+    "staffNoteEdit": "Edit note",
+    "staffNoteNote": "Kept on this device only. Not shared or backed up.",
+    "staffNotePlaceholder": "Patient called, coming Tuesday",
+    "staffNoteSave": "Save note"
   },
   "sponsor": {
     "title": "Matching sponsors",
@@ -798,5 +818,89 @@
   },
   "common.installAvailable": "Sanya SCI Healthcare don samun damar shiga cikin sauri.",
   "common.installApp": "Sanya manhajar",
-  "common.installFailed": "Ba a iya sanya manhajar ba. Da fatan za a sake gwadawa."
+  "common.installFailed": "Ba a iya sanya manhajar ba. Da fatan za a sake gwadawa.",
+  "density": {
+    "label": "List density",
+    "comfortable": "Comfortable",
+    "compact": "Compact",
+    "comfortableHint": "Comfortable: the standard spacing for lists and tables.",
+    "compactHint": "Compact: tighter lists and tables, to see more at once."
+  },
+  "voucherCopy": {
+    "action": "Copy details",
+    "hint": "Copy the voucher number, clinic, service, amount and status as text, for sharing where a link will not open. The patient reference is never included.",
+    "copied": "Voucher details copied",
+    "failed": "Could not copy the voucher details",
+    "heading": "SCI Healthcare care voucher #{id}",
+    "clinicLine": "Clinic: {value}",
+    "serviceLine": "Service: {value}",
+    "amountLine": "Amount: {value}",
+    "statusLine": "Status: {value}",
+    "serviceValue": "{label} (code {code})",
+    "serviceCodeOnly": "Service code {code}",
+    "amountValue": "{amount} USDC",
+    "statuses": {
+      "Funded": "Funded",
+      "Claimed": "Claimed",
+      "Attested": "Attested",
+      "Settled": "Settled",
+      "Disputed": "Disputed",
+      "Refunded": "Refunded"
+    }
+  },
+  "recentClinics": {
+    "title": "Fund again",
+    "clear": "Clear",
+    "fundAgain": "Fund {name} again",
+    "note": "Clinics you funded recently on this device. Only their public address is kept."
+  },
+  "checkIn": {
+    "title": "Patient check-in",
+    "intro": "Find the voucher, confirm the patient, then claim — without leaving the keyboard.",
+    "keyStart": "check in",
+    "keyContinue": "continue",
+    "keyReset": "start over",
+    "steps": {
+      "code": "Find voucher",
+      "patient": "Confirm patient",
+      "claim": "Claim"
+    },
+    "stepStatus": "Step {step} of {total}: {label}",
+    "codeLabel": "Voucher number or pass code",
+    "codePlaceholder": "Scan the pass, or type e.g. 42",
+    "codeHelp": "A barcode scanner types the pass for you. Press Enter to look the voucher up.",
+    "lookUp": "Find voucher",
+    "lookingUp": "Finding…",
+    "invalidCode": "That is not a voucher number or pass code. Type the number on the pass, or scan its QR code.",
+    "notFound": "No voucher #{id} was found. Check the number on the pass.",
+    "problems": {
+      "wrongClinic": "Voucher #{id} was funded for another clinic, so this desk cannot claim it.",
+      "alreadyClaimed": "Voucher #{id} has already been claimed (status: {status}).",
+      "notClaimable": "Voucher #{id} cannot be claimed (status: {status}).",
+      "expired": "Voucher #{id} has expired and can no longer be claimed."
+    },
+    "voucherSummary": "Voucher #{id} · {service} · {amount} USDC",
+    "expires": "Expires {date}",
+    "patientPrompt": "Ask the patient, or whoever holds their key, to type their reference and key, then press Enter.",
+    "patientConfirmed": "Patient confirmed. Press Enter to claim.",
+    "claim": "Claim voucher #{id}",
+    "queued": "Voucher #{id} is signed and saved on this device. The claim will be sent when the connection returns.",
+    "claimed": "Voucher #{id} claimed.",
+    "startOver": "Start over",
+    "lastCheckedIn": "Voucher #{id} checked in. Ready for the next patient."
+  },
+  "offlineQueue": {
+    "discard": "Discard",
+    "expired": "A queued claim expired before it could be submitted, so it was discarded. Nothing was sent to the clinic; claim the voucher again if the patient is still at the desk.",
+    "expiredTitle": "Queued claim discarded",
+    "failed": "Not submitted: {error}",
+    "note": "These claims were signed on this device and will be submitted automatically when the connection returns.",
+    "queuedStatus": "Queued",
+    "queuedToast": "Saved on this device. The claim will be submitted when the connection returns.",
+    "submitNow": "Submit now",
+    "submitting": "Submitting…",
+    "title": "Waiting to submit",
+    "validUntil": "Valid until {time}",
+    "voucher": "Voucher #{id}"
+  }
 }

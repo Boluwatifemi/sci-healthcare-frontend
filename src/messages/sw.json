@@ -1065,5 +1065,75 @@
     "confirm": "Futa njia za mkato",
     "cleared": "Njia za mkato zimefutwa.",
     "clearFailed": "Kivinjari hiki hakikuweza kufuta njia za mkato. Je, hifadhi imezuiwa?"
+  },
+  "density": {
+    "label": "Msongamano wa orodha",
+    "comfortable": "Pana",
+    "compact": "Bana",
+    "comfortableHint": "Pana: nafasi ya kawaida kwa orodha na majedwali.",
+    "compactHint": "Bana: orodha na majedwali yaliyobanwa, ili kuona zaidi kwa mara moja."
+  },
+  "voucherCopy": {
+    "action": "Nakili maelezo",
+    "hint": "Nakili nambari ya vocha, kliniki, huduma, kiasi na hali kama maandishi, ili kushiriki mahali ambapo kiungo hakifunguki. Rejea ya mgonjwa haijumuishwi kamwe.",
+    "copied": "Maelezo ya vocha yamenakiliwa",
+    "failed": "Imeshindwa kunakili maelezo ya vocha",
+    "heading": "Vocha ya huduma ya SCI Healthcare #{id}",
+    "clinicLine": "Kliniki: {value}",
+    "serviceLine": "Huduma: {value}",
+    "amountLine": "Kiasi: {value}",
+    "statusLine": "Hali: {value}",
+    "serviceValue": "{label} (msimbo {code})",
+    "serviceCodeOnly": "Msimbo wa huduma {code}",
+    "amountValue": "{amount} USDC",
+    "statuses": {
+      "Funded": "Imefadhiliwa",
+      "Claimed": "Imedaiwa",
+      "Attested": "Imethibitishwa",
+      "Settled": "Imelipwa",
+      "Disputed": "Inapingwa",
+      "Refunded": "Imerejeshwa"
+    }
+  },
+  "recentClinics": {
+    "title": "Fadhili tena",
+    "clear": "Futa",
+    "fundAgain": "Fadhili {name} tena",
+    "note": "Kliniki ulizofadhili hivi karibuni kwenye kifaa hiki. Anwani yao ya umma pekee ndiyo huhifadhiwa."
+  },
+  "checkIn": {
+    "title": "Kumpokea mgonjwa",
+    "intro": "Tafuta vocha, thibitisha mgonjwa, kisha dai — bila kuacha kibodi.",
+    "keyStart": "pokea",
+    "keyContinue": "endelea",
+    "keyReset": "anza upya",
+    "steps": {
+      "code": "Tafuta vocha",
+      "patient": "Thibitisha mgonjwa",
+      "claim": "Dai"
+    },
+    "stepStatus": "Hatua {step} kati ya {total}: {label}",
+    "codeLabel": "Nambari ya vocha au msimbo wa pasi",
+    "codePlaceholder": "Changanua pasi, au andika k.m. 42",
+    "codeHelp": "Kisoma msimbo pau kinaandika pasi kwa ajili yako. Bonyeza Enter kutafuta vocha.",
+    "lookUp": "Tafuta vocha",
+    "lookingUp": "Inatafuta…",
+    "invalidCode": "Hii si nambari ya vocha wala msimbo wa pasi. Andika nambari iliyo kwenye pasi, au changanua msimbo wake wa QR.",
+    "notFound": "Hakuna vocha #{id} iliyopatikana. Angalia nambari iliyo kwenye pasi.",
+    "problems": {
+      "wrongClinic": "Vocha #{id} ilifadhiliwa kwa kliniki nyingine, kwa hivyo dawati hili haliwezi kuidai.",
+      "alreadyClaimed": "Vocha #{id} tayari imedaiwa (hali: {status}).",
+      "notClaimable": "Vocha #{id} haiwezi kudaiwa (hali: {status}).",
+      "expired": "Muda wa vocha #{id} umeisha na haiwezi kudaiwa tena."
+    },
+    "voucherSummary": "Vocha #{id} · {service} · {amount} USDC",
+    "expires": "Inaisha {date}",
+    "patientPrompt": "Mwombe mgonjwa, au anayeshikilia ufunguo wake, aandike rejea na ufunguo wake, kisha abonyeze Enter.",
+    "patientConfirmed": "Mgonjwa amethibitishwa. Bonyeza Enter kudai.",
+    "claim": "Dai vocha #{id}",
+    "queued": "Vocha #{id} imesainiwa na kuhifadhiwa kwenye kifaa hiki. Dai litatumwa mtandao ukirudi.",
+    "claimed": "Vocha #{id} imedaiwa.",
+    "startOver": "Anza upya",
+    "lastCheckedIn": "Vocha #{id} imepokelewa. Tayari kwa mgonjwa anayefuata."
   }
 }

@@ -20,6 +20,7 @@ import { useLowBandwidth } from '@/lib/low-bandwidth';
 import { ClinicComparison } from '@/components/ClinicComparison';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { DemoTour } from '@/components/DemoTour';
+import { RecentFundedClinics } from '@/components/RecentFundedClinics';
 import { GlossaryTerm } from '@/components/GlossaryTerm';
 import { FilterPresets } from '@/components/FilterPresets';
 import { Alert, Button, Card, Empty } from '@/components/ui';
@@ -99,6 +100,21 @@ type View = 'list' | 'map';
 
 export default function HomePage() {
   const [view, setView] = useState<View>('list');
+  // Offline is reported alongside the indexer's own errors, never instead of
+  // them: a failed request still shows why it failed. This only covers the
+  // case where the browser knows it is offline and the data layer has a
+  // cached answer, so it would otherwise show stale clinics with no warning.
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    const update = () => setOffline(!navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    update();
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
   const lowBandwidth = useLowBandwidth();
   const favourites = useFavouriteClinics();
   useLiveUpdates();
@@ -136,7 +152,10 @@ export default function HomePage() {
     error: providersError,
   } = useProviders({ status: 'Active' });
   const { stats, error: statsError } = useStats();
-  const error = providersError || statsError;
+  const error =
+    providersError ||
+    statsError ||
+    (offline ? 'Cannot reach the API while this browser is offline.' : null);
 
   // The country list is built from the clinics present, so it can never offer
   // a filter that matches nothing.
@@ -361,6 +380,10 @@ export default function HomePage() {
           </Link>
         </div>
 
+        {/* Clinics this browser funded recently, one tap back into their
+            checkout (#504). Empty, and so absent, for a first-time funder. */}
+        <RecentFundedClinics providers={providers} />
+
         <div role="search" className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_12rem]">
           <label className="block">
             <span className="sr-only">Search clinics by name or service</span>
@@ -440,7 +463,7 @@ export default function HomePage() {
         />
 
         {activeView === 'list' && visible.length > 0 && (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="density-list grid gap-3 sm:grid-cols-2">
             {visible.map((p) => (
               <div key={p.address} className="flex flex-col gap-1">
                 <div className="flex-1">
@@ -511,7 +534,7 @@ export default function HomePage() {
                     <li key={p.address}>
                       <DetailLink
                         detail={{ kind: 'clinic', id: p.address }}
-                        className="flex min-h-11 items-center justify-between gap-3 px-4 py-3 text-sm transition hover:bg-[var(--color-canvas)]"
+                        className="density-row flex min-h-11 items-center justify-between gap-3 px-4 py-3 text-sm transition hover:bg-[var(--color-canvas)]"
                       >
                         <span>{p.name}</span>
                         <span className="text-xs text-[var(--color-ink-soft)]">
@@ -565,7 +588,7 @@ function ViewToggle({
 function ClinicCard({ provider: p }: { provider: Provider }) {
   return (
     <DetailLink detail={{ kind: 'clinic', id: p.address }}>
-      <Card className="h-full p-4 transition hover:border-[var(--color-brand)] sm:p-5">
+      <Card className="density-row h-full p-4 transition hover:border-[var(--color-brand)] sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="break-words font-medium">{p.name}</h3>

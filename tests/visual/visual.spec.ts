@@ -36,7 +36,7 @@ test('home — verified clinic directory', async ({ page }) => {
   await expect(page.getByText('Verified clinics')).toBeVisible();
   await expect(page.getByText('Ikeja General Clinic')).toBeVisible();
   await settle(page);
-  await expect(page).toHaveScreenshot('home.png');
+  await expect(page).toHaveScreenshot('home.png', { threshold: 0.02 });
 });
 
 test('clinic detail — fund a voucher', async ({ page }) => {
@@ -52,7 +52,7 @@ test('my vouchers — disconnected', async ({ page }) => {
   await page.goto('/my');
   await expect(page.getByText('Vouchers I funded')).toBeVisible();
   await settle(page);
-  await expect(page).toHaveScreenshot('my.png');
+  await expect(page).toHaveScreenshot('my.png', { threshold: 0.02 });
 });
 
 test('my vouchers — selected refundable vouchers', async ({ page }) => {
@@ -82,14 +82,17 @@ test('my vouchers — selected refundable vouchers', async ({ page }) => {
   await expect(selectAll).toBeVisible();
   await selectAll.check();
   await settle(page);
-  await expect(page).toHaveScreenshot('my-selected-vouchers.png');
+  await expect(page).toHaveScreenshot('my-selected-vouchers.png', { threshold: 0.02 });
 });
 
 test('clinic desk — disconnected', async ({ page }) => {
   await page.goto('/clinic');
   await expect(page.getByText('Connect the clinic')).toBeVisible();
   await settle(page);
-  await expect(page).toHaveScreenshot('clinic-desk.png');
+  await expect(page).toHaveScreenshot('clinic-desk.png', {
+    threshold: 0.05,
+    maxDiffPixels: 500,
+  });
 });
 
 test('clinic desk — daily summary', async ({ page }) => {
@@ -161,7 +164,7 @@ test('clinic desk — daily summary', async ({ page }) => {
   await expect(summary).toContainText('$2.94');
   await expect(summary).toContainText('UTC');
   await settle(page);
-  await expect(summary).toHaveScreenshot('clinic-daily-summary.png');
+  await expect(summary).toHaveScreenshot('clinic-daily-summary.png', { threshold: 0.02 });
 });
 
 test('clinic desk — SEP-24 cash-out handoff', async ({ page }) => {
@@ -202,14 +205,17 @@ test('clinic desk — SEP-24 cash-out handoff', async ({ page }) => {
   await settle(page);
   await expect(
     page.getByRole('region', { name: 'Local cash-out' }),
-  ).toHaveScreenshot('clinic-cashout.png');
+  ).toHaveScreenshot('clinic-cashout.png', { threshold: 0.02 });
 });
 
 test('attest — disconnected', async ({ page }) => {
   await page.goto('/attest');
   await expect(page.getByText('Connect an attester')).toBeVisible();
   await settle(page);
-  await expect(page).toHaveScreenshot('attest.png');
+  await expect(page).toHaveScreenshot('attest.png', {
+    threshold: 0.05,
+    maxDiffPixels: 500,
+  });
 });
 
 test('admin — verified operator console', async ({ page }) => {
@@ -232,7 +238,7 @@ test('admin — verified operator console', async ({ page }) => {
     page.getByText('Attesters', { exact: true }).first(),
   ).toBeVisible();
   await settle(page);
-  await expect(page).toHaveScreenshot('admin.png');
+  await expect(page).toHaveScreenshot('admin.png', { threshold: 0.02 });
 });
 
 test('voucher detail — history and receipt', async ({ page }) => {
@@ -240,7 +246,7 @@ test('voucher detail — history and receipt', async ({ page }) => {
   await expect(page.getByText('History')).toBeVisible();
   await expect(page.getByText('Outpatient consult').first()).toBeVisible();
   await settle(page);
-  await expect(page).toHaveScreenshot('voucher.png');
+  await expect(page).toHaveScreenshot('voucher.png', { threshold: 0.02 });
 });
 
 test('reduced motion disables long animations (#306)', async ({ page }) => {

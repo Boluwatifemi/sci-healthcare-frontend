@@ -157,6 +157,46 @@ body {
 }
 
 /*
+ * Layout density (#502).
+ *
+ * `comfortable` (the default) has no rules: it is the layout as designed.
+ * `compact` is set on <html> by `src/lib/density.ts` and the pre-paint
+ * `public/density-init.js`, and tightens lists and tables only — never type
+ * size, never forms. These rules are deliberately outside any cascade layer
+ * so they win over Tailwind's utilities whatever a component's own padding.
+ *
+ * - every table cell in the page body;
+ * - `.density-row`: one row of a list (a voucher card, a clinic card, a
+ *   divided list item's link);
+ * - `.density-list`: the container of such rows, whose gap or `space-y-*`
+ *   margin shrinks with them.
+ *
+ * Padding shrinks but `min-height` is untouched, so the 44px touch targets
+ * (`max-sm:min-h-11`) survive on phones.
+ */
+:root[data-density='compact'] main :is(th, td) {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+:root[data-density='compact'] main .density-row {
+  padding: 0.625rem 0.875rem;
+}
+
+:root[data-density='compact'] main .density-list {
+  gap: 0.5rem;
+}
+
+:root[data-density='compact'] main .density-list > :not(:last-child) {
+  margin-block-end: 0.5rem;
+}
+
+/* Grids space their rows with `gap`, not margins. */
+:root[data-density='compact'] main .density-list:is(.grid) > :not(:last-child) {
+  margin-block-end: 0;
+}
+
+/*
  * Respect reduced-motion preferences (#306).
  *
  * Motion triggers nausea and vestibular symptoms for sensitive users.

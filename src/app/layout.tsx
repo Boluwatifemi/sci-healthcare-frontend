@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { Analytics } from '@/components/Analytics';
 import { AnalyticsToggle } from '@/components/AnalyticsToggle';
+import { DensityToggle } from '@/components/DensityToggle';
 import { BootMarker } from '@/components/BootMarker';
 import { BuildVersion } from '@/components/BuildVersion';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -174,6 +175,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {/* Optional local-currency estimate beside USDC amounts
                       (#132); off by default. */}
                   <LocalCurrencySelect />
+                  {/* List and table spacing (#502), remembered per browser. */}
+                  <DensityToggle />
                   {/* Explicit analytics opt-out (#143); hidden when analytics
                       is not configured at build time. */}
                   <AnalyticsToggle />

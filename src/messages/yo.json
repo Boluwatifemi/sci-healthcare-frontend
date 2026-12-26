@@ -1067,5 +1067,75 @@
       "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
       "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
     }
+  },
+  "density": {
+    "label": "Ààyè nínú àtòjọ",
+    "comfortable": "Gbòòrò",
+    "compact": "Ṣókí",
+    "comfortableHint": "Gbòòrò: ààyè àṣà fún àtòjọ àti tábìlì.",
+    "compactHint": "Ṣókí: àtòjọ àti tábìlì tí ó súnmọ́ra, láti rí púpọ̀ sí i lẹ́ẹ̀kan."
+  },
+  "voucherCopy": {
+    "action": "Dà àlàyé kọ́pì",
+    "hint": "Dà nọ́mbà vóṣà, kílíníkì, iṣẹ́, iye owó àti ipò kọ́pì gẹ́gẹ́ bí ọ̀rọ̀, láti pín níbi tí ìjápọ̀ kò ti ṣí. Ìtọ́kasí aláìsàn kì í wà nínú rẹ̀ rárá.",
+    "copied": "Ti dà àlàyé vóṣà kọ́pì",
+    "failed": "Kò ṣeé ṣe láti dà àlàyé vóṣà kọ́pì",
+    "heading": "Vóṣà ìtọ́jú SCI Healthcare #{id}",
+    "clinicLine": "Kílíníkì: {value}",
+    "serviceLine": "Iṣẹ́: {value}",
+    "amountLine": "Iye owó: {value}",
+    "statusLine": "Ipò: {value}",
+    "serviceValue": "{label} (kóòdù {code})",
+    "serviceCodeOnly": "Kóòdù iṣẹ́ {code}",
+    "amountValue": "{amount} USDC",
+    "statuses": {
+      "Funded": "Ti dáwó lé",
+      "Claimed": "Ti gbà",
+      "Attested": "Ti jẹ́rìí",
+      "Settled": "Ti sanwó",
+      "Disputed": "Àríyànjiyàn",
+      "Refunded": "Ti dá owó padà"
+    }
+  },
+  "recentClinics": {
+    "title": "Tún dáwó lé",
+    "clear": "Pa rẹ́",
+    "fundAgain": "Tún dáwó lé {name}",
+    "note": "Àwọn kílíníkì tí o dáwó lé láìpẹ́ lórí ẹ̀rọ yìí. Àdírẹ́sì gbangba wọn nìkan ni a pa mọ́."
+  },
+  "checkIn": {
+    "title": "Gbígba aláìsàn wọlé",
+    "intro": "Wá vóṣà, jẹ́rìí aláìsàn, lẹ́yìn náà gbà á — láìfi kọ́bọ́ọ̀dù sílẹ̀.",
+    "keyStart": "bẹ̀rẹ̀",
+    "keyContinue": "tẹ̀síwájú",
+    "keyReset": "bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+    "steps": {
+      "code": "Wá vóṣà",
+      "patient": "Jẹ́rìí aláìsàn",
+      "claim": "Gbà á"
+    },
+    "stepStatus": "Ìgbésẹ̀ {step} nínú {total}: {label}",
+    "codeLabel": "Nọ́mbà vóṣà tàbí kóòdù pásì",
+    "codePlaceholder": "Yẹ̀wò pásì, tàbí tẹ 42 fún àpẹẹrẹ",
+    "codeHelp": "Ẹ̀rọ ìyẹ̀wò bákóòdù máa tẹ pásì fún ọ. Tẹ Enter láti wá vóṣà náà.",
+    "lookUp": "Wá vóṣà",
+    "lookingUp": "Ń wá…",
+    "invalidCode": "Èyí kì í ṣe nọ́mbà vóṣà tàbí kóòdù pásì. Tẹ nọ́mbà tó wà lórí pásì, tàbí yẹ̀wò QR rẹ̀.",
+    "notFound": "A kò rí vóṣà #{id}. Ṣàyẹ̀wò nọ́mbà tó wà lórí pásì.",
+    "problems": {
+      "wrongClinic": "Vóṣà #{id} wà fún kílíníkì mìíràn, nítorí náà tábìlì yìí kò lè gbà á.",
+      "alreadyClaimed": "A ti gba vóṣà #{id} tẹ́lẹ̀ (ipò: {status}).",
+      "notClaimable": "A kò lè gba vóṣà #{id} (ipò: {status}).",
+      "expired": "Vóṣà #{id} ti parí, a kò sì lè gbà á mọ́."
+    },
+    "voucherSummary": "Vóṣà #{id} · {service} · {amount} USDC",
+    "expires": "Yóò parí ní {date}",
+    "patientPrompt": "Ní kí aláìsàn, tàbí ẹni tó di kọ́kọ́rọ́ rẹ̀ mú, tẹ ìtọ́kasí àti kọ́kọ́rọ́ rẹ̀, lẹ́yìn náà kí ó tẹ Enter.",
+    "patientConfirmed": "A ti jẹ́rìí aláìsàn. Tẹ Enter láti gbà á.",
+    "claim": "Gba vóṣà #{id}",
+    "queued": "A ti fọwọ́sí vóṣà #{id}, a sì ti fi pamọ́ sórí ẹ̀rọ yìí. A ó fi ìbéèrè náà ránṣẹ́ nígbà tí ìsopọ̀ bá padà.",
+    "claimed": "A ti gba vóṣà #{id}.",
+    "startOver": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+    "lastCheckedIn": "A ti gba vóṣà #{id} wọlé. A ti ṣetán fún aláìsàn tó kàn."
   }
 }

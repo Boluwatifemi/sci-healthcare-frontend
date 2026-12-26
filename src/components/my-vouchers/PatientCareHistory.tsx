@@ -170,9 +170,10 @@ export function PatientCareHistory() {
       try {
         const { BrowserQRCodeReader } = await import('@zxing/browser');
         if (cancelled) return;
-        const devices = await BrowserQRCodeReader.listVideoInputDevices();
+        const devices = await navigator.mediaDevices?.enumerateDevices() ?? [];
         if (cancelled) return;
-        if (devices.length === 0) {
+        const cameras = devices.filter((device) => device.kind === 'videoinput');
+        if (cameras.length === 0) {
           throw new Error('No camera is available on this device.');
         }
 
@@ -257,13 +258,22 @@ export function PatientCareHistory() {
           }}
         />
         <Button variant="ghost" onClick={() => fileInputRef.current?.click()}>
-          Import patient file
+          Import backup
         </Button>
         <Button variant="ghost" onClick={() => setQrOpen(true)}>
-          Scan patient QR
+          Scan QR
         </Button>
         {identifier && secret && (
           <>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setBackupOpen(true);
+                setBackupAccepted(false);
+              }}
+            >
+              Back up key
+            </Button>
             <Button variant="ghost" onClick={downloadPatientBackup}>
               Export patient file
             </Button>
@@ -299,6 +309,24 @@ export function PatientCareHistory() {
             <div className="text-xs text-[var(--color-ink-soft)]">Generating QR code…</div>
           )}
           {backupError && <Alert>{backupError}</Alert>}
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={backupAccepted}
+              onChange={(event) => setBackupAccepted(event.target.checked)}
+              className="mt-1"
+            />
+            <span>I understand that this secret allows someone to view this patient&apos;s care history.</span>
+          </label>
+          {backupAccepted && (
+            <Button
+              variant="ghost"
+              disabled={!identifier || !secret}
+              onClick={() => void renderPatientQr()}
+            >
+              Show QR code
+            </Button>
+          )}
           {backupQr && (
             <div className="flex justify-center">
               <Image

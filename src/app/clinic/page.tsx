@@ -15,6 +15,7 @@ import {
   ClinicCapacitySection,
   ClinicDailySummarySection,
   ClinicDocumentsSection,
+  ClinicCheckIn,
   ClinicEarningsSection,
   ClinicScanControl,
   ClinicPriceScheduleSection,
@@ -43,7 +44,7 @@ export default function ClinicDeskPage() {
   }
 
   return (
-    <div className="clinic-desk-page space-y-8">
+    <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">{d.t('clinic.title')}</h1>
@@ -113,6 +114,10 @@ export default function ClinicDeskPage() {
 
       {tab === 'desk' && (
         <>
+      {/* Keyboard-first check-in (#505): code -> patient -> claim. Only an
+          active clinic can claim, so only it is offered the flow. */}
+      {d.standing === 'Active' && <ClinicCheckIn onDone={d.refreshAll} />}
+
       {d.standing !== null && (d.standing === 'Unregistered' || d.provider !== null) && (
         <ClinicChecklist
           status={d.standing}

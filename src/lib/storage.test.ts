@@ -115,6 +115,11 @@ describe('Storage Registry', () => {
           return;
         }
 
+        // Same for the pre-paint density script (#502), served as public/density-init.js
+        if (file.endsWith('/lib/density.ts') && line.includes('DENSITY_INIT_SCRIPT')) {
+          return;
+        }
+
         // Exempt privacy page text where localStorage is mentioned in documentation
         if (file.endsWith('/app/privacy/page.tsx')) {
           return;

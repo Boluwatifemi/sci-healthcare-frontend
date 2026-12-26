@@ -1068,5 +1068,75 @@
     "confirm": "Effacer les raccourcis",
     "cleared": "Raccourcis effacés.",
     "clearFailed": "Ce navigateur n'a pas pu effacer les raccourcis. Le stockage est-il bloqué ?"
+  },
+  "density": {
+    "label": "Densité des listes",
+    "comfortable": "Confortable",
+    "compact": "Compacte",
+    "comfortableHint": "Confortable : l'espacement standard des listes et des tableaux.",
+    "compactHint": "Compacte : listes et tableaux resserrés, pour en voir davantage d'un coup."
+  },
+  "voucherCopy": {
+    "action": "Copier les détails",
+    "hint": "Copier le numéro du bon, la clinique, le service, le montant et le statut sous forme de texte, pour le partager là où un lien ne s'ouvre pas. La référence du patient n'est jamais incluse.",
+    "copied": "Détails du bon copiés",
+    "failed": "Impossible de copier les détails du bon",
+    "heading": "Bon de soins SCI Healthcare n° {id}",
+    "clinicLine": "Clinique : {value}",
+    "serviceLine": "Service : {value}",
+    "amountLine": "Montant : {value}",
+    "statusLine": "Statut : {value}",
+    "serviceValue": "{label} (code {code})",
+    "serviceCodeOnly": "Code de service {code}",
+    "amountValue": "{amount} USDC",
+    "statuses": {
+      "Funded": "Financé",
+      "Claimed": "Réclamé",
+      "Attested": "Attesté",
+      "Settled": "Réglé",
+      "Disputed": "Contesté",
+      "Refunded": "Remboursé"
+    }
+  },
+  "recentClinics": {
+    "title": "Financer à nouveau",
+    "clear": "Effacer",
+    "fundAgain": "Financer à nouveau {name}",
+    "note": "Les cliniques que vous avez financées récemment sur cet appareil. Seule leur adresse publique est conservée."
+  },
+  "checkIn": {
+    "title": "Accueil du patient",
+    "intro": "Trouvez le bon, confirmez le patient, puis réclamez — sans quitter le clavier.",
+    "keyStart": "accueillir",
+    "keyContinue": "continuer",
+    "keyReset": "recommencer",
+    "steps": {
+      "code": "Trouver le bon",
+      "patient": "Confirmer le patient",
+      "claim": "Réclamer"
+    },
+    "stepStatus": "Étape {step} sur {total} : {label}",
+    "codeLabel": "Numéro du bon ou code du pass",
+    "codePlaceholder": "Scannez le pass ou saisissez p. ex. 42",
+    "codeHelp": "Un lecteur de codes-barres saisit le pass pour vous. Appuyez sur Entrée pour rechercher le bon.",
+    "lookUp": "Trouver le bon",
+    "lookingUp": "Recherche…",
+    "invalidCode": "Ce n'est ni un numéro de bon ni un code de pass. Saisissez le numéro inscrit sur le pass ou scannez son code QR.",
+    "notFound": "Aucun bon n° {id} trouvé. Vérifiez le numéro sur le pass.",
+    "problems": {
+      "wrongClinic": "Le bon n° {id} a été financé pour une autre clinique : ce poste ne peut pas le réclamer.",
+      "alreadyClaimed": "Le bon n° {id} a déjà été réclamé (statut : {status}).",
+      "notClaimable": "Le bon n° {id} ne peut pas être réclamé (statut : {status}).",
+      "expired": "Le bon n° {id} a expiré et ne peut plus être réclamé."
+    },
+    "voucherSummary": "Bon n° {id} · {service} · {amount} USDC",
+    "expires": "Expire le {date}",
+    "patientPrompt": "Demandez au patient, ou à la personne qui détient sa clé, de saisir sa référence et sa clé, puis d'appuyer sur Entrée.",
+    "patientConfirmed": "Patient confirmé. Appuyez sur Entrée pour réclamer.",
+    "claim": "Réclamer le bon n° {id}",
+    "queued": "Le bon n° {id} est signé et enregistré sur cet appareil. La réclamation sera envoyée au retour de la connexion.",
+    "claimed": "Bon n° {id} réclamé.",
+    "startOver": "Recommencer",
+    "lastCheckedIn": "Bon n° {id} enregistré. Prêt pour le patient suivant."
   }
 }

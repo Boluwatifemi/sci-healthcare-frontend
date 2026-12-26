@@ -11,6 +11,8 @@ export const STORAGE_KEYS = {
   LOCALE: 'sci-locale',
   TESTNET_ACK: 'sci:testnet-notice-dismissed',
   LOW_BANDWIDTH: 'sci-low-bandwidth',
+  DENSITY: 'sci-density',
+  RECENT_FUNDED_CLINICS: 'sci-recent-funded-clinics',
   RECENT_VOUCHERS: 'sci-recent-voucher-ids',
   TOUR_DISMISSED: 'sci:demo-tour-done',
   PASSKEY_ID: 'sci:passkey:id',
@@ -107,6 +109,19 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
   {
     key: STORAGE_KEYS.LOCALE,
     purpose: 'Selected user interface language code (e.g. en, fr, sw).',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.DENSITY,
+    purpose: 'Compact or comfortable spacing for lists and tables.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.RECENT_FUNDED_CLINICS,
+    purpose:
+      'Public addresses of the clinics this browser most recently funded, offered as quick picks.',
     duration: 'Persistent',
     sensitive: false,
   },
@@ -284,7 +299,7 @@ function getStorage(): Storage | null {
  * Reads a value from browser local storage by typed key.
  * Returns null if storage is unavailable or access is restricted.
  */
-export function getStorageItem(key: StorageKey): string | null {
+export function getStorageItem(key: string): string | null {
   const storage = getStorage();
   if (!storage) return null;
   try {
@@ -297,7 +312,7 @@ export function getStorageItem(key: StorageKey): string | null {
 /**
  * Writes a value to browser local storage. Fails silently if storage is blocked.
  */
-export function setStorageItem(key: StorageKey, value: string): boolean {
+export function setStorageItem(key: string, value: string): boolean {
   const storage = getStorage();
   if (!storage) return false;
   try {
@@ -311,7 +326,7 @@ export function setStorageItem(key: StorageKey, value: string): boolean {
 /**
  * Removes a key from browser local storage.
  */
-export function removeStorageItem(key: StorageKey): boolean {
+export function removeStorageItem(key: string): boolean {
   const storage = getStorage();
   if (!storage) return false;
   try {

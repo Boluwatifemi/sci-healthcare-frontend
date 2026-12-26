@@ -233,7 +233,7 @@ export function ClinicVoucherQueueSection({
         </Empty>
       )}
 
-      <div className="space-y-3">
+      <div className="density-list space-y-3">
         {visibleVouchers.map((v) => (
           <VoucherRow
             key={v.id}

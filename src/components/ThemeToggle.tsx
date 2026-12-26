@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { setTheme, useTheme } from '@/lib/theme';
 
 /**
@@ -12,6 +13,9 @@ import { setTheme, useTheme } from '@/lib/theme';
 export function ThemeToggle() {
   const theme = useTheme();
   const dark = theme === 'dark';
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
     <button
