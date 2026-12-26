@@ -27,6 +27,7 @@ const ROUTES = [
   '/faq',
   '/how-it-works',
   '/my',
+  '/recurring',
   '/my/transactions',
   '/my/print',
   '/admin',

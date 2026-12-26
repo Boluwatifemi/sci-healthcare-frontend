@@ -41,6 +41,7 @@ export const STORAGE_KEYS = {
   CLINIC_DOCUMENTS: 'sci:clinic-documents',
   BENEFICIARY_FEEDBACK: 'sci:beneficiary-feedback',
   PROTOCOL_PARAMETERS: 'sci:protocol-parameters',
+  RECURRING_PLANS: 'sci:recurring-plans',
   APPOINTMENTS: 'sci-healthcare:appointment-prototype:v1',
 } as const;
 
@@ -242,6 +243,12 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
   {
     key: STORAGE_KEYS.PROTOCOL_PARAMETERS,
     purpose: 'Locally saved protocol parameter drafts for admin review.',
+    duration: 'Persistent',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.RECURRING_PLANS,
+    purpose: 'Funder recurring voucher funding plans with amount, interval, clinic, services and opaque patient reference.',
     duration: 'Persistent',
     sensitive: false,
   },

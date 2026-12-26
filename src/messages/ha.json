@@ -61,7 +61,8 @@
         "admin": "Administration",
         "help": "Gyara matsalolin walat da ma'amaloli",
         "inbox": "Abin da ke bukatar kulawarka",
-        "import": "Biya takardun shaida daga fayil na CSV ko JSON"
+        "import": "Biya takardun shaida daga fayil na CSV ko JSON",
+        "recurring": "Set up repeat voucher funding"
       }
     },
     "demoTour": {
@@ -214,7 +215,8 @@
     "reloadToUpdate": "Reload to update",
     "mockModeBadge": "Mock Data",
     "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated.",
-    "howToFix": "Yadda za a gyara wannan"
+    "howToFix": "Yadda za a gyara wannan",
+    "error": "An sami kuskure."
   },
   "social": {
     "footer": "SCI Healthcare — care vouchers on Stellar",
@@ -248,7 +250,10 @@
     "help": "Taimako",
     "inbox": "Abubuwan da ke jira",
     "import": "Biya daga jeri",
-    "inboxAllRoles": "Duba duk abin da ke jiran wannan walat."
+    "inboxAllRoles": "Duba duk abin da ke jiran wannan walat.",
+    "clinic": "Ofishin asibiti",
+    "vouchers": "Takardun shaida",
+    "recurring": "Recurring"
   },
   "language": {
     "en": "English",
@@ -562,7 +567,17 @@
     "priceNoticeError": "Choose a time at least 24 hours from now.",
     "requirePresence": "Require a code at the clinic",
     "requirePresenceNote": "The patient brings a code in their voucher pass. The clinic cannot claim without it. The code stays in this browser and never reaches the API.",
-    "requirePresenceReview": "Presence code required"
+    "requirePresenceReview": "Presence code required",
+    "desk": "Ofishin asibiti",
+    "addService": "Add service",
+    "monthlyBreakdown": "Monthly breakdown",
+    "monthlyBreakdownNote": "Settled earnings grouped by the month each voucher was funded (UTC).",
+    "month": "Month",
+    "noMonthlyEarnings": "No settled earnings yet.",
+    "registerButton": "Register clinic",
+    "settleAllFailed": "Some vouchers could not be settled. Try again.",
+    "settledCountSuccess": "{count} voucher(s) settled.",
+    "settledPartial": "{settled} settled, {failed} failed."
   },
   "admin": {
     "split": {
@@ -664,7 +679,8 @@
       "moving": "Moving…",
       "option": "{clinic} · {price}",
       "success": "Voucher moved to {clinic}.",
-      "title": "Move voucher #{id}"
+      "title": "Move voucher #{id}",
+      "error": "Could not move the voucher: {message}"
     },
     "staffNote": "Staff note",
     "staffNoteAdd": "Add note",
@@ -672,7 +688,8 @@
     "staffNoteEdit": "Edit note",
     "staffNoteNote": "Kept on this device only. Not shared or backed up.",
     "staffNotePlaceholder": "Patient called, coming Tuesday",
-    "staffNoteSave": "Save note"
+    "staffNoteSave": "Save note",
+    "title": "Takardar shaida #{id}"
   },
   "sponsor": {
     "title": "Matching sponsors",
@@ -902,5 +919,9 @@
     "title": "Waiting to submit",
     "validUntil": "Valid until {time}",
     "voucher": "Voucher #{id}"
+  },
+  "home": {
+    "verifiedClinics": "Verified clinics",
+    "noClinics": "No clinics registered yet."
   }
 }

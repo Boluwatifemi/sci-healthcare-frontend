@@ -84,7 +84,8 @@
         "admin": "Administration",
         "help": "Fix wallet and transaction problems",
         "inbox": "What needs your attention",
-        "import": "Fund vouchers from a CSV or JSON file"
+        "import": "Fund vouchers from a CSV or JSON file",
+        "recurring": "Set up repeat voucher funding"
       }
     },
     "demoTour": {
@@ -280,7 +281,8 @@
     "help": "Help",
     "inbox": "Inbox",
     "import": "Fund from a list",
-    "inboxAllRoles": "See everything waiting on this wallet."
+    "inboxAllRoles": "See everything waiting on this wallet.",
+    "recurring": "Recurring"
   },
   "language": {
     "en": "English",
@@ -621,7 +623,16 @@
       "desk": "Desk",
       "analytics": "Analytics",
       "documents": "Documents"
-    }
+    },
+    "addService": "Add service",
+    "monthlyBreakdown": "Monthly breakdown",
+    "monthlyBreakdownNote": "Settled earnings grouped by the month each voucher was funded (UTC).",
+    "month": "Month",
+    "noMonthlyEarnings": "No settled earnings yet.",
+    "registerButton": "Register clinic",
+    "settleAllFailed": "Some vouchers could not be settled. Try again.",
+    "settledCountSuccess": "{count} voucher(s) settled.",
+    "settledPartial": "{settled} settled, {failed} failed."
   },
   "admin": {
     "split": {
@@ -723,7 +734,8 @@
       "moving": "Moving…",
       "option": "{clinic} · {price}",
       "success": "Voucher moved to {clinic}.",
-      "title": "Move voucher #{id}"
+      "title": "Move voucher #{id}",
+      "error": "Could not move the voucher: {message}"
     },
     "staffNote": "Staff note",
     "staffNoteAdd": "Add note",
@@ -1132,5 +1144,9 @@
     "claimed": "Voucher #{id} claimed.",
     "startOver": "Start over",
     "lastCheckedIn": "Voucher #{id} checked in. Ready for the next patient."
+  },
+  "home": {
+    "verifiedClinics": "Verified clinics",
+    "noClinics": "No clinics registered yet."
   }
 }

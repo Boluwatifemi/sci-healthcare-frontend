@@ -84,7 +84,8 @@
         "admin": "Administration",
         "help": "Résoudre les problèmes de portefeuille et de transaction",
         "inbox": "Ce qui demande votre attention",
-        "import": "Financer des bons depuis un fichier CSV ou JSON"
+        "import": "Financer des bons depuis un fichier CSV ou JSON",
+        "recurring": "Configurer un financement récurrent des bons"
       }
     },
     "demoTour": {
@@ -280,7 +281,8 @@
     "help": "Aide",
     "inbox": "À traiter",
     "import": "Financer depuis une liste",
-    "inboxAllRoles": "Voir tout ce qui attend ce portefeuille."
+    "inboxAllRoles": "Voir tout ce qui attend ce portefeuille.",
+    "recurring": "Financement récurrent"
   },
   "language": {
     "en": "English",
@@ -627,7 +629,16 @@
       "desk": "Desk",
       "analytics": "Analytics",
       "documents": "Documents"
-    }
+    },
+    "addService": "Add service",
+    "monthlyBreakdown": "Monthly breakdown",
+    "monthlyBreakdownNote": "Settled earnings grouped by the month each voucher was funded (UTC).",
+    "month": "Month",
+    "noMonthlyEarnings": "No settled earnings yet.",
+    "registerButton": "Register clinic",
+    "settleAllFailed": "Some vouchers could not be settled. Try again.",
+    "settledCountSuccess": "{count} voucher(s) settled.",
+    "settledPartial": "{settled} settled, {failed} failed."
   },
   "sponsor": {
     "title": "Mécènes de contrepartie",
@@ -810,7 +821,8 @@
       "moving": "Déplacement…",
       "option": "{clinic} · {price}",
       "success": "Bon déplacé vers {clinic}.",
-      "title": "Déplacer le bon #{id}"
+      "title": "Déplacer le bon #{id}",
+      "error": "Could not move the voucher: {message}"
     },
     "staffNote": "Note du personnel",
     "staffNoteAdd": "Ajouter une note",
@@ -1138,5 +1150,9 @@
     "claimed": "Bon n° {id} réclamé.",
     "startOver": "Recommencer",
     "lastCheckedIn": "Bon n° {id} enregistré. Prêt pour le patient suivant."
+  },
+  "home": {
+    "verifiedClinics": "Verified clinics",
+    "noClinics": "No clinics registered yet."
   }
 }

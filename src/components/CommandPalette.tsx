@@ -76,6 +76,12 @@ const PAGES: PageCommand[] = [
     href: '/my',
   },
   {
+    id: 'recurring',
+    labelKey: 'nav.recurring',
+    descriptionKey: 'components.commandPalette.pages.recurring',
+    href: '/recurring',
+  },
+  {
     id: 'clinic-desk',
     labelKey: 'nav.clinicDesk',
     descriptionKey: 'components.commandPalette.pages.clinicDesk',

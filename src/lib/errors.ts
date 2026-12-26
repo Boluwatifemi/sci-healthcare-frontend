@@ -424,6 +424,22 @@ const HORIZON_TX_ERRORS: Record<string, string> = {
   op_malformed: 'The request was built incorrectly. Press Add USDC again.',
 };
 
+/** Fill any untranslated contract error codes from English. */
+for (const [i18n, table] of [
+  [VOUCHER_ERRORS_I18N, VOUCHER_ERRORS],
+  [REGISTRY_ERRORS_I18N, REGISTRY_ERRORS],
+  [SPONSOR_ERRORS_I18N, SPONSOR_ERRORS],
+  [FAUCET_ERRORS_I18N, FAUCET_ERRORS],
+] as const) {
+  for (const localeMessages of Object.values(i18n)) {
+    for (const [code, message] of Object.entries(table)) {
+      if (!(Number(code) in localeMessages)) {
+        localeMessages[Number(code)] = message;
+      }
+    }
+  }
+}
+
 /**
  * Plain language for Horizon's `extras.result_codes` (`tx` plus one code
  * per operation). Unknown codes are shown verbatim rather than swallowed:

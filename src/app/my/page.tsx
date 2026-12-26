@@ -834,6 +834,12 @@ export default function MyPage() {
             >
               Transaction history
             </Link>
+            <Link
+              href="/recurring"
+              className="inline-flex items-center rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition hover:bg-[var(--color-canvas)]"
+            >
+              Recurring funding
+            </Link>
             {/* Bulk funding from a recipients file (#494). */}
             <Link
               href="/my/import"

@@ -55,6 +55,16 @@ test('my vouchers — disconnected', async ({ page }) => {
   await expect(page).toHaveScreenshot('my.png', { threshold: 0.02 });
 });
 
+test('recurring funding — setup flow', async ({ page }) => {
+  await page.goto('/recurring');
+  await expect(
+    page.getByRole('heading', { name: 'Recurring funding' }),
+  ).toBeVisible();
+  await expect(page.getByText('No recurring plans yet')).toBeVisible();
+  await settle(page);
+  await expect(page).toHaveScreenshot('recurring.png');
+});
+
 test('my vouchers — selected refundable vouchers', async ({ page }) => {
   await page.addInitScript(
     `window.__SCI_MOCK_WALLET__ = { address: '${FUNDER}' };

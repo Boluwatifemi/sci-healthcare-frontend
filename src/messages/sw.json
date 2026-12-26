@@ -84,7 +84,8 @@
         "admin": "Utawala",
         "help": "Tatua matatizo ya pochi na miamala",
         "inbox": "Mambo yanayohitaji umakini wako",
-        "import": "Fadhili vocha kutoka faili ya CSV au JSON"
+        "import": "Fadhili vocha kutoka faili ya CSV au JSON",
+        "recurring": "Weka ufadhili wa vocha unaorudiwa"
       }
     },
     "demoTour": {
@@ -280,7 +281,8 @@
     "help": "Msaada",
     "inbox": "Yanayosubiri",
     "import": "Fadhili kutoka orodha",
-    "inboxAllRoles": "Ona kila kitu kinachosubiri pochi hii."
+    "inboxAllRoles": "Ona kila kitu kinachosubiri pochi hii.",
+    "recurring": "Ufadhili wa mara kwa mara"
   },
   "language": {
     "en": "English",
@@ -624,7 +626,16 @@
       "desk": "Desk",
       "analytics": "Analytics",
       "documents": "Documents"
-    }
+    },
+    "addService": "Add service",
+    "monthlyBreakdown": "Monthly breakdown",
+    "monthlyBreakdownNote": "Settled earnings grouped by the month each voucher was funded (UTC).",
+    "month": "Month",
+    "noMonthlyEarnings": "No settled earnings yet.",
+    "registerButton": "Register clinic",
+    "settleAllFailed": "Some vouchers could not be settled. Try again.",
+    "settledCountSuccess": "{count} voucher(s) settled.",
+    "settledPartial": "{settled} settled, {failed} failed."
   },
   "sponsor": {
     "title": "Wadhamini wa ulinganishaji",
@@ -807,7 +818,8 @@
       "moving": "Inahamisha…",
       "option": "{clinic} · {price}",
       "success": "Vocha imehamishwa kwenda {clinic}.",
-      "title": "Hamisha vocha #{id}"
+      "title": "Hamisha vocha #{id}",
+      "error": "Could not move the voucher: {message}"
     },
     "staffNote": "Kumbukumbu ya wafanyakazi",
     "staffNoteAdd": "Ongeza kumbukumbu",
@@ -1135,5 +1147,9 @@
     "claimed": "Vocha #{id} imedaiwa.",
     "startOver": "Anza upya",
     "lastCheckedIn": "Vocha #{id} imepokelewa. Tayari kwa mgonjwa anayefuata."
+  },
+  "home": {
+    "verifiedClinics": "Verified clinics",
+    "noClinics": "No clinics registered yet."
   }
 }

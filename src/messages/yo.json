@@ -75,7 +75,8 @@
     "help": "Ìrànlọ́wọ́",
     "inbox": "Ohun tó ń dúró",
     "import": "Sanwó láti inú àkójọ",
-    "inboxAllRoles": "Wo gbogbo ohun tí ó ń dúró de àpò owó yìí."
+    "inboxAllRoles": "Wo gbogbo ohun tí ó ń dúró de àpò owó yìí.",
+    "recurring": "Ìfúnni lọ́wọ́lọ́wọ́"
   },
   "footer": {
     "testnetDisclaimer": "Ìgbékalẹ̀ Testnet. Kò sí owó gidi, àti pé kò sí ìsọfúnni ìlera aláìsàn tí a tọ́jú lórí ẹ̀wọ̀n — àwọn vóṣà ń tọ́ka sí ẹ̀ka iṣẹ́ àti ìtọ́kasí olùjẹ́rè tí kò fi orúkọ hàn nìkan.",
@@ -404,7 +405,16 @@
       "desk": "Desk",
       "analytics": "Analytics",
       "documents": "Documents"
-    }
+    },
+    "addService": "Add service",
+    "monthlyBreakdown": "Monthly breakdown",
+    "monthlyBreakdownNote": "Settled earnings grouped by the month each voucher was funded (UTC).",
+    "month": "Month",
+    "noMonthlyEarnings": "No settled earnings yet.",
+    "registerButton": "Register clinic",
+    "settleAllFailed": "Some vouchers could not be settled. Try again.",
+    "settledCountSuccess": "{count} voucher(s) settled.",
+    "settledPartial": "{settled} settled, {failed} failed."
   },
   "scanner": {
     "title": "Yẹ̀wò QR vóṣà aláìsàn",
@@ -609,7 +619,8 @@
         "admin": "Ìṣàkóso",
         "help": "Yanjú ìṣòro àpò owó àti ìdúnàádúrà",
         "inbox": "Ohun tó nílò àkíyèsí rẹ",
-        "import": "Sanwó fún àwọn bọ́ńbù láti inú fáìlì CSV tàbí JSON"
+        "import": "Sanwó fún àwọn bọ́ńbù láti inú fáìlì CSV tàbí JSON",
+        "recurring": "Ṣètò ìfúnni vóṣà tí ń tún ṣe"
       }
     },
     "demoTour": {
