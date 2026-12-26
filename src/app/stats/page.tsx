@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 
 import { formatCount, formatUsdc } from '@/lib/amounts';
 import { buildBarLayout, summarizeActivitySeries } from '@/lib/chart';
@@ -160,18 +160,19 @@ function ActivityChart({
   );
 }
 
+const noopSubscribe = () => () => {};
+
 export default function StatsPage() {
   const { t, locale } = useLocaleContext();
-  const [hydrated, setHydrated] = useState(false);
+  // Matches the hydration gate in diagnostics/page.tsx and
+  // LocalCurrencySelect: the server renders the button disabled and the
+  // first client render agrees, without a setState inside an effect.
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [days, setDays] = useState<TimeRange>(30);
   const [showTables, setShowTables] = useState<boolean>(false);
   const [revealLowBandwidthCharts, setRevealLowBandwidthCharts] = useState<boolean>(false);
   const lowBandwidth = useLowBandwidth();
   const chartsHiddenByLowBandwidth = lowBandwidth && !revealLowBandwidthCharts;
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
 
   const { stats } = useStats();
   const { dailyStats, isLoading: dailyLoading } = useDailyStats(days);
