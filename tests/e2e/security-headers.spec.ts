@@ -1,11 +1,17 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { blockAnalytics } from '../analytics-guard';
-import { CLAIMED_VOUCHER, CLINIC, FUNDER, PROVIDER } from './fixtures';
+import {
+  CLAIMED_VOUCHER,
+  CLINIC,
+  FUNDER,
+  LOCATED_CLINIC,
+  PROVIDER,
+} from './fixtures';
 import { mockBackend, useMockWallet } from './helpers';
 
 /**
- * Security headers (#73).
+ * Security headers (#73, #508).
  *
  * Two things are checked here, and they are different questions:
  *
@@ -56,6 +62,10 @@ test.beforeEach(async ({ page }) => {
     route.abort(),
   );
   await page.route('https://evil.example/**', (route) => route.abort());
+  // Wallet icons in the kit's picker.
+  await page.route(/creit\.tech|onekey-asset\.com|scopuly\.com/, (route) =>
+    route.abort(),
+  );
 });
 
 test('the policy names only the origins the app needs', async ({ page }) => {
@@ -101,6 +111,22 @@ test('the policy names only the origins the app needs', async ({ page }) => {
   expect(csp).toContain("form-action 'self'");
   expect(csp).not.toMatch(/(?:^|[;\s])\*(?=[;\s]|$)/);
 
+  // Nothing inline runs without this response's nonce (#508), and every
+  // script in the document carries it.
+  expect(csp).not.toContain('unsafe-');
+  const nonce = /script-src [^;]*'nonce-([^']+)'/.exec(csp ?? '')?.[1];
+  expect(nonce).toBeTruthy();
+  const html = (await response?.text()) ?? '';
+  const inline = [...html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>/g)];
+  expect(inline.length).toBeGreaterThan(0);
+  for (const [, attributes] of inline) {
+    expect(attributes).toContain(`nonce="${nonce}"`);
+  }
+
+  // Violations are collected by the app itself.
+  expect(csp).toContain('report-uri /api/csp-report');
+  expect(headers['reporting-endpoints']).toBe('csp="/api/csp-report"');
+
   // Companion headers.
   expect(headers['x-frame-options']).toBe('DENY');
   expect(headers['x-content-type-options']).toBe('nosniff');
@@ -133,6 +159,7 @@ test('normal use on every route reports no violations', async ({ page }) => {
     '/how-it-works',
     '/faq',
     '/privacy',
+    '/settings',
   ];
 
   for (const route of routes) {
@@ -140,6 +167,84 @@ test('normal use on every route reports no violations', async ({ page }) => {
     await page.waitForLoadState('networkidle');
     expect(await violations(page), `violations on ${route}`).toEqual([]);
   }
+});
+
+test('the map, the wallet picker and the voucher image report no violations', async ({
+  page,
+}) => {
+  // Third-party code that writes markup and styles of its own: the parts an
+  // enforced policy would break first (#508).
+  await mockBackend(page, {
+    providers: [LOCATED_CLINIC],
+    voucherById: { 7: CLAIMED_VOUCHER('7') },
+  });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Map' }).click();
+  await expect(page.locator('.leaflet-control-zoom')).toBeVisible();
+  await page.locator('path.leaflet-interactive').first().click({ force: true });
+  await expect(page.locator('.leaflet-popup')).toContainText('View clinic');
+  expect(await violations(page), 'violations on the map').toEqual([]);
+
+  // The kit injects its own stylesheet; without the nonce it loses every rule.
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Connect wallet' }).first().click();
+  const allWallets = page.getByRole('button', { name: /all wallets/i });
+  const picker = page.locator('.stellar-wallets-kit').first();
+  await expect(allWallets.or(picker).first()).toBeVisible();
+  if (await allWallets.isVisible()) await allWallets.click();
+  await expect(picker).toBeVisible();
+  expect(
+    await page
+      .locator('style[data-library]')
+      .evaluate((style: HTMLStyleElement) => style.sheet?.cssRules.length ?? 0),
+  ).toBeGreaterThan(0);
+  expect(await violations(page), 'violations in the picker').toEqual([]);
+
+  await page.goto('/vouchers/7');
+  await page.getByRole('button', { name: 'Image', exact: true }).click();
+  await expect(page.getByAltText(/Image of voucher #7/)).toBeVisible();
+  expect(await violations(page), 'violations on the image').toEqual([]);
+});
+
+test('a fresh nonce is issued for every page load', async ({ request }) => {
+  const nonces = await Promise.all(
+    [1, 2].map(async () => {
+      const headers = (await request.get('/')).headers();
+      const csp =
+        headers['content-security-policy-report-only'] ??
+        headers['content-security-policy'];
+      return /'nonce-([^']+)'/.exec(csp ?? '')?.[1];
+    }),
+  );
+  expect(nonces[0]).toBeTruthy();
+  expect(nonces[0]).not.toBe(nonces[1]);
+});
+
+test('an inline script without the nonce is reported', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    const button = document.createElement('button');
+    button.setAttribute('onclick', 'void 0');
+    button.click();
+  });
+  await expect
+    .poll(async () => (await violations(page)).map((v) => v.effectiveDirective))
+    .toContain('script-src-attr');
+});
+
+test('the report endpoint accepts violations', async ({ request }) => {
+  const response = await request.post('/api/csp-report', {
+    headers: { 'content-type': 'application/csp-report' },
+    data: JSON.stringify({
+      'csp-report': {
+        'document-uri': 'https://app.test/my',
+        'violated-directive': 'img-src',
+        'blocked-uri': 'https://evil.example/a.png',
+      },
+    }),
+  });
+  expect(response.status()).toBe(204);
 });
 
 test('an injected third-party script is refused', async ({ page }) => {

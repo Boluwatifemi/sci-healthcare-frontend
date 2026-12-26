@@ -15,7 +15,7 @@ import { Alert, Empty, Button } from '@/components/ui';
 import { GlossaryTerm } from '@/components/GlossaryTerm';
 import { useNow } from '@/lib/hooks';
 import { useLocaleContext } from '@/i18n/LocaleContext';
-import { VoucherAdvancedFilters } from '@/components/my-vouchers';
+import { VoucherAdvancedFilters } from '@/components/my-vouchers/VoucherAdvancedFilters';
 import { filterVouchers, serviceOptions } from '@/lib/voucher-filters';
 
 /** The next UTC midnight, which is when the contract's daily counter resets. */
@@ -308,7 +308,7 @@ export default function AttestPage() {
           in the dialog.
         </p>
       )}
-      <div className="space-y-3">
+      <div className="density-list space-y-3">
         {claimed.map((v) => (
           <div
             key={v.id}

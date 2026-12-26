@@ -1,4 +1,12 @@
-import type { CountryStats, CsvVouchersParams, DailyStats, DueVouchersParams, GovernanceResponse, HealthStatus, ListProvidersParams, ListReceiptsParams, ListVouchersParams, Provider, ProviderHistory, ProviderLocation, ProvidersResponse, Receipt, ReceiptsResponse, ReadyStatus, ServiceCatalogueItem, ServicePriceChangeHistory, ServicesResponse, Stats, VersionInfo, Voucher, VoucherDetail, VouchersResponse } from './types.js';
+import type { Attester, AttestersResponse, CountryStats, CsvVouchersParams, DailyStats, DueVouchersParams, GovernanceResponse, HealthStatus, ListAttestersParams, ListProvidersParams, ListReceiptsParams, ListVouchersParams, Provider, ProviderHistory, ProviderLocation, ProviderStats, ProvidersResponse, Receipt, ReceiptsResponse, ReadyStatus, ServiceCatalogueItem, ServicePriceChangeHistory, ServicesResponse, Stats, VersionInfo, Voucher, VoucherDetail, VoucherEvent, VouchersResponse } from './types.js';
+/**
+ * Normalises the payload of `GET /vouchers/:id/events` into a plain list.
+ *
+ * The endpoint accepts both a bare array and an envelope carrying `events`;
+ * anything else becomes an empty list so the caller can show a timeline
+ * without links instead of an error.
+ */
+export declare function parseVoucherEvents(body: unknown): VoucherEvent[];
 export declare class ApiError extends Error {
     readonly status: number;
     readonly error: string;
@@ -28,6 +36,7 @@ export declare class Client {
     dailyStats(days?: number): Promise<DailyStats>;
     providers(params?: ListProvidersParams): Promise<ProvidersResponse>;
     provider(address: string): Promise<Provider>;
+    providerStats(address: string): Promise<ProviderStats>;
     providerHistory(address: string): Promise<ProviderHistory>;
     providerServiceHistory(address: string, code: number): Promise<ServicePriceChangeHistory>;
     countries(): Promise<{
@@ -37,12 +46,15 @@ export declare class Client {
     service(code: number): Promise<ServiceCatalogueItem>;
     vouchers(params?: ListVouchersParams): Promise<VouchersResponse>;
     voucher(id: string): Promise<VoucherDetail>;
+    voucherEvents(id: string): Promise<unknown>;
     vouchersDue(params: DueVouchersParams): Promise<{
         vouchers: Voucher[];
     }>;
     vouchersCsv(params?: CsvVouchersParams): Promise<string>;
     receipts(params: ListReceiptsParams): Promise<ReceiptsResponse>;
     receipt(voucherId: string): Promise<Receipt>;
+    attesters(params?: ListAttestersParams): Promise<AttestersResponse>;
+    attester(address: string): Promise<Attester>;
     governance(): Promise<GovernanceResponse>;
     rawGet<T>(path: string, params?: Record<string, unknown>): Promise<T>;
 }

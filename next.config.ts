@@ -7,7 +7,10 @@ import bundleAnalyzer from '@next/bundle-analyzer';
 import { parseSep24Anchors } from './src/lib/sep24-config';
 import { buildCommit } from './src/lib/build-info';
 
-import { contentSecurityPolicy, contentSecurityPolicyHeaderName } from './src/lib/csp';
+import {
+  contentSecurityPolicy,
+  contentSecurityPolicyHeaderName,
+} from './src/lib/csp';
 
 // ANALYZE=true opens the interactive treemap; ANALYZE=json writes the numbers
 // the bundle report compares (#512, scripts/bundle-report.mjs).
@@ -183,29 +186,22 @@ function assertBuildConfig(phase: string): void {
 }
 
 /* -------------------------------------------------------------------------
- * Security headers (#73, #147)
+ * Security headers (#73, #147, #508)
  *
- * The policy itself lives in `src/lib/csp.ts`: a pure function of the build
- * environment, unit-tested in `src/lib/csp.test.ts`. It is the difference
- * between "an injected script exfiltrates the user's balance" and "the
- * browser refuses to load it", and it includes Trusted Types (#147) so the
- * DOM sinks that script-src cannot see are covered too.
+ * The Content-Security-Policy is not in the list below: it carries a nonce
+ * that changes per request, so `src/proxy.ts` sends it. The policy itself
+ * lives in `src/lib/csp.ts`, a pure function of the build environment,
+ * unit-tested in `src/lib/csp.test.ts`, and is built here once and inlined
+ * into the proxy through `env`.
  *
  * Rollout: the policy is sent as `Content-Security-Policy-Report-Only` by
  * default, so a deployment can be exercised with real wallets while
  * violations are reported and nothing is blocked. Build with
  * `CSP_ENFORCE=1` to send the enforcing header instead. Either way this is a
- * build-time decision — headers are baked in, so redeploy after changing it.
+ * build-time decision, so redeploy after changing it. See docs/csp.md.
  * ---------------------------------------------------------------------- */
 
 const securityHeaders = [
-  {
-    key: contentSecurityPolicyHeaderName(process.env),
-    value: contentSecurityPolicy(
-      process.env,
-      process.env.NODE_ENV === 'development',
-    ),
-  },
   // Never let a browser guess a type: the JSON read model must not be able
   // to render as script.
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -259,6 +255,12 @@ const config: NextConfig = {
     APP_VERSION: APP_VERSION,
     APP_COMMIT,
     APP_BUILD_ID,
+    // Read by src/proxy.ts only (#508).
+    CSP_POLICY: contentSecurityPolicy(
+      process.env,
+      process.env.NODE_ENV === 'development',
+    ),
+    CSP_HEADER_NAME: contentSecurityPolicyHeaderName(process.env),
   },
   async headers() {
     return [

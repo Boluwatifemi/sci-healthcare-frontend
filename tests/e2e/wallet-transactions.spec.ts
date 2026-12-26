@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { blockAnalytics } from '../analytics-guard';
 import { CLINIC, FUNDER, PROVIDER } from './fixtures';
-import { mockBackend, useMockWallet } from './helpers';
+import { hydrated, mockBackend, useMockWallet } from './helpers';
 
 /**
  * The wallet's transaction history (#165).
@@ -211,8 +211,11 @@ test.describe('Wallet transaction history (#165)', () => {
   test('is reachable from the voucher list', async ({ page }) => {
     await page.goto('/my');
 
+    // The buttons beside this link move once the wallet's vouchers have
+    // loaded; a click aimed before that can land where the link was.
+    await expect(page.getByText('Showing 2 of 2 vouchers')).toBeVisible();
     const link = page.getByRole('link', { name: 'Transaction history' });
-    await expect(link).toBeVisible();
+    await hydrated(link);
     await link.click();
 
     await expect(

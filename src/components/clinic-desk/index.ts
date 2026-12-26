@@ -1,3 +1,4 @@
+export * from './ClinicCheckIn';
 export * from './ClinicAnalyticsSection';
 export * from './ClinicDocumentsSection';
 export * from './ClinicEarningsSection';

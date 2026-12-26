@@ -49,7 +49,7 @@ export async function readContract<T>(
  */
 
 export function mockReturnValue(method: string): unknown {
-  if (method === 'create_voucher') return 7n;
+  if (method === 'create_voucher' || method === 'create_voucher_with_options') return 7n;
   return null;
 }
 

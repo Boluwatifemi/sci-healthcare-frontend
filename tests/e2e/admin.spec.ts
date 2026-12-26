@@ -242,7 +242,7 @@ test('dispute management filters cases and keeps attached evidence local', async
     .getByRole('button', { name: 'Confirm resolution' })
     .click();
 
-  expect((await mockInvokes(page)).map(({ method }) => method)).toEqual([
-    'resolve_dispute',
-  ]);
+  await expect
+    .poll(async () => (await mockInvokes(page)).map(({ method }) => method))
+    .toEqual(['resolve_dispute']);
 });

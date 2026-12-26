@@ -7,6 +7,8 @@ export interface ClinicRegistrationSectionProps {
   setCountry: (v: string) => void;
   submitting: boolean;
   registerClinic: () => void;
+  /** Whether what is typed is kept on this device; left out, no note shows. */
+  draftSaved?: boolean;
   t: (key: string) => string;
 }
 
@@ -17,11 +19,19 @@ export function ClinicRegistrationSection({
   setCountry,
   submitting,
   registerClinic,
+  draftSaved,
   t,
 }: ClinicRegistrationSectionProps) {
   return (
     <Card className="space-y-3 p-5">
       <h2 className="font-medium">{t('clinic.registerTitle')}</h2>
+      {draftSaved !== undefined && (
+        <p className="text-xs text-[var(--color-ink-soft)]">
+          {draftSaved
+            ? 'Your clinic form is saved on this device as you type. No patient information is included.'
+            : 'Your clinic form could not be saved in this browser.'}
+        </p>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <input
           value={name}

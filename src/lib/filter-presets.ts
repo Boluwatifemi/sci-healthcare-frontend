@@ -10,11 +10,20 @@ import { getStorageItem, setStorageItem, STORAGE_KEYS } from './storage';
  * device only. Each list has its own scope, because their filters differ.
  */
 
+/** Date, amount and service filters, shared by both voucher lists. */
+export const ADVANCED_FILTER_KEYS = [
+  'fromDate',
+  'toDate',
+  'minAmount',
+  'maxAmount',
+  'serviceCode',
+] as const;
+
 /** The filters each list understands; anything else is dropped. */
-const SCOPE_KEYS = {
+export const SCOPE_KEYS = {
   directory: ['q', 'country'],
-  'my-vouchers': ['status', 'clinic', 'sort'],
-  'clinic-desk': ['status', 'search'],
+  'my-vouchers': ['status', 'clinic', 'sort', ...ADVANCED_FILTER_KEYS],
+  'clinic-desk': ['status', 'search', ...ADVANCED_FILTER_KEYS],
 } as const;
 
 export type PresetScope = keyof typeof SCOPE_KEYS;

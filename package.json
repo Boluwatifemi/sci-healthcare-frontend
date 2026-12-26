@@ -40,6 +40,7 @@
     "@sentry/browser": "11.28.0",
     "@stellar/stellar-sdk": "17.4.0",
     "@zxing/browser": "^0.2.1",
+    "buffer": "^6.0.3",
     "leaflet": "1.9.4",
     "next": "16.4.6",
     "qrcode": "^1.5.4",

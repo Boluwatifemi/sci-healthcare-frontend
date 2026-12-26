@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { setTheme, useTheme } from '@/lib/theme';
 
 /**
@@ -12,12 +13,19 @@ import { setTheme, useTheme } from '@/lib/theme';
 export function ThemeToggle() {
   const theme = useTheme();
   const dark = theme === 'dark';
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
     <button
       type="button"
       aria-pressed={dark}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={
+        dark
+          ? 'Dark theme on, switch to light'
+          : 'Light theme on, switch to dark'
+      }
       title={
         dark
           ? 'Dark theme is on. Switch back to the light theme.'

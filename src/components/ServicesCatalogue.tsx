@@ -136,7 +136,7 @@ export function ServicesCatalogue() {
       )}
 
       {!loading && !error && visible.length > 0 && (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="density-list grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((s) => (
             <ServiceCard key={s.code} service={s} />
           ))}
@@ -163,7 +163,7 @@ function ServiceCard({
 
   return (
     <Link href={`/services/${s.code}`}>
-      <Card className="h-full p-4 transition hover:border-[var(--color-brand)] sm:p-5">
+      <Card className="density-row h-full p-4 transition hover:border-[var(--color-brand)] sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-sm font-medium break-words text-[var(--color-ink)]">

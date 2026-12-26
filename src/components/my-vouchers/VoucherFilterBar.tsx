@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { Button, Card } from '@/components/ui';
 import {
   VoucherAdvancedFilters,
@@ -25,6 +27,8 @@ export interface VoucherFilterBarProps {
     value: string,
   ) => void;
   onResetFilters: () => void;
+  /** Extra controls under the filters, such as saved filter presets. */
+  children?: ReactNode;
 }
 
 export function VoucherFilterBar({
@@ -45,6 +49,7 @@ export function VoucherFilterBar({
   isDefaultView,
   onParamChange,
   onResetFilters,
+  children,
 }: VoucherFilterBarProps) {
   return (
     <Card className="space-y-3 p-4">
@@ -124,6 +129,7 @@ export function VoucherFilterBar({
           </Button>
         )}
       </div>
+      {children}
     </Card>
   );
 }

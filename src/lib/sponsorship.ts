@@ -1,4 +1,5 @@
 import type { Transaction, FeeBumpTransaction } from '@stellar/stellar-sdk';
+import { csrfFetch } from './csrf';
 
 import { config } from './config';
 
@@ -61,7 +62,7 @@ export async function sponsorTransaction(
 
   let response: Response;
   try {
-    response = await fetch(
+    response = await csrfFetch(
       `${config.apiUrl.replace(/\/$/, '')}/sponsorship/fee-bump`,
       {
         method: 'POST',

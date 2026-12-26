@@ -31,6 +31,9 @@ test.describe('recipients import (#494)', () => {
     page,
   }) => {
     await page.goto('/my');
+    // The buttons beside this link move once the wallet and its vouchers have
+    // loaded; a click aimed before that can land where the link was.
+    await expect(page.getByText('No vouchers yet.')).toBeVisible();
     const importLink = page.getByRole('link', { name: 'Fund from a list' });
     await hydrated(importLink);
     await importLink.click();

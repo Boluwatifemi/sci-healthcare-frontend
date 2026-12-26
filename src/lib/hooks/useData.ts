@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import useSWR, { mutate as globalMutate, type SWRConfiguration } from 'swr';
 
 import {
@@ -25,6 +26,13 @@ import {
   ApiError,
 } from '../api';
 import { fetchVoucherFromChain } from '../voucher-chain';
+import {
+  cacheFunderImpact,
+  readCachedFunderImpact,
+  summariseFunderImpact,
+  type FunderImpact,
+} from '../funder-impact';
+import { getPresenceSecret } from '../presence-proof';
 
 export type LoadedVoucher = VoucherDetail & { isChainFallback?: boolean };
 
@@ -122,6 +130,48 @@ export function useVouchers(
     error:
       error instanceof Error ? error.message : error ? String(error) : null,
     rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/** Complete funder totals, with a persistent local summary for offline visits. */
+export function useFunderImpact(address: string | null | undefined) {
+  const cached = address ? readCachedFunderImpact(address) : null;
+  const hasCached = cached !== null;
+  const refreshedAddress = useRef<string | null>(null);
+  const { data, error, isLoading, isValidating, mutate } =
+    useSWR<FunderImpact>(
+      address ? ['funder-impact', address] : null,
+      async () => {
+        refreshedAddress.current = address!;
+        const vouchers = await api.funderVouchers(address!);
+        const impact = summariseFunderImpact(vouchers);
+        cacheFunderImpact(address!, impact);
+        return impact;
+      },
+      {
+        ...(cached ? { fallbackData: cached } : {}),
+        revalidateOnMount: true,
+        shouldRetryOnError: false,
+      },
+    );
+
+  useEffect(() => {
+    if (!address) {
+      refreshedAddress.current = null;
+      return;
+    }
+    if (!hasCached || refreshedAddress.current === address) return;
+    refreshedAddress.current = address;
+    void mutate();
+  }, [address, hasCached, mutate]);
+
+  return {
+    impact: data ?? null,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
     isLoading,
     isValidating,
     mutate,
@@ -645,6 +695,187 @@ export function useGovernance(config?: SWRConfiguration<GovernanceResponse>) {
   };
 }
 
+/**
+ * The registry's standing for a clinic address.
+ *
+ * `null` skips the read; an unregistered address resolves to the literal
+ * 'Unregistered' so the clinic desk can show the registration form.
+ */
+export function useProviderStanding(address: string | null | undefined) {
+  const { data, error, isLoading, isValidating, mutate } = useSWR(
+    address ? ['provider-standing', address] : null,
+    async () => {
+      const { registry } = await import('../protocol');
+      try {
+        return (await registry.providerStatus(address!)) ?? ('Unregistered' as const);
+      } catch {
+        return 'Unregistered' as const;
+      }
+    },
+  );
+
+  return {
+    standing: data,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+    rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/** Pending clinic applications for the admin console. */
+export function useAdminPendingProviders(
+  offset: number,
+  limit: number,
+  enabled: boolean,
+) {
+  const { data, error, isLoading, isValidating, mutate } = useSWR(
+    enabled ? ['admin-pending-providers', offset, limit] : null,
+    () => api.providers({ status: 'Pending', limit, offset }),
+  );
+
+  return {
+    providers: data?.providers ?? [],
+    total: data?.total ?? 0,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+    rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/** Disputed vouchers for the admin console. */
+export function useAdminDisputedVouchers(
+  offset: number,
+  limit: number,
+  enabled: boolean,
+) {
+  const { data, error, isLoading, isValidating, mutate } = useSWR(
+    enabled ? ['admin-disputed-vouchers', offset, limit] : null,
+    () => api.vouchers({ status: 'Disputed', limit, offset }),
+  );
+
+  return {
+    vouchers: data?.vouchers ?? [],
+    total: data?.total ?? 0,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+    rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/** Every attester record for the admin console. */
+export function useAdminAttesters(
+  offset: number,
+  limit: number,
+  enabled: boolean,
+) {
+  const { data, error, isLoading, isValidating, mutate } = useSWR(
+    enabled ? ['admin-attesters', offset, limit] : null,
+    () => api.attesters({ all: true, limit, offset }),
+  );
+
+  return {
+    attesters: data?.attesters ?? [],
+    total: data?.total ?? 0,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+    rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/** A sponsor's own account and rules on the matching-sponsor desk. */
+export function useSponsorAccount(
+  address: string | null | undefined,
+  enabled: boolean,
+) {
+  const { data, error, isLoading, isValidating, mutate } = useSWR(
+    enabled && address ? ['sponsor-account', address] : null,
+    () =>
+      import('../protocol').then(({ sponsor }) => sponsor.account(address!)),
+  );
+
+  return {
+    account: data ?? null,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+    rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/** The matching-sponsor desk's aggregate budget summary. */
+export function useSponsorBudget(enabled: boolean) {
+  const { data, error, isLoading, isValidating, mutate } = useSWR(
+    enabled ? ['sponsor-budget'] : null,
+    () =>
+      import('../protocol').then(({ sponsor }) => sponsor.budgetSummary()),
+  );
+
+  return {
+    budget: data ?? null,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+    rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/**
+ * Which sponsor match, if any, a voucher is on either side of.
+ *
+ * Both reads are skipped unless the sponsor desk is configured and the
+ * voucher id is known.
+ */
+export function useSponsorMatch(
+  voucherId: string | null | undefined,
+  enabled: boolean,
+) {
+  const { data: asOriginal, error: originalError } = useSWR(
+    enabled && voucherId ? ['sponsor-match', voucherId] : null,
+    () =>
+      import('../protocol').then(({ sponsor }) => sponsor.match(voucherId!)),
+  );
+  const { data: asMatched, error: matchedError } = useSWR(
+    enabled && voucherId ? ['sponsor-match-of', voucherId] : null,
+    () =>
+      import('../protocol').then(({ sponsor }) => sponsor.matchOf(voucherId!)),
+  );
+
+  const error = originalError ?? matchedError;
+  return {
+    asOriginal: asOriginal ?? null,
+    asMatched: asMatched ?? null,
+    match: asMatched ?? asOriginal ?? null,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
+  };
+}
+
+/** The presence secret saved by this browser when it funded the voucher. */
+export function usePresenceSecret(voucherId: string | null | undefined) {
+  const { data, isLoading } = useSWR(
+    voucherId ? ['presence-secret', voucherId] : null,
+    () => getPresenceSecret(String(voucherId)),
+  );
+
+  return { secret: data ?? null, isLoading };
+}
+
 /** Invalidate all voucher-related cache entries after a transaction */
 export async function invalidateVouchers(voucherId?: string): Promise<void> {
   if (voucherId) {
@@ -655,11 +886,15 @@ export async function invalidateVouchers(voucherId?: string): Promise<void> {
     (key) =>
       Array.isArray(key) &&
       (key[0] === 'vouchers' ||
+        key[0] === 'funder-impact' ||
         key[0] === 'receipts' ||
       key[0] === 'beneficiary-wallet' ||
         key[0] === 'voucher' ||
         key[0] === 'voucher-events' ||
-        key[0] === 'wallet-events'),
+        key[0] === 'wallet-events' ||
+        key[0] === 'admin-disputed-vouchers' ||
+        key[0] === 'sponsor-match' ||
+        key[0] === 'sponsor-match-of'),
   );
 }
 
@@ -676,6 +911,8 @@ export async function invalidateProvider(
       (key[0] === 'providers' ||
         key[0] === 'provider' ||
         key[0] === 'provider-stats' ||
-        key[0] === 'provider-vouchers'),
+        key[0] === 'provider-vouchers' ||
+        key[0] === 'provider-standing' ||
+        key[0] === 'admin-pending-providers'),
   );
 }

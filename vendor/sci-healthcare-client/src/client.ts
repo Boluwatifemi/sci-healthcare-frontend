@@ -1,16 +1,20 @@
 import type {
+  Attester,
+  AttestersResponse,
   CountryStats,
   CsvVouchersParams,
   DailyStats,
   DueVouchersParams,
   GovernanceResponse,
   HealthStatus,
+  ListAttestersParams,
   ListProvidersParams,
   ListReceiptsParams,
   ListVouchersParams,
   Provider,
   ProviderHistory,
   ProviderLocation,
+  ProviderStats,
   ProvidersResponse,
   Receipt,
   ReceiptsResponse,
@@ -22,8 +26,35 @@ import type {
   VersionInfo,
   Voucher,
   VoucherDetail,
+  VoucherEvent,
   VouchersResponse,
 } from './types.js';
+
+/**
+ * Normalises the payload of `GET /vouchers/:id/events` into a plain list.
+ *
+ * The endpoint accepts both a bare array and an envelope carrying `events`;
+ * anything else becomes an empty list so the caller can show a timeline
+ * without links instead of an error.
+ */
+export function parseVoucherEvents(body: unknown): VoucherEvent[] {
+  const list: unknown[] = Array.isArray(body)
+    ? body
+    : body &&
+        typeof body === 'object' &&
+        Array.isArray((body as { events?: unknown }).events)
+      ? (body as { events: unknown[] }).events
+      : [];
+
+  return list.filter(
+    (e): e is VoucherEvent =>
+      !!e &&
+      typeof e === 'object' &&
+      typeof (e as VoucherEvent).name === 'string' &&
+      typeof (e as VoucherEvent).txHash === 'string' &&
+      (e as VoucherEvent).txHash.length > 0,
+  );
+}
 
 export class ApiError extends Error {
   readonly status: number;
@@ -163,6 +194,12 @@ export class Client {
     return this.request<Provider>(`/providers/${encodeURIComponent(address)}`);
   }
 
+  async providerStats(address: string): Promise<ProviderStats> {
+    return this.request<ProviderStats>(
+      `/providers/${encodeURIComponent(address)}/stats`,
+    );
+  }
+
   async providerHistory(address: string): Promise<ProviderHistory> {
     return this.request<ProviderHistory>(`/providers/${encodeURIComponent(address)}/history`);
   }
@@ -196,6 +233,12 @@ export class Client {
     return this.request<VoucherDetail>(`/vouchers/${encodeURIComponent(id)}`);
   }
 
+  async voucherEvents(id: string): Promise<unknown> {
+    return this.request<unknown>(
+      `/vouchers/${encodeURIComponent(id)}/events`,
+    );
+  }
+
   async vouchersDue(params: DueVouchersParams): Promise<{ vouchers: Voucher[] }> {
     return this.request<{ vouchers: Voucher[] }>('/vouchers/due', params as Record<string, unknown>);
   }
@@ -227,6 +270,17 @@ export class Client {
 
   async receipt(voucherId: string): Promise<Receipt> {
     return this.request<Receipt>(`/receipts/${encodeURIComponent(voucherId)}`);
+  }
+
+  async attesters(params?: ListAttestersParams): Promise<AttestersResponse> {
+    return this.request<AttestersResponse>(
+      '/attesters',
+      params as Record<string, unknown>,
+    );
+  }
+
+  async attester(address: string): Promise<Attester> {
+    return this.request<Attester>(`/attesters/${encodeURIComponent(address)}`);
   }
 
   async governance(): Promise<GovernanceResponse> {

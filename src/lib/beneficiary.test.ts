@@ -113,6 +113,76 @@ describe('localIdentity encryption', () => {
   });
 });
 
+describe('localIdentity.forgetAll (#509)', () => {
+  const patientKey = 'f'.repeat(43);
+  let storageListener: ((event: Partial<StorageEvent>) => void) | undefined;
+
+  beforeEach(() => {
+    localIdentity._resetAutoLockForTesting();
+    localIdentity.lock();
+    vi.stubGlobal('window', {
+      dispatchEvent: vi.fn(),
+      addEventListener: (
+        event: string,
+        handler: (event: Partial<StorageEvent>) => void,
+      ) => {
+        if (event === 'storage') storageListener = handler;
+      },
+    });
+    vi.stubGlobal('localStorage', createStorage());
+  });
+
+  afterEach(() => {
+    localIdentity._resetAutoLockForTesting();
+    localIdentity.lock();
+    vi.unstubAllGlobals();
+  });
+
+  it('removes saved, selected and legacy keys from this browser', async () => {
+    await localIdentity.save('Mum', 'patient-001', patientKey);
+    localStorage.setItem('sci:beneficiary-id', 'legacy-patient');
+    localStorage.setItem('sci:beneficiary-key', patientKey);
+
+    expect(localIdentity.forgetAll()).toBe(true);
+    for (const key of [
+      'sci:saved-patients',
+      'sci:selected-patient',
+      'sci:beneficiary-id',
+      'sci:beneficiary-key',
+    ]) {
+      expect(localStorage.getItem(key), key).toBeNull();
+    }
+    expect(localIdentity.load().patients).toEqual([]);
+  });
+
+  it('can save again afterwards, starting from nothing', async () => {
+    await localIdentity.save('Mum', 'patient-001', patientKey);
+    await localIdentity.enableEncryption('correct horse battery');
+    localIdentity.forgetAll();
+
+    await expect(
+      localIdentity.save('Dad', 'patient-002', patientKey),
+    ).resolves.toBe(true);
+    expect(localIdentity.load().patients.map((p) => p.nickname)).toEqual([
+      'Dad',
+    ]);
+  });
+
+  it('drops the decrypted keys when another tab forgets them', async () => {
+    await localIdentity.save('Mum', 'patient-001', patientKey);
+    await localIdentity.enableEncryption('correct horse battery');
+    expect(localIdentity.isLocked()).toBe(false);
+
+    // An unrelated change leaves the keys unlocked.
+    storageListener?.({ key: 'sci-theme' });
+    expect(localIdentity.isLocked()).toBe(false);
+
+    localStorage.removeItem('sci:saved-patients');
+    storageListener?.({ key: 'sci:saved-patients' });
+    expect(localIdentity.isLocked()).toBe(true);
+  });
+});
+
 describe('localIdentity auto-lock on inactivity and tab hide (#330)', () => {
   let windowListeners: Record<string, (() => void)[]> = {};
   let documentListeners: Record<string, (() => void)[]> = {};

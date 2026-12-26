@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { sanitisePlainText } from './sanitize';
 import { getStorageItem, setStorageItem, STORAGE_KEYS } from './storage';
 
 export const STAFF_NOTES_STORAGE_KEY = STORAGE_KEYS.STAFF_NOTES;
@@ -70,7 +71,7 @@ export function getStaffNote(voucherId: string): string {
 
 /** Stores the staff note for one voucher on this device; empty clears it. */
 export function saveStaffNote(voucherId: string, note: string): boolean {
-  const clean = note.trim().slice(0, STAFF_NOTE_MAX_LENGTH);
+  const clean = sanitisePlainText(note, STAFF_NOTE_MAX_LENGTH);
   const notes = getStaffNotes();
   if (clean) notes[voucherId] = clean;
   else delete notes[voucherId];

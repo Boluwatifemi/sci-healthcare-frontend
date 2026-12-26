@@ -46,7 +46,7 @@ export function VoucherTable({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="density-list space-y-3">
       {visible.length > 0 && (
         <label className="inline-flex min-h-11 items-center gap-3 text-sm">
           <input

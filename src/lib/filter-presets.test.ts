@@ -39,6 +39,19 @@ describe('filter presets (#515)', () => {
     ).toEqual({ status: 'Funded' });
   });
 
+  it('keeps the date, amount and service filters of both voucher lists', () => {
+    const advanced = {
+      fromDate: '2026-01-01',
+      toDate: '2026-02-01',
+      minAmount: '1',
+      maxAmount: '20',
+      serviceCode: '101',
+    };
+    expect(cleanFilters('my-vouchers', advanced)).toEqual(advanced);
+    expect(cleanFilters('clinic-desk', advanced)).toEqual(advanced);
+    expect(cleanFilters('directory', advanced)).toEqual({});
+  });
+
   it('replaces a preset of the same name, ignoring case', () => {
     savePreset('directory', 'Home', { country: 'NG' });
     expect(savePreset('directory', 'home', { country: 'KE' })).toBe('updated');

@@ -27,11 +27,11 @@
  */
 
 const CACHE = 'sci-healthcare-shell-v1';
+const API_CACHE = 'sci-healthcare-api-v1';
+const API_CACHE_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
 const REMINDER_DB = 'sci-healthcare-reminders-v1';
 const REMINDER_STORE = 'reminders';
 const REMINDER_SYNC_TAG = 'expiry-reminders';
-const API_CACHE = 'sci-healthcare-api-v1';
-const API_CACHE_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
 
 /** Everything needed to paint the frame with no network at all. */
 const SHELL = [
@@ -248,6 +248,10 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Cross-origin: the indexer API, Soroban RPC, Horizon, map tiles, analytics.
+  // Never intercept or cache these.
+  if (url.origin !== self.location.origin) return;
 
   // Shell navigation
   if (url.origin === self.location.origin && request.mode === 'navigate') {

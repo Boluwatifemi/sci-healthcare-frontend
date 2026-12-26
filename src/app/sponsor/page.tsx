@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import useSWR from 'swr';
 
 import { formatUsdc, toBaseUnits } from '@/lib/amounts';
 import { explorerTx } from '@/lib/config';
@@ -16,6 +15,7 @@ import {
   validateSponsorRules,
   type SponsorRules,
 } from '@/lib/sponsor-rules';
+import { useSponsorAccount, useSponsorBudget } from '@/lib/hooks';
 import { useWallet } from '@/lib/wallet';
 import { useToast } from '@/components/Toast';
 import { Alert, Button, Card, Empty, ExplorerLink, Field } from '@/components/ui';
@@ -53,18 +53,15 @@ export default function SponsorPage() {
   const enabled = desk.enabled();
 
   const {
-    data: account,
+    account,
     error: accountError,
     mutate: mutateAccount,
-  } = useSWR(
-    enabled && address ? ['sponsor-account', address] : null,
-    () => desk.account(address!),
-  );
+  } = useSponsorAccount(address, enabled);
   const {
-    data: budget,
+    budget,
     error: budgetError,
     mutate: mutateBudget,
-  } = useSWR(enabled ? ['sponsor-budget'] : null, () => desk.budgetSummary());
+  } = useSponsorBudget(enabled);
 
   const savedRules = account && account.rules.matchBps > 0 ? account.rules : null;
   const matchPercentValue = matchPercent ?? (savedRules ? String(savedRules.matchBps / 100) : '');

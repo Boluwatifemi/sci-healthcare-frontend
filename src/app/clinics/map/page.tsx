@@ -53,7 +53,7 @@ export default function ClinicMapPage() {
   );
 
   return (
-    <main className="space-y-5">
+    <div className="space-y-5">
       <header className="space-y-2">
         <Link
           href="/"
@@ -155,6 +155,6 @@ export default function ClinicMapPage() {
           </ul>
         </section>
       )}
-    </main>
+    </div>
   );
 }

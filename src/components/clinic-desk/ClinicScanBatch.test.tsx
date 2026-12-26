@@ -54,7 +54,7 @@ const { ClinicScanControl, ScannedBatchReview } =
 
 const CODE = '1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d';
 
-function renderDesk() {
+async function renderDesk() {
   render(
     <LocaleProvider>
       <ClinicScanControl />
@@ -63,6 +63,8 @@ function renderDesk() {
   );
   // jsdom has no camera: the scanner falls back to typing.
   fireEvent.click(screen.getByRole('button', { name: /Scan voucher QR/ }));
+  // The scanner is downloaded when it is first opened.
+  await screen.findByRole('dialog');
 }
 
 function type(voucher: string, code = '') {
@@ -86,7 +88,7 @@ afterEach(cleanup);
 
 describe('manual entry at the clinic desk (#490)', () => {
   it('opens a typed voucher and keeps its presence code for the claim', async () => {
-    renderDesk();
+    await renderDesk();
     expect(
       await screen.findByText(/not supported by your browser/),
     ).toBeTruthy();
@@ -102,15 +104,15 @@ describe('manual entry at the clinic desk (#490)', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('accepts a pasted patient pass the camera could not read', () => {
-    renderDesk();
+  it('accepts a pasted patient pass the camera could not read', async () => {
+    await renderDesk();
     type(`sci-healthcare:presence:7:${CODE}`);
     expect(push).toHaveBeenCalledWith('/vouchers/7');
     expect(getScannedPresenceCode('7')).toBe(CODE);
   });
 
-  it('explains a mistyped code instead of opening the voucher', () => {
-    renderDesk();
+  it('explains a mistyped code instead of opening the voucher', async () => {
+    await renderDesk();
     type('42', CODE.slice(1));
     expect(screen.getByRole('alert').textContent).toMatch(/32 characters/);
     expect(push).not.toHaveBeenCalled();
@@ -123,8 +125,8 @@ describe('manual entry at the clinic desk (#490)', () => {
 });
 
 describe('batch scanning at the clinic desk (#491)', () => {
-  it('queues several vouchers and acts on them from a review list', () => {
-    renderDesk();
+  it('queues several vouchers and acts on them from a review list', async () => {
+    await renderDesk();
     fireEvent.click(screen.getByRole('checkbox', { name: /Batch scan/ }));
 
     type('42', CODE);

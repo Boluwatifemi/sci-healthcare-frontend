@@ -29,6 +29,16 @@ async function storageSnapshot(page: Page) {
   }));
 }
 
+/**
+ * The snapshot without the scroll offsets (#498): scrolling to a field
+ * rewrites them, whatever was typed.
+ */
+function withoutScroll(snapshot: Awaited<ReturnType<typeof storageSnapshot>>) {
+  const session = { ...snapshot.session };
+  delete session['sci:scroll-positions'];
+  return { ...snapshot, session };
+}
+
 test.beforeEach(async ({ page }) => {
   await useMockWallet(page, PROVIDER);
   await mockBackend(page, {
@@ -87,7 +97,9 @@ test('checks the patient locally before the clinic claims', async ({
   await expect(claim).toBeEnabled();
 
   // Nothing typed was stored, cooked into a cookie, or sent anywhere.
-  expect(await storageSnapshot(page)).toEqual(storageBefore);
+  expect(withoutScroll(await storageSnapshot(page))).toEqual(
+    withoutScroll(storageBefore),
+  );
   expect(await context.cookies()).toEqual(cookiesBefore);
   expect(JSON.stringify(await storageSnapshot(page))).not.toContain(
     PATIENT_KEY,

@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { Analytics } from '@/components/Analytics';
 import { AnalyticsToggle } from '@/components/AnalyticsToggle';
+import { DensityToggle } from '@/components/DensityToggle';
 import { BootMarker } from '@/components/BootMarker';
 import { BuildVersion } from '@/components/BuildVersion';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -19,6 +20,7 @@ import { MockModeNotice } from '@/components/MockModeNotice';
 import { ToastProvider } from '@/components/Toast';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SkipToContent } from '@/components/SkipToContent';
+import { WhatsNew } from '@/components/WhatsNew';
 import { WalletProvider } from '@/lib/wallet';
 import { config, isTestnet } from '@/lib/config';
 
@@ -154,6 +156,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     never replaying a transaction (#499). */}
                 <ScrollRestorer />
                 <SessionRestore />
+                <WhatsNew />
                 {children}
               </ToastProvider>
             </main>
@@ -174,6 +177,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {/* Optional local-currency estimate beside USDC amounts
                       (#132); off by default. */}
                   <LocalCurrencySelect />
+                  {/* List and table spacing (#502), remembered per browser. */}
+                  <DensityToggle />
                   {/* Explicit analytics opt-out (#143); hidden when analytics
                       is not configured at build time. */}
                   <AnalyticsToggle />
@@ -193,6 +198,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   </Link>
                   <Link href="/privacy" className="hover:text-[var(--color-brand)]">
                     Privacy
+                  </Link>
+                  <Link href="/settings" className="hover:text-[var(--color-brand)]">
+                    Settings
                   </Link>
                   <Link href="/faq" className="hover:text-[var(--color-brand)]">
                     FAQ

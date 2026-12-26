@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import useSWR from 'swr';
 
-import { formatUsdc, toAmountInput } from '@/lib/amounts';
+import { formatUsdc, toAmountInput, toBaseUnits } from '@/lib/amounts';
 import { monthlyEarnings, summariseDailyEarnings, summariseEarnings } from '@/lib/clinic-earnings';
 import { useNow } from '@/lib/hooks/useNow';
 import { useSyncExternalStore } from 'react';
@@ -17,11 +17,16 @@ import {
   useLiveUpdates,
   useProvider,
   useProviderReceipts,
+  useProviderStanding,
   useProviderStats,
   useProviderVouchers,
   useVouchers,
 } from '@/lib/hooks';
-import { registry, voucher as protocol, type ProviderStanding } from '@/lib/protocol';
+import {
+  registry,
+  voucher as protocol,
+  type ProviderStanding,
+} from '@/lib/protocol';
 import {
   VOUCHER_STATUSES,
   filterVouchers,
@@ -30,6 +35,11 @@ import {
 } from '@/lib/voucher-filters';
 import { useWallet } from '@/lib/wallet';
 import type { VoucherAdvancedFilterKey } from '@/components/my-vouchers/VoucherAdvancedFilters';
+import {
+  loadClinicFormDraft,
+  saveClinicFormDraft,
+  type ClinicFormDraft,
+} from '@/lib/clinic-form-draft';
 import { useToast } from '@/components/Toast';
 import { ExplorerLink } from '@/components/ui';
 import { useLocaleContext } from '@/i18n/LocaleContext';
@@ -57,6 +67,14 @@ const NO_ADVANCED_FILTERS: Record<VoucherAdvancedFilterKey, string> = {
   serviceCode: '',
 };
 
+const EMPTY_CLINIC_FORM: ClinicFormDraft = {
+  name: '',
+  country: '',
+  code: '',
+  label: '',
+  price: '',
+};
+
 export function useClinicDesk() {
   const router = useRouter();
   const { address, signTransaction, connect } = useWallet();
@@ -65,11 +83,21 @@ export function useClinicDesk() {
   const [busy, setBusy] = useState(false);
   const toast = useToast();
 
-  const [name, setName] = useState('');
-  const [country, setCountry] = useState('');
-  const [code, setCode] = useState('');
-  const [label, setLabel] = useState('');
-  const [price, setPrice] = useState('');
+  // The clinic and service forms, restored for the connected wallet and saved
+  // on this device as they are typed.
+  const [form, setForm] = useState(EMPTY_CLINIC_FORM);
+  const [draftSaved, setDraftSaved] = useState(true);
+  const [formWallet, setFormWallet] = useState<string | null>(null);
+  if (formWallet !== address) {
+    setFormWallet(address);
+    setForm((address && loadClinicFormDraft(address)) || EMPTY_CLINIC_FORM);
+  }
+  const { name, country, code, label, price } = form;
+  function updateForm(change: Partial<ClinicFormDraft>) {
+    const next = { ...form, ...change };
+    setForm(next);
+    if (address) setDraftSaved(saveClinicFormDraft(address, next));
+  }
   const [editingCode, setEditingCode] = useState<number | null>(null);
 
   const [statusFilter, setStatusFilter] = useState<VoucherStatus | null>(null);
@@ -81,21 +109,17 @@ export function useClinicDesk() {
     total: number;
     currentId: string;
   } | null>(null);
+  const [capacityDraft, setCapacityDraft] = useState('');
+  const [scheduledCode, setScheduledCode] = useState('');
+  const [scheduledPrice, setScheduledPrice] = useState('');
+  const [scheduledAt, setScheduledAt] = useState('');
   const [settleSummary, setSettleSummary] = useState<{
     settled: string[];
     failed: { id: string; error: string }[];
   } | null>(null);
 
-  const { data: chainStanding, mutate: mutateStatus } = useSWR(
-    address ? ['provider-standing', address] : null,
-    async () => {
-      try {
-        return (await registry.providerStatus(address!)) ?? ('Unregistered' as const);
-      } catch {
-        return 'Unregistered' as const;
-      }
-    },
-  );
+  const { standing: chainStanding, mutate: mutateStatus } =
+    useProviderStanding(address);
 
   const { provider, mutate: refreshProvider } = useProvider(address);
   const {
@@ -230,16 +254,45 @@ export function useClinicDesk() {
 
   function edit(s: Service) {
     setEditingCode(s.code);
-    setCode(String(s.code));
-    setLabel(s.label);
-    setPrice(toAmountInput(s.price));
+    updateForm({
+      code: String(s.code),
+      label: s.label,
+      price: toAmountInput(s.price),
+    });
   }
 
   function resetServiceForm() {
     setEditingCode(null);
-    setCode('');
-    setLabel('');
-    setPrice('');
+    updateForm({ code: '', label: '', price: '' });
+  }
+
+  function resetRegistrationForm() {
+    updateForm({ name: '', country: '' });
+  }
+
+  async function setCapacity() {
+    if (!address) return;
+    const maxOutstanding = Number(capacityDraft);
+    if (!Number.isInteger(maxOutstanding) || maxOutstanding < 0) return;
+    await submit(() => registry.setCapacity(address, maxOutstanding, signTransaction!));
+  }
+
+  async function schedulePrice() {
+    if (!address || !scheduledCode || !scheduledPrice || !scheduledAt) return;
+    const effectiveAt = Math.floor(new Date(scheduledAt).getTime() / 1000);
+    if (!Number.isFinite(effectiveAt) || effectiveAt - Math.floor(Date.now() / 1000) < 86_400) {
+      toast.error(t('clinic.priceNoticeError'));
+      return;
+    }
+    await submit(() =>
+      registry.scheduleServicePrice(
+        address,
+        Number(scheduledCode),
+        toBaseUnits(scheduledPrice),
+        effectiveAt,
+        signTransaction!,
+      ),
+    );
   }
 
   const counts = statusCounts(vouchers);
@@ -279,15 +332,15 @@ export function useClinicDesk() {
     locale,
     busy,
     name,
-    setName,
+    setName: (value: string) => updateForm({ name: value }),
     country,
-    setCountry,
+    setCountry: (value: string) => updateForm({ country: value }),
     code,
-    setCode,
+    setCode: (value: string) => updateForm({ code: value }),
     label,
-    setLabel,
+    setLabel: (value: string) => updateForm({ label: value }),
     price,
-    setPrice,
+    setPrice: (value: string) => updateForm({ price: value }),
     editingCode,
     statusFilter,
     setStatusFilter,
@@ -323,6 +376,8 @@ export function useClinicDesk() {
     settleAll,
     edit,
     resetServiceForm,
+    resetRegistrationForm,
+    draftSaved,
     counts,
     statusTabs,
     filtering,

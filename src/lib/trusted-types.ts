@@ -13,14 +13,38 @@
  * - `default`: the framework's script loader assigns `script.src` for route
  *   chunks and `next/script`, which is a `TrustedScriptURL` sink. A default
  *   policy is the only way to keep the framework working under enforcement.
- *   It deliberately exposes *only* `createScriptURL`, limited to this origin
- *   and the analytics origin the CSP already allows; there is no
- *   `createHTML` and no `createScript`, so `innerHTML`, `insertAdjacentHTML`,
- *   `eval`, `new Function` and `document.write` still throw under
- *   enforcement. That is the part of Trusted Types that stops XSS.
+ *   `createScriptURL` is limited to this origin and the analytics origin the
+ *   CSP already allows. `createHTML` accepts an exact list of constant
+ *   strings that Leaflet writes (#508) and refuses everything else, and there
+ *   is no `createScript` — so `innerHTML`, `insertAdjacentHTML`, `eval`,
+ *   `new Function` and `document.write` still throw under enforcement for
+ *   any string an attacker could influence. That is the part of Trusted
+ *   Types that stops XSS.
  */
 
 export const TRUSTED_TYPES_POLICY = 'sci-healthcare';
+
+/** Tile credit shown on the map, required by OpenStreetMap's licence. */
+export const MAP_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+/**
+ * Every string Leaflet assigns to `innerHTML` for the features the map uses
+ * (#508): two probes for SVG and VML support as the module loads, the empty
+ * attribution, the attribution itself, zoom in, zoom out and the popup's close
+ * button. Compared as whole strings, so nothing that came
+ * from the API or a visitor can match. A Leaflet upgrade that rewords one
+ * shows up as a violation in `tests/e2e/security-headers.spec.ts`.
+ */
+const TRUSTED_MARKUP: ReadonlySet<string> = new Set([
+  '<svg/>',
+  '<v:shape adj="1"/>',
+  '',
+  MAP_ATTRIBUTION,
+  '<span aria-hidden="true">+</span>',
+  '<span aria-hidden="true">&#x2212;</span>',
+  '<span aria-hidden="true">&#215;</span>',
+]);
 
 type TrustedTypePolicyLike = {
   createScriptURL(input: string): unknown;
@@ -29,7 +53,10 @@ type TrustedTypePolicyLike = {
 type TrustedTypesLike = {
   createPolicy(
     name: string,
-    rules: { createScriptURL?: (input: string) => string },
+    rules: {
+      createScriptURL?: (input: string) => string;
+      createHTML?: (input: string) => string | null;
+    },
   ): TrustedTypePolicyLike;
 };
 
@@ -111,6 +138,11 @@ export function installTrustedTypesDefaultPolicy(): void {
           );
         }
         return input;
+      },
+      // Returning null reports the string (and blocks it under enforcement).
+      // Throwing here would break the caller in the report-only phase too.
+      createHTML(input: string): string | null {
+        return TRUSTED_MARKUP.has(input) ? input : null;
       },
     });
     (

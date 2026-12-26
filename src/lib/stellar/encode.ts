@@ -53,6 +53,14 @@ export const arg = {
     }
     return xdr.ScVal.scvBytes(Buffer.from(clean, 'hex'));
   },
+  bytes: async (hex: string): Promise<xdr.ScVal> => {
+    const { xdr } = await loadSdk();
+    const clean = hex.startsWith('0x') ? hex.slice(2) : hex;
+    if (!/^[0-9a-fA-F]+$/.test(clean) || clean.length % 2 !== 0) {
+      throw new Error('Presence secret must be hexadecimal');
+    }
+    return xdr.ScVal.scvBytes(Buffer.from(clean, 'hex'));
+  },
   bool: async (v: boolean): Promise<xdr.ScVal> => {
     const { xdr } = await loadSdk();
     return xdr.ScVal.scvBool(v);

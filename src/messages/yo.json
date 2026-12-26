@@ -75,7 +75,8 @@
     "help": "Ìrànlọ́wọ́",
     "inbox": "Ohun tó ń dúró",
     "import": "Sanwó láti inú àkójọ",
-    "inboxAllRoles": "Wo gbogbo ohun tí ó ń dúró de àpò owó yìí."
+    "inboxAllRoles": "Wo gbogbo ohun tí ó ń dúró de àpò owó yìí.",
+    "recurring": "Ìfúnni lọ́wọ́lọ́wọ́"
   },
   "footer": {
     "testnetDisclaimer": "Ìgbékalẹ̀ Testnet. Kò sí owó gidi, àti pé kò sí ìsọfúnni ìlera aláìsàn tí a tọ́jú lórí ẹ̀wọ̀n — àwọn vóṣà ń tọ́ka sí ẹ̀ka iṣẹ́ àti ìtọ́kasí olùjẹ́rè tí kò fi orúkọ hàn nìkan.",
@@ -232,7 +233,9 @@
     "presenceCode": "Kóòdù ìwàníbẹ̀ aláìsàn",
     "presenceCodeNote": "Vóṣà yìí nílò kóòdù tí aláìsàn mú wá. Kì í kúrò lórí ẹ̀rọ yìí.",
     "presenceRequired": "Tẹ kóòdù tí aláìsàn mú wá kí o tó béèrè owó.",
-    "presenceCodePlaceholder": "àpẹẹrẹ: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
+    "presenceCodePlaceholder": "àpẹẹrẹ: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+    "protocolTitle": "Ìlànà SCI Healthcare · Vóṣà Ìtọ́jú",
+    "qrAlt": "Kóòdù QR fún vóṣà #{id}"
   },
   "clinic": {
     "title": "Tábìlì kílíníkì",
@@ -404,7 +407,16 @@
       "desk": "Desk",
       "analytics": "Analytics",
       "documents": "Documents"
-    }
+    },
+    "addService": "Add service",
+    "monthlyBreakdown": "Monthly breakdown",
+    "monthlyBreakdownNote": "Settled earnings grouped by the month each voucher was funded (UTC).",
+    "month": "Month",
+    "noMonthlyEarnings": "No settled earnings yet.",
+    "registerButton": "Register clinic",
+    "settleAllFailed": "Some vouchers could not be settled. Try again.",
+    "settledCountSuccess": "{count} voucher(s) settled.",
+    "settledPartial": "{settled} settled, {failed} failed."
   },
   "scanner": {
     "title": "Yẹ̀wò QR vóṣà aláìsàn",
@@ -413,7 +425,11 @@
     "cameraUnavailable": "Kámẹ́rà kò sí",
     "manualPrompt": "Tàbí tẹ nọ́mbà vóṣà pẹ̀lú ọwọ́",
     "manualPlaceholder": "àpẹẹrẹ 42 tàbí lẹ̀ URL mọ́",
-    "open": "Ṣí"
+    "open": "Ṣí",
+    "switchCamera": "Yí kámẹ́rà padà",
+    "torchOn": "Tan ìmọ́lẹ̀ kámẹ́rà",
+    "torchOff": "Pa ìmọ́lẹ̀ kámẹ́rà",
+    "torchUnavailable": "A kò lè yí ìmọ́lẹ̀ kámẹ́rà yìí padà."
   },
   "language": {
     "en": "English",
@@ -609,7 +625,8 @@
         "admin": "Ìṣàkóso",
         "help": "Yanjú ìṣòro àpò owó àti ìdúnàádúrà",
         "inbox": "Ohun tó nílò àkíyèsí rẹ",
-        "import": "Sanwó fún àwọn bọ́ńbù láti inú fáìlì CSV tàbí JSON"
+        "import": "Sanwó fún àwọn bọ́ńbù láti inú fáìlì CSV tàbí JSON",
+        "recurring": "Ṣètò ìfúnni vóṣà tí ń tún ṣe"
       }
     },
     "demoTour": {
@@ -1067,5 +1084,144 @@
       "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
       "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
     }
+  },
+  "density": {
+    "label": "Ààyè nínú àtòjọ",
+    "comfortable": "Gbòòrò",
+    "compact": "Ṣókí",
+    "comfortableHint": "Gbòòrò: ààyè àṣà fún àtòjọ àti tábìlì.",
+    "compactHint": "Ṣókí: àtòjọ àti tábìlì tí ó súnmọ́ra, láti rí púpọ̀ sí i lẹ́ẹ̀kan."
+  },
+  "voucherCopy": {
+    "action": "Dà àlàyé kọ́pì",
+    "hint": "Dà nọ́mbà vóṣà, kílíníkì, iṣẹ́, iye owó àti ipò kọ́pì gẹ́gẹ́ bí ọ̀rọ̀, láti pín níbi tí ìjápọ̀ kò ti ṣí. Ìtọ́kasí aláìsàn kì í wà nínú rẹ̀ rárá.",
+    "copied": "Ti dà àlàyé vóṣà kọ́pì",
+    "failed": "Kò ṣeé ṣe láti dà àlàyé vóṣà kọ́pì",
+    "heading": "Vóṣà ìtọ́jú SCI Healthcare #{id}",
+    "clinicLine": "Kílíníkì: {value}",
+    "serviceLine": "Iṣẹ́: {value}",
+    "amountLine": "Iye owó: {value}",
+    "statusLine": "Ipò: {value}",
+    "serviceValue": "{label} (kóòdù {code})",
+    "serviceCodeOnly": "Kóòdù iṣẹ́ {code}",
+    "amountValue": "{amount} USDC",
+    "statuses": {
+      "Funded": "Ti dáwó lé",
+      "Claimed": "Ti gbà",
+      "Attested": "Ti jẹ́rìí",
+      "Settled": "Ti sanwó",
+      "Disputed": "Àríyànjiyàn",
+      "Refunded": "Ti dá owó padà"
+    }
+  },
+  "recentClinics": {
+    "title": "Tún dáwó lé",
+    "clear": "Pa rẹ́",
+    "fundAgain": "Tún dáwó lé {name}",
+    "note": "Àwọn kílíníkì tí o dáwó lé láìpẹ́ lórí ẹ̀rọ yìí. Àdírẹ́sì gbangba wọn nìkan ni a pa mọ́."
+  },
+  "checkIn": {
+    "title": "Gbígba aláìsàn wọlé",
+    "intro": "Wá vóṣà, jẹ́rìí aláìsàn, lẹ́yìn náà gbà á — láìfi kọ́bọ́ọ̀dù sílẹ̀.",
+    "keyStart": "bẹ̀rẹ̀",
+    "keyContinue": "tẹ̀síwájú",
+    "keyReset": "bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+    "steps": {
+      "code": "Wá vóṣà",
+      "patient": "Jẹ́rìí aláìsàn",
+      "claim": "Gbà á"
+    },
+    "stepStatus": "Ìgbésẹ̀ {step} nínú {total}: {label}",
+    "codeLabel": "Nọ́mbà vóṣà tàbí kóòdù pásì",
+    "codePlaceholder": "Yẹ̀wò pásì, tàbí tẹ 42 fún àpẹẹrẹ",
+    "codeHelp": "Ẹ̀rọ ìyẹ̀wò bákóòdù máa tẹ pásì fún ọ. Tẹ Enter láti wá vóṣà náà.",
+    "lookUp": "Wá vóṣà",
+    "lookingUp": "Ń wá…",
+    "invalidCode": "Èyí kì í ṣe nọ́mbà vóṣà tàbí kóòdù pásì. Tẹ nọ́mbà tó wà lórí pásì, tàbí yẹ̀wò QR rẹ̀.",
+    "notFound": "A kò rí vóṣà #{id}. Ṣàyẹ̀wò nọ́mbà tó wà lórí pásì.",
+    "problems": {
+      "wrongClinic": "Vóṣà #{id} wà fún kílíníkì mìíràn, nítorí náà tábìlì yìí kò lè gbà á.",
+      "alreadyClaimed": "A ti gba vóṣà #{id} tẹ́lẹ̀ (ipò: {status}).",
+      "notClaimable": "A kò lè gba vóṣà #{id} (ipò: {status}).",
+      "expired": "Vóṣà #{id} ti parí, a kò sì lè gbà á mọ́."
+    },
+    "voucherSummary": "Vóṣà #{id} · {service} · {amount} USDC",
+    "expires": "Yóò parí ní {date}",
+    "patientPrompt": "Ní kí aláìsàn, tàbí ẹni tó di kọ́kọ́rọ́ rẹ̀ mú, tẹ ìtọ́kasí àti kọ́kọ́rọ́ rẹ̀, lẹ́yìn náà kí ó tẹ Enter.",
+    "patientConfirmed": "A ti jẹ́rìí aláìsàn. Tẹ Enter láti gbà á.",
+    "claim": "Gba vóṣà #{id}",
+    "queued": "A ti fọwọ́sí vóṣà #{id}, a sì ti fi pamọ́ sórí ẹ̀rọ yìí. A ó fi ìbéèrè náà ránṣẹ́ nígbà tí ìsopọ̀ bá padà.",
+    "claimed": "A ti gba vóṣà #{id}.",
+    "startOver": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+    "lastCheckedIn": "A ti gba vóṣà #{id} wọlé. A ti ṣetán fún aláìsàn tó kàn."
+  },
+  "whatsNew": {
+    "title": "Ohun tuntun",
+    "dismiss": "Ó yé mi",
+    "items": {
+      "voucherImage": "Pín vóṣà gẹ́gẹ́ bí àwòrán, fún àwọn ìfọ̀rọ̀wérọ̀ tí kì í fi àkótán ìjápọ̀ hàn.",
+      "deviceKeys": "Sọ ẹ̀rọ yìí lórúkọ kí o sì pa àwọn kọ́kọ́rọ́ aláìsàn tí a fipamọ́ sórí rẹ̀ rẹ́, láti inú Ètò."
+    }
+  },
+  "voucherImage": {
+    "action": "Àwòrán",
+    "title": "Vóṣà #{id} gẹ́gẹ́ bí àwòrán",
+    "note": "Àwòrán náà ń fi nọ́mbà vóṣà, iṣẹ́, kílíníkì àti ọjọ́ ìparí hàn, pẹ̀lú kóòdù QR sí ojú ìwé gbogbogbòò ti vóṣà náà. Kò ní ìtọ́kasí aláìsàn, olùdáwó tàbí iye owó nínú.",
+    "presenceNote": "Vóṣà yìí tún nílò kóòdù wíwà aláìsàn, èyí tí kò sí nínú àwòrán náà. Fún aláìsàn ní kóòdù náà lọ́tọ̀.",
+    "alt": "Àwòrán vóṣà #{id} pẹ̀lú kóòdù QR rẹ̀",
+    "scanHint": "Ṣàyẹ̀wò rẹ̀ ní kílíníkì láti ṣí vóṣà yìí",
+    "share": "Pín àwòrán",
+    "copy": "Dà àwòrán kọ",
+    "save": "Fi àwòrán pamọ́",
+    "copied": "A ti da àwòrán kọ",
+    "copyFailed": "A kò lè da àwòrán náà kọ. Fi í pamọ́ dípò.",
+    "shareFailed": "A kò lè pín àwòrán náà. Fi í pamọ́ dípò.",
+    "failed": "A kò lè ṣẹ̀dá àwòrán nínú aṣàwákiri yìí. Pín ìjápọ̀ vóṣà náà dípò."
+  },
+  "settings": {
+    "title": "Ètò",
+    "intro": "Àwọn ètò yìí kan aṣàwákiri yìí nìkan.",
+    "device": {
+      "title": "Ẹ̀rọ yìí",
+      "intro": "Fún ẹ̀rọ yìí ní orúkọ kí o lè mọ̀ ọ́n yàtọ̀ sí àwọn mìíràn tí o ń lò. Orúkọ náà wà nínú aṣàwákiri yìí nìkan.",
+      "nameLabel": "Orúkọ ẹ̀rọ",
+      "namePlaceholder": "àpẹẹrẹ: Tábúlẹ́tì iwájú ilé",
+      "saveName": "Fi orúkọ pamọ́",
+      "nameSaved": "A ti fi orúkọ ẹ̀rọ pamọ́.",
+      "storageBlocked": "A kò lè yí ìpamọ́ aṣàwákiri padà. Rí i dájú pé aṣàwákiri yìí gbà á láàyè, kí o sì gbìyànjú lẹ́ẹ̀kan sí i.",
+      "unnamed": "ẹ̀rọ yìí"
+    },
+    "keys": {
+      "title": "Àwọn kọ́kọ́rọ́ aláìsàn tí a fipamọ́ sórí {device}",
+      "none": "Kò sí kọ́kọ́rọ́ aláìsàn tí a fipamọ́ síbí.",
+      "locked": "A ti fi àwọn kọ́kọ́rọ́ aláìsàn pamọ́ síbí, a sì ti fi gbólóhùn ìkọ̀kọ̀ tì wọ́n.",
+      "count": {
+        "one": "Kọ́kọ́rọ́ aláìsàn {count} ni a fipamọ́ síbí.",
+        "other": "Àwọn kọ́kọ́rọ́ aláìsàn {count} ni a fipamọ́ síbí."
+      },
+      "encrypted": "A ti fi gbólóhùn ìkọ̀kọ̀ rẹ sọ wọ́n di ààtò.",
+      "unprotected": "Kò sí gbólóhùn ìkọ̀kọ̀ tó ń dáàbò bò wọ́n. Ẹnikẹ́ni tó lè ṣí aṣàwákiri yìí lè lò wọ́n.",
+      "otherDevices": "Ẹ̀rọ kọ̀ọ̀kan ní ẹ̀dà tirẹ̀, SCI Healthcare kò sì ní àkójọ wọn. Láti pa àwọn kọ́kọ́rọ́ orí ẹ̀rọ mìíràn rẹ́, ṣí ojú ìwé yìí lórí ẹ̀rọ náà.",
+      "forget": "Pa àwọn kọ́kọ́rọ́ tí a fipamọ́ rẹ́",
+      "manage": "Ṣàkóso àwọn aláìsàn tí a fipamọ́",
+      "confirmTitle": "Ṣé kí a pa àwọn kọ́kọ́rọ́ orí {device} rẹ́?",
+      "confirmBody": "Èyí yóò pa gbogbo ìtọ́kasí àti kọ́kọ́rọ́ aláìsàn tí a fipamọ́ nínú aṣàwákiri yìí rẹ́. Láìsí ẹ̀dà ìpamọ́ tàbí ẹ̀dà lórí ẹ̀rọ mìíràn, ìwọ kò ní lè wo ìtàn ìtọ́jú àwọn aláìsàn náà mọ́. Kò kan àwọn ẹ̀rọ mìíràn.",
+      "confirm": "Pa àwọn kọ́kọ́rọ́ rẹ́",
+      "forgotten": "A ti pa àwọn kọ́kọ́rọ́ aláìsàn tí a fipamọ́ sórí {device} rẹ́."
+    },
+    "links": {
+      "description": "Sọ ẹ̀rọ yìí lórúkọ kí o sì ṣàkóso àwọn kọ́kọ́rọ́ rẹ̀",
+      "lostPassphrase": "Ṣé o ti gbàgbé gbólóhùn ìkọ̀kọ̀? Pa àwọn kọ́kọ́rọ́ orí ẹ̀rọ yìí rẹ́",
+      "manageDevice": "Ṣàkóso ẹ̀rọ yìí"
+    }
+  },
+  "funderImpact": {
+    "title": "Ipa rẹ",
+    "vouchersFunded": "Àwọn vóṣà tí o ṣe ìrànlọ́wọ́ fún",
+    "careDelivered": "Ìtọ́jú tí a ṣe",
+    "amountSettled": "Iye tí a san",
+    "amountRefunded": "Iye tí a dá padà",
+    "cachedAt": "Àkótán ti ṣe àtúnṣe {date}",
+    "offlineCached": "Àtúnṣe tuntun kùnà; àkótán tí a fi pamọ́ ni a ń fi hàn. {error}"
   }
 }

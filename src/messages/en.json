@@ -84,7 +84,8 @@
         "admin": "Administration",
         "help": "Fix wallet and transaction problems",
         "inbox": "What needs your attention",
-        "import": "Fund vouchers from a CSV or JSON file"
+        "import": "Fund vouchers from a CSV or JSON file",
+        "recurring": "Set up repeat voucher funding"
       }
     },
     "demoTour": {
@@ -280,7 +281,8 @@
     "help": "Help",
     "inbox": "Inbox",
     "import": "Fund from a list",
-    "inboxAllRoles": "See everything waiting on this wallet."
+    "inboxAllRoles": "See everything waiting on this wallet.",
+    "recurring": "Recurring"
   },
   "language": {
     "en": "English",
@@ -354,7 +356,11 @@
     "cameraUnavailable": "Camera unavailable",
     "manualPrompt": "Or enter voucher number manually",
     "manualPlaceholder": "e.g. 42 or paste URL",
-    "open": "Open"
+    "open": "Open",
+    "switchCamera": "Switch camera",
+    "torchOn": "Turn on torch",
+    "torchOff": "Turn off torch",
+    "torchUnavailable": "The torch could not be changed on this camera."
   },
   "status": {
     "title": "Status",
@@ -621,7 +627,16 @@
       "desk": "Desk",
       "analytics": "Analytics",
       "documents": "Documents"
-    }
+    },
+    "addService": "Add service",
+    "monthlyBreakdown": "Monthly breakdown",
+    "monthlyBreakdownNote": "Settled earnings grouped by the month each voucher was funded (UTC).",
+    "month": "Month",
+    "noMonthlyEarnings": "No settled earnings yet.",
+    "registerButton": "Register clinic",
+    "settleAllFailed": "Some vouchers could not be settled. Try again.",
+    "settledCountSuccess": "{count} voucher(s) settled.",
+    "settledPartial": "{settled} settled, {failed} failed."
   },
   "admin": {
     "split": {
@@ -723,7 +738,8 @@
       "moving": "Moving…",
       "option": "{clinic} · {price}",
       "success": "Voucher moved to {clinic}.",
-      "title": "Move voucher #{id}"
+      "title": "Move voucher #{id}",
+      "error": "Could not move the voucher: {message}"
     },
     "staffNote": "Staff note",
     "staffNoteAdd": "Add note",
@@ -731,7 +747,9 @@
     "staffNoteEdit": "Edit note",
     "staffNoteNote": "Kept on this device only. Not shared or backed up.",
     "staffNotePlaceholder": "Patient called, coming Tuesday",
-    "staffNoteSave": "Save note"
+    "staffNoteSave": "Save note",
+    "protocolTitle": "SCI Healthcare Protocol · Care Voucher",
+    "qrAlt": "QR code for voucher #{id}"
   },
   "sponsor": {
     "title": "Matching sponsors",
@@ -1062,5 +1080,148 @@
     "confirm": "Clear shortcuts",
     "cleared": "Saved shortcuts cleared.",
     "clearFailed": "This browser could not clear the shortcuts. Is storage blocked?"
+  },
+  "density": {
+    "label": "List density",
+    "comfortable": "Comfortable",
+    "compact": "Compact",
+    "comfortableHint": "Comfortable: the standard spacing for lists and tables.",
+    "compactHint": "Compact: tighter lists and tables, to see more at once."
+  },
+  "voucherCopy": {
+    "action": "Copy details",
+    "hint": "Copy the voucher number, clinic, service, amount and status as text, for sharing where a link will not open. The patient reference is never included.",
+    "copied": "Voucher details copied",
+    "failed": "Could not copy the voucher details",
+    "heading": "SCI Healthcare care voucher #{id}",
+    "clinicLine": "Clinic: {value}",
+    "serviceLine": "Service: {value}",
+    "amountLine": "Amount: {value}",
+    "statusLine": "Status: {value}",
+    "serviceValue": "{label} (code {code})",
+    "serviceCodeOnly": "Service code {code}",
+    "amountValue": "{amount} USDC",
+    "statuses": {
+      "Funded": "Funded",
+      "Claimed": "Claimed",
+      "Attested": "Attested",
+      "Settled": "Settled",
+      "Disputed": "Disputed",
+      "Refunded": "Refunded"
+    }
+  },
+  "recentClinics": {
+    "title": "Fund again",
+    "clear": "Clear",
+    "fundAgain": "Fund {name} again",
+    "note": "Clinics you funded recently on this device. Only their public address is kept."
+  },
+  "checkIn": {
+    "title": "Patient check-in",
+    "intro": "Find the voucher, confirm the patient, then claim — without leaving the keyboard.",
+    "keyStart": "check in",
+    "keyContinue": "continue",
+    "keyReset": "start over",
+    "steps": {
+      "code": "Find voucher",
+      "patient": "Confirm patient",
+      "claim": "Claim"
+    },
+    "stepStatus": "Step {step} of {total}: {label}",
+    "codeLabel": "Voucher number or pass code",
+    "codePlaceholder": "Scan the pass, or type e.g. 42",
+    "codeHelp": "A barcode scanner types the pass for you. Press Enter to look the voucher up.",
+    "lookUp": "Find voucher",
+    "lookingUp": "Finding…",
+    "invalidCode": "That is not a voucher number or pass code. Type the number on the pass, or scan its QR code.",
+    "notFound": "No voucher #{id} was found. Check the number on the pass.",
+    "problems": {
+      "wrongClinic": "Voucher #{id} was funded for another clinic, so this desk cannot claim it.",
+      "alreadyClaimed": "Voucher #{id} has already been claimed (status: {status}).",
+      "notClaimable": "Voucher #{id} cannot be claimed (status: {status}).",
+      "expired": "Voucher #{id} has expired and can no longer be claimed."
+    },
+    "voucherSummary": "Voucher #{id} · {service} · {amount} USDC",
+    "expires": "Expires {date}",
+    "patientPrompt": "Ask the patient, or whoever holds their key, to type their reference and key, then press Enter.",
+    "patientConfirmed": "Patient confirmed. Press Enter to claim.",
+    "claim": "Claim voucher #{id}",
+    "queued": "Voucher #{id} is signed and saved on this device. The claim will be sent when the connection returns.",
+    "claimed": "Voucher #{id} claimed.",
+    "startOver": "Start over",
+    "lastCheckedIn": "Voucher #{id} checked in. Ready for the next patient."
+  },
+  "home": {
+    "verifiedClinics": "Verified clinics",
+    "noClinics": "No clinics registered yet."
+  },
+  "whatsNew": {
+    "title": "What’s new",
+    "dismiss": "Got it",
+    "items": {
+      "voucherImage": "Share a voucher as an image, for chats that do not show link previews.",
+      "deviceKeys": "Name this device and forget the patient keys saved on it, from Settings."
+    }
+  },
+  "voucherImage": {
+    "action": "Image",
+    "title": "Voucher #{id} as an image",
+    "note": "The image shows the voucher number, service, clinic and expiry date, with a QR code to the public voucher page. It leaves out the patient reference, the funder and the amount.",
+    "presenceNote": "This voucher also needs the patient presence code, which is not in the image. Give it to the patient separately.",
+    "alt": "Image of voucher #{id} with its QR code",
+    "scanHint": "Scan at the clinic to open this voucher",
+    "share": "Share image",
+    "copy": "Copy image",
+    "save": "Save image",
+    "copied": "Image copied",
+    "copyFailed": "Could not copy the image. Save it instead.",
+    "shareFailed": "Could not share the image. Save it instead.",
+    "failed": "Could not create the image in this browser. Share the voucher link instead."
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "These settings apply to this browser only.",
+    "device": {
+      "title": "This device",
+      "intro": "Give this device a name so you can tell it apart from others you use. The name stays in this browser.",
+      "nameLabel": "Device name",
+      "namePlaceholder": "e.g. Front desk tablet",
+      "saveName": "Save name",
+      "nameSaved": "Device name saved.",
+      "storageBlocked": "Could not change browser storage. Check that this browser allows it and try again.",
+      "unnamed": "this device"
+    },
+    "keys": {
+      "title": "Patient keys saved on {device}",
+      "none": "No patient keys are saved here.",
+      "locked": "Patient keys are saved here and locked with a passphrase.",
+      "count": {
+        "one": "{count} patient key is saved here.",
+        "other": "{count} patient keys are saved here."
+      },
+      "encrypted": "They are encrypted with your passphrase.",
+      "unprotected": "They are not protected by a passphrase. Anyone who can open this browser can use them.",
+      "otherDevices": "Each device keeps its own copy, and SCI Healthcare holds no list of them. To forget keys saved on another device, open this page there.",
+      "forget": "Forget saved keys",
+      "manage": "Manage saved patients",
+      "confirmTitle": "Forget the keys on {device}?",
+      "confirmBody": "This deletes every saved patient reference and key from this browser. Without a backup or a copy on another device, you will no longer be able to look up those patients’ care history. Other devices are not affected.",
+      "confirm": "Forget keys",
+      "forgotten": "The patient keys saved on {device} were deleted."
+    },
+    "links": {
+      "description": "Name this device and manage its saved keys",
+      "lostPassphrase": "Lost the passphrase? Forget the keys on this device",
+      "manageDevice": "Manage this device"
+    }
+  },
+  "funderImpact": {
+    "title": "Your impact",
+    "vouchersFunded": "Vouchers funded",
+    "careDelivered": "Care delivered",
+    "amountSettled": "Amount settled",
+    "amountRefunded": "Amount refunded",
+    "cachedAt": "Summary updated {date}",
+    "offlineCached": "The latest refresh failed; showing your cached summary. {error}"
   }
 }

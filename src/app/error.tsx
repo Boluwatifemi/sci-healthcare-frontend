@@ -56,7 +56,13 @@ export default function Error({
         )}
 
         <div className="flex flex-wrap items-center gap-4">
-          <Button onClick={() => reset()}>Try again</Button>
+          {notDownloaded ? (
+            <Button onClick={() => window.location.reload()}>
+              {t('resilience.reload')}
+            </Button>
+          ) : (
+            <Button onClick={() => reset()}>Try again</Button>
+          )}
           <ErrorReportLink digest={error.digest} />
           <Link
             href="/"

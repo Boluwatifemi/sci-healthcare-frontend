@@ -1,9 +1,22 @@
 /**
- * Content-Security-Policy for the web app (#73, #147).
+ * Content-Security-Policy for the web app (#73, #147, #508).
  *
  * A pure function of the build environment so it can be unit-tested in Node
- * (`src/lib/csp.test.ts`) while `next.config.ts` only wires it into headers.
- * Nothing here touches the DOM, the filesystem or `process.env` directly.
+ * (`src/lib/csp.test.ts`). `next.config.ts` builds the policy once, with
+ * `CSP_NONCE_PLACEHOLDER` where the nonce goes, and `src/proxy.ts` fills in a
+ * fresh nonce per request. Nothing here touches the DOM, the filesystem or
+ * `process.env` directly.
+ *
+ * Nonces instead of 'unsafe-inline' (#508)
+ * ----------------------------------------
+ * Next's hydration payload is an inline script, and the wallet kit injects a
+ * `<style>` element, so both used to need 'unsafe-inline' — which also lets an
+ * injected inline script run. Each response now carries a random nonce that
+ * Next stamps on its own scripts, and nothing else inline runs. This costs no
+ * static rendering: the root layout reads the locale cookie (#277), so every
+ * document was already rendered per request. The offline shell (#74) keeps
+ * working because the service worker caches a document together with its
+ * headers, so a cached page still matches its own nonce.
  *
  * Trusted Types (#147)
  * --------------------
@@ -18,12 +31,12 @@
  * The directive ships in the same policy as the rest: report-only by default
  * (so a deployment can be exercised with real wallets and violations are
  * reported without blocking anything), enforcing when `CSP_ENFORCE=1` is set
- * at build time. The app itself has no unsafe DOM sinks — the only one, the
- * pre-paint theme script, is served as a static file (`public/theme-init.js`)
- * instead of `dangerouslySetInnerHTML` — so enforcement adds no work for the
- * app's own code. `trusted-types` names the one policy this app may create,
- * and every wallet runs in its own document (extension world or popup) and is
- * therefore outside this policy.
+ * at build time. The app's own code has no unsafe DOM sinks: the pre-paint
+ * theme script is served as a static file (`public/theme-init.js`). Leaflet
+ * does write a few constant strings through `innerHTML`; the `default` policy
+ * lets exactly those through (see trusted-types.ts). `trusted-types` names the
+ * policies this page may create, and every wallet runs in its own document
+ * (extension world or popup) and is therefore outside this policy.
  */
 
 import { parseSep24Anchors } from './sep24-config';
@@ -33,6 +46,18 @@ import { WALLET_INSTALL_ORIGINS } from './wallet-guidance';
 export type CspEnv = Record<string, string | undefined>;
 
 export { TRUSTED_TYPES_POLICY };
+
+/** Stands in for the nonce in the policy built by `next.config.ts` (#508). */
+export const CSP_NONCE_PLACEHOLDER = '__CSP_NONCE__';
+
+/** Where browsers post violations (`src/app/api/csp-report/route.ts`, #508). */
+export const CSP_REPORT_PATH = '/api/csp-report';
+
+/** Name tying `report-to` in the policy to the `Reporting-Endpoints` header. */
+const CSP_REPORT_GROUP = 'csp';
+
+/** Declares the group above; sent beside the policy. */
+export const REPORTING_ENDPOINTS = `${CSP_REPORT_GROUP}="${CSP_REPORT_PATH}"`;
 
 /** `https://host` for an absolute URL, or null when it is missing/unusable. */
 function originOf(value: string | undefined): string | null {
@@ -60,12 +85,15 @@ function horizonOrigin(network: string): string {
  * and hand it the request — Albedo over XHR to `albedo.link`, xBull over
  * `postMessage` to `wallet.xbull.app` — so both hosts have to be allowed to
  * connect. `stellar.creit.tech` serves the wallet icons in the kit's own
- * selection modal.
+ * selection modal, except OneKey's and Scopuly's, which the kit loads from
+ * those wallets' own hosts (#508).
  */
 const WALLETS = {
   albedo: 'https://albedo.link',
   xbull: 'https://wallet.xbull.app',
   icons: 'https://stellar.creit.tech',
+  oneKeyIcon: 'https://uni.onekey-asset.com',
+  scopulyIcon: 'https://scopuly.com',
 };
 
 /**
@@ -101,9 +129,14 @@ const FX_RATES = 'https://open.er-api.com';
  * Builds the policy string.
  *
  * `isDev` is passed rather than read from `process.env.NODE_ENV` so the
- * development-only allowances (`'unsafe-eval'`, `ws:`) are assertable too.
+ * development-only allowances (`'unsafe-eval'`, inline styles for the error
+ * overlay, `ws:`) are assertable too.
  */
-export function contentSecurityPolicy(env: CspEnv, isDev = false): string {
+export function contentSecurityPolicy(
+  env: CspEnv,
+  isDev = false,
+  nonce = CSP_NONCE_PLACEHOLDER,
+): string {
   const network = env.NEXT_PUBLIC_STELLAR_NETWORK ?? 'testnet';
   const api = originOf(env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080');
   const rpc = originOf(env.NEXT_PUBLIC_SOROBAN_RPC_URL);
@@ -137,15 +170,12 @@ export function contentSecurityPolicy(env: CspEnv, isDev = false): string {
     'object-src': ["'none'"],
     'frame-ancestors': ["'none'"],
     'form-action': ["'self'"],
-    // Next's hydration payload is an inline script. Without a per-request
-    // nonce — which would force every route to render dynamically and break
-    // the installable offline shell (#74) — 'unsafe-inline' is what lets it
-    // run. External scripts are still restricted to 'self' and Plausible,
-    // which is where the injected-script risk lives. Dev additionally needs
-    // 'unsafe-eval' for the HMR runtime.
+    // Inline scripts need this response's nonce, which Next puts on its
+    // hydration payload. External scripts are restricted to 'self' and
+    // Plausible. Dev additionally needs 'unsafe-eval' for the HMR runtime.
     'script-src': [
       "'self'",
-      "'unsafe-inline'",
+      `'nonce-${nonce}'`,
       plausible,
       isDev && "'unsafe-eval'",
     ],
@@ -155,18 +185,34 @@ export function contentSecurityPolicy(env: CspEnv, isDev = false): string {
     // TypeError/securitypolicyviolation. In a report-only policy both are
     // observed and reported, never enforced — which is the rollout state.
     // `default` is the framework's script loader (see trusted-types.ts);
-    // `sci-healthcare` is the app's own policy. Nothing else may be created.
-    'trusted-types': ['default', TRUSTED_TYPES_POLICY, "'allow-duplicates'"],
+    // `sci-healthcare` is the app's own policy. WalletConnect's modal renders
+    // with Lit, which creates a policy of its own. Nothing else may be created.
+    'trusted-types': [
+      'default',
+      TRUSTED_TYPES_POLICY,
+      walletConnectEnabled && 'lit-html',
+      "'allow-duplicates'",
+    ],
     'require-trusted-types-for': ["'script'"],
-    // Tailwind ships a stylesheet, but Leaflet positions markers with inline
-    // style attributes, which need 'unsafe-inline' here.
-    'style-src': ["'self'", "'unsafe-inline'"],
+    // Tailwind ships a stylesheet, and the wallet kit's <style> element gets
+    // the nonce (see wallet-styles.ts). Leaflet and React position elements
+    // through the CSSOM (`element.style`), which this directive does not
+    // cover, so no style needs 'unsafe-inline' — with one exception: the
+    // WalletConnect modal writes <style> elements it has no nonce hook for,
+    // so builds that configure it keep the allowance, for styles only. A
+    // nonce would make browsers ignore 'unsafe-inline', hence one or the other.
+    'style-src': [
+      "'self'",
+      isDev || walletConnectEnabled ? "'unsafe-inline'" : `'nonce-${nonce}'`,
+    ],
     'img-src': [
       "'self'",
       'data:',
       'blob:',
       MAP_TILES,
       WALLETS.icons,
+      WALLETS.oneKeyIcon,
+      WALLETS.scopulyIcon,
       walletConnectEnabled && WALLET_CONNECT.icons,
       walletConnectEnabled && WALLET_CONNECT.explorer,
       walletConnectEnabled && WALLET_CONNECT.assets,
@@ -208,6 +254,11 @@ export function contentSecurityPolicy(env: CspEnv, isDev = false): string {
     'frame-src': ["'self'", walletConnectEnabled && WALLET_CONNECT.verify],
     'worker-src': ["'self'"],
     'manifest-src': ["'self'"],
+    // Violations are posted to this app, in both phases (#508). `report-to` is
+    // the current mechanism; browsers without it fall back to `report-uri`,
+    // and the others ignore that one.
+    'report-uri': [CSP_REPORT_PATH],
+    'report-to': [CSP_REPORT_GROUP],
   };
 
   return Object.entries(directives)

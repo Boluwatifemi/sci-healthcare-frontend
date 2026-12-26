@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { blockAnalytics } from '../analytics-guard';
 import { CLINIC, FUNDER } from './fixtures';
-import { mockBackend, useMockWallet } from './helpers';
+import { hydrated, mockBackend, useMockWallet } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await blockAnalytics(page);
@@ -110,6 +110,7 @@ test.describe('Public statistics page (#50)', () => {
       name: 'Show accessible data tables',
     });
     await expect(tableToggle).toBeVisible();
+    await hydrated(tableToggle);
     await tableToggle.click();
 
     await expect(page.getByText('Hide data tables')).toBeVisible();

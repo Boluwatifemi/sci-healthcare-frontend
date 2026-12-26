@@ -6,6 +6,7 @@ import { useLocaleContext } from '@/i18n/LocaleContext';
 import {
   isLocalCurrency,
   LOCAL_CURRENCIES,
+  refreshFxRates,
   setLocalCurrency,
   useLocalCurrency,
 } from '@/lib/local-currency';
@@ -52,6 +53,7 @@ export function LocalCurrencySelect() {
         onChange={(e) => {
           const value = e.target.value;
           setLocalCurrency(isLocalCurrency(value) ? value : null);
+          if (isLocalCurrency(value)) void refreshFxRates();
         }}
         title={t('localCurrency.help')}
         className="h-7 max-w-[14rem] rounded-full border border-[var(--color-line)] bg-[var(--color-canvas)] px-2.5 text-xs font-medium text-[var(--color-ink)] outline-none hover:border-[var(--color-brand)] focus:ring-1 focus:ring-[var(--color-brand)]"

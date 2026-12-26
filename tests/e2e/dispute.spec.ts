@@ -22,9 +22,12 @@ test('funder disputes a claimed voucher', async ({ page }) => {
   await page.goto('/my');
 
   await expect(page.getByText('Vouchers I funded')).toBeVisible();
-  await page.getByRole('button', { name: 'Dispute' }).click();
+  // The page is still growing as balances load, so a tap can miss.
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Dispute' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible({ timeout: 1_000 });
+  }).toPass();
 
-  await expect(page.getByRole('dialog')).toBeVisible();
   await page
     .getByLabel('What went wrong?')
     .selectOption({ label: 'A different service was provided' });

@@ -1,10 +1,11 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo, useState } from 'react';
 
-import { QrScannerModal } from '@/components/QrScannerModal';
 import { VoucherRow } from '@/components/VoucherRow';
+import { WidgetBoundary } from '@/components/WidgetBoundary';
 import { Alert, Button, Card } from '@/components/ui';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { useVoucher } from '@/lib/hooks';
@@ -14,6 +15,15 @@ import {
 } from '@/lib/presence-proof';
 import { scanBatch, useScanBatch } from '@/lib/scan-batch';
 import { useWallet } from '@/lib/wallet';
+
+// The camera decoder is large, so it loads when the scanner is opened.
+const QrScannerModal = dynamic(
+  () =>
+    import('@/components/QrScannerModal').then(
+      (module) => module.QrScannerModal,
+    ),
+  { ssr: false },
+);
 
 /** The review list's heading, focused when the clerk finishes a batch. */
 export const SCAN_BATCH_HEADING_ID = 'clinic-scan-batch-heading';
@@ -98,12 +108,16 @@ export function ClinicScanControl() {
         )}
       </Button>
 
-      <QrScannerModal
-        open={open}
-        onClose={close}
-        onScan={onScan}
-        batch={batch}
-      />
+      {open && (
+        <WidgetBoundary label="The scanner">
+          <QrScannerModal
+            open={open}
+            onClose={close}
+            onScan={onScan}
+            batch={batch}
+          />
+        </WidgetBoundary>
+      )}
     </>
   );
 }
