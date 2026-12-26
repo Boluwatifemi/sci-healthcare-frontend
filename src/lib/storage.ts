@@ -43,6 +43,7 @@ export const STORAGE_KEYS = {
   PROTOCOL_PARAMETERS: 'sci:protocol-parameters',
   RECURRING_PLANS: 'sci:recurring-plans',
   APPOINTMENTS: 'sci-healthcare:appointment-prototype:v1',
+  FUNDER_IMPACT: 'sci:funder-impact-v1',
   WHATS_NEW_SEEN: 'sci:whats-new-seen',
   DEVICE_NAME: 'sci:device-name',
 } as const;
@@ -286,6 +287,12 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
     purpose:
       'The last few client error messages in this tab, scrubbed of addresses and references, for the diagnostics support bundle (#500).',
     duration: 'Session',
+    sensitive: false,
+  },
+  {
+    key: STORAGE_KEYS.FUNDER_IMPACT,
+    purpose: 'Cached aggregate counts and values for the connected funder dashboard.',
+    duration: 'Persistent',
     sensitive: false,
   },
   {

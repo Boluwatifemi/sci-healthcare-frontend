@@ -1,6 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { parseVoucherEvents } from './api';
+const fetchMock = vi.hoisted(() => {
+  const mock = vi.fn();
+  globalThis.fetch = mock as unknown as typeof fetch;
+  return mock;
+});
+
+import { api, parseVoucherEvents } from './api';
+
+const FUNDER = 'GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR';
+
+beforeEach(() => fetchMock.mockReset());
 
 /**
  * `GET /vouchers/:id/events` (#18, backend #13). The response envelope is
@@ -55,5 +65,34 @@ describe('parseVoucherEvents', () => {
         42,
       ]),
     ).toEqual([good]);
+  });
+});
+
+describe('api.funderVouchers', () => {
+  it('walks every paginated voucher and deduplicates overlapping pages', async () => {
+    const reply = (vouchers: { id: string }[]) =>
+      new Response(JSON.stringify({ total: 101, vouchers }), {
+        headers: { 'content-type': 'application/json' },
+      });
+    fetchMock
+      .mockResolvedValueOnce(
+        reply(
+          Array.from({ length: 100 }, (_, index) => ({
+            id: String(index + 1),
+          })),
+        ),
+      )
+      .mockResolvedValueOnce(reply([{ id: '100' }, { id: '101' }]));
+
+    const vouchers = await api.funderVouchers(FUNDER);
+
+    expect(vouchers).toHaveLength(101);
+    expect(vouchers[0]?.id).toBe('1');
+    expect(vouchers[100]?.id).toBe('101');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const secondUrl = new URL(String(fetchMock.mock.calls[1]![0]));
+    expect(secondUrl.searchParams.get('funder')).toBe(FUNDER);
+    expect(secondUrl.searchParams.get('limit')).toBe('100');
+    expect(secondUrl.searchParams.get('offset')).toBe('100');
   });
 });

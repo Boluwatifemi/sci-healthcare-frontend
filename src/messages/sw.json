@@ -356,7 +356,11 @@
     "cameraUnavailable": "Kamera haipatikani",
     "manualPrompt": "Au weka nambari ya vocha mwenyewe",
     "manualPlaceholder": "k.m. 42 au bandika URL",
-    "open": "Fungua"
+    "open": "Fungua",
+    "switchCamera": "Badilisha kamera",
+    "torchOn": "Washa tochi",
+    "torchOff": "Zima tochi",
+    "torchUnavailable": "Tochi ya kamera hii haikuweza kubadilishwa."
   },
   "status": {
     "title": "Hali",
@@ -827,7 +831,9 @@
     "staffNoteEdit": "Hariri kumbukumbu",
     "staffNoteNote": "Inabakwa kwa kifaa hiki pekee. Haichagawi wala kuhesabiwa.",
     "staffNotePlaceholder": "Mgonjwa alia, Jumanne",
-    "staffNoteSave": "Tahakia kumbukumbu"
+    "staffNoteSave": "Tahakia kumbukumbu",
+    "protocolTitle": "Itifaki ya SCI Healthcare · Vocha ya huduma",
+    "qrAlt": "Msimbo wa QR wa vocha #{id}"
   },
   "localCurrency": {
     "select": "Makadirio kwa sarafu ya ndani",
@@ -1211,5 +1217,14 @@
       "lostPassphrase": "Umepoteza neno la siri? Sahau funguo kwenye kifaa hiki",
       "manageDevice": "Simamia kifaa hiki"
     }
+  },
+  "funderImpact": {
+    "title": "Athari yako",
+    "vouchersFunded": "Vocha zilizofadhiliwa",
+    "careDelivered": "Huduma iliyotolewa",
+    "amountSettled": "Kiasi kilicholipwa",
+    "amountRefunded": "Kiasi kilichorejeshwa",
+    "cachedAt": "Muhtasari umesasishwa {date}",
+    "offlineCached": "Imeshindwa kupata masasisho; unaona muhtasari uliohifadhiwa. {error}"
   }
 }

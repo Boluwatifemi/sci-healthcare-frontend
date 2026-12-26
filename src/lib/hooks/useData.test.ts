@@ -9,6 +9,7 @@ import {
   invalidateVouchers,
   useAttesters,
   useDailyStats,
+  useFunderImpact,
   useIsAttester,
   useProvider,
   useProviders,
@@ -19,6 +20,10 @@ import {
   useVouchers,
 } from './useData';
 import { ApiError } from '../api';
+import {
+  cacheFunderImpact,
+  summariseFunderImpact,
+} from '../funder-impact';
 
 /**
  * Data hooks (#152).
@@ -178,6 +183,7 @@ beforeEach(async () => {
   for (const key of [...cache.keys()]) cache.delete(key);
   fetchMock.mockReset();
   registryIsAttester.mockReset();
+  window.localStorage.clear();
 });
 
 afterEach(() => {
@@ -339,6 +345,47 @@ describe('useVouchers', () => {
   it('does not fetch when params are null', () => {
     const { result } = renderHook(() => useVouchers(null));
     expect(result.current.vouchers).toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('useFunderImpact', () => {
+  it('loads a complete impact summary and persists it for offline use', async () => {
+    respond(() => ({
+      body: { total: 1, vouchers: [voucher('Settled')] },
+    }));
+    const { result } = renderHook(() => useFunderImpact(FUNDER));
+
+    await waitFor(() =>
+      expect(result.current.impact?.settledAmount).toBe('30000000'),
+    );
+    expect(result.current.impact?.voucherCount).toBe(1);
+    expect(result.current.impact?.careDelivered).toBe(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(
+      window.localStorage.getItem('sci:funder-impact-v1'),
+    ).toContain(FUNDER);
+  });
+
+  it('keeps the persisted summary visible when the API is offline', async () => {
+    const cached = summariseFunderImpact(
+      [{ status: 'Settled', amount: '30000000' }],
+      '2026-12-20T09:00:00.000Z',
+    );
+    cacheFunderImpact(FUNDER, cached);
+    fetchMock.mockRejectedValue(new TypeError('offline'));
+
+    const { result } = renderHook(() => useFunderImpact(FUNDER));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(result.current.impact).toEqual(cached);
+    expect(result.current.error).not.toBeNull();
+  });
+
+  it('does not request impact without a connected address', () => {
+    const { result } = renderHook(() => useFunderImpact(null));
+    expect(result.current.impact).toBeNull();
+    expect(result.current.isLoading).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

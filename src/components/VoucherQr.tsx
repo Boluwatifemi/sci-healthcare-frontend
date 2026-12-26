@@ -54,13 +54,13 @@ export function VoucherQr({
   useEffect(() => {
     let cancelled = false;
     QRCode.toDataURL(qrPayload, {
-      width: 240,
-      margin: 2,
+      width: 320,
+      margin: 4,
       color: {
         dark: '#0d1b2a',
         light: '#ffffff',
       },
-      errorCorrectionLevel: 'M',
+      errorCorrectionLevel: 'Q',
     })
       .then((url) => {
         if (!cancelled) {
@@ -147,7 +147,7 @@ export function VoucherQr({
             {dataUrl ? (
               <Image
                 src={dataUrl}
-                alt={`QR code for voucher #${voucherId}`}
+                alt={t('voucher.qrAlt', { id: voucherId })}
                 width={200}
                 height={200}
                 unoptimized
@@ -174,7 +174,7 @@ export function VoucherQr({
         <div className="flex items-start justify-between border-b-2 border-slate-900 pb-3">
           <div>
             <div className="text-xs font-bold tracking-wider text-slate-600 uppercase">
-              SCI Healthcare Protocol · Care Voucher
+              {t('voucher.protocolTitle')}
             </div>
             <h1 className="mt-1 text-xl font-bold">
               {t('voucher.voucherPassTitle')}
@@ -244,10 +244,11 @@ export function VoucherQr({
             {dataUrl && (
               <Image
                 src={dataUrl}
-                alt={`QR code for voucher #${voucherId}`}
-                width={160}
-                height={160}
+                alt={t('voucher.qrAlt', { id: voucherId })}
+                width={200}
+                height={200}
                 unoptimized
+                className="h-[200px] w-[200px]"
               />
             )}
             <span className="mono mt-1 text-[10px] text-slate-500">

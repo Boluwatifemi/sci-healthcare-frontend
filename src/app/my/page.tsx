@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Voucher } from '@sci-healthcare/client';
 
-import { formatDate, shortAddress } from '@/lib/amounts';
+import { formatDate, formatUsdc, shortAddress } from '@/lib/amounts';
 import { api } from '@/lib/api';
 import { trackEvent } from '@/lib/analytics';
 import {
@@ -24,6 +24,7 @@ import {
 import { getStaffNotes } from '@/lib/staff-notes';
 import {
   invalidateVouchers,
+  useFunderImpact,
   useLiveUpdates,
   useProviders,
   useReceipts,
@@ -69,9 +70,22 @@ import { FunderAnalytics } from '@/components/my-vouchers/FunderAnalytics';
 import { VoucherFilterBar } from '@/components/my-vouchers/VoucherFilterBar';
 import { Alert, Button, Card, Empty, Field } from '@/components/ui';
 
+function ImpactMetric({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+        {label}
+      </dt>
+      <dd className="mt-1 text-lg font-semibold text-[var(--color-ink)]">
+        {value}
+      </dd>
+    </div>
+  );
+}
+
 export default function MyPage() {
   const { address, signTransaction, connect } = useWallet();
-  const { t } = useLocaleContext();
+  const { t, locale } = useLocaleContext();
   useLiveUpdates();
 
   const [query, setQuery] = useState('');
@@ -189,6 +203,11 @@ export default function MyPage() {
     isLoading: fundedLoading,
     mutate: mutateFunded,
   } = useVouchers(address ? { funder: address } : null);
+  const {
+    impact,
+    error: impactError,
+    isLoading: impactLoading,
+  } = useFunderImpact(address);
 
   const { providers } = useProviders();
 
@@ -811,6 +830,58 @@ export default function MyPage() {
       <TestUsdc />
       <RecentVouchers />
       <VoucherRecommendations providers={providers} vouchers={walletFunded} />
+
+      {address && (
+        <section
+          aria-labelledby="funder-impact-title"
+          className="space-y-3"
+        >
+          <h2
+            id="funder-impact-title"
+            className="text-lg font-semibold tracking-tight"
+          >
+            {t('funderImpact.title')}
+          </h2>
+          {impact && (
+            <Card className="space-y-3 p-4">
+              <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <ImpactMetric
+                  label={t('funderImpact.vouchersFunded')}
+                  value={impact.voucherCount.toLocaleString(locale)}
+                />
+                <ImpactMetric
+                  label={t('funderImpact.careDelivered')}
+                  value={impact.careDelivered.toLocaleString(locale)}
+                />
+                <ImpactMetric
+                  label={t('funderImpact.amountSettled')}
+                  value={`$${formatUsdc(impact.settledAmount, locale)} USDC`}
+                />
+                <ImpactMetric
+                  label={t('funderImpact.amountRefunded')}
+                  value={`$${formatUsdc(impact.refundedAmount, locale)} USDC`}
+                />
+              </dl>
+              <p className="text-xs text-[var(--color-ink-soft)]">
+                {t('funderImpact.cachedAt', {
+                  date: formatDate(impact.updatedAt, locale),
+                })}
+              </p>
+              {impactError && (
+                <Alert kind="info">
+                  {t('funderImpact.offlineCached', { error: impactError })}
+                </Alert>
+              )}
+            </Card>
+          )}
+          {!impact && impactLoading && (
+            <p role="status" className="text-sm text-[var(--color-ink-soft)]">
+              {t('common.loading')}
+            </p>
+          )}
+          {!impact && impactError && <Alert>{impactError}</Alert>}
+        </section>
+      )}
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">

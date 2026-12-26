@@ -356,7 +356,11 @@
     "cameraUnavailable": "Camera indisponible",
     "manualPrompt": "Ou entrez le numéro de bon manuellement",
     "manualPlaceholder": "ex. 42 ou collez l'URL",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "switchCamera": "Changer de caméra",
+    "torchOn": "Allumer la lampe",
+    "torchOff": "Éteindre la lampe",
+    "torchUnavailable": "Impossible de modifier la lampe de cette caméra."
   },
   "status": {
     "title": "Statut",
@@ -830,7 +834,9 @@
     "staffNoteEdit": "Modifier la note",
     "staffNoteNote": "Gardée uniquement sur cet appareil. Non partagée et non sauvegardée.",
     "staffNotePlaceholder": "Le patient a appelé, mardi",
-    "staffNoteSave": "Enregistrer la note"
+    "staffNoteSave": "Enregistrer la note",
+    "protocolTitle": "Protocole SCI Healthcare · Bon de soins",
+    "qrAlt": "Code QR du bon #{id}"
   },
   "localCurrency": {
     "select": "Estimation en monnaie locale",
@@ -1214,5 +1220,14 @@
       "lostPassphrase": "Phrase secrète perdue ? Oublier les clés de cet appareil",
       "manageDevice": "Gérer cet appareil"
     }
+  },
+  "funderImpact": {
+    "title": "Votre impact",
+    "vouchersFunded": "Bons financés",
+    "careDelivered": "Soins dispensés",
+    "amountSettled": "Montant réglé",
+    "amountRefunded": "Montant remboursé",
+    "cachedAt": "Résumé mis à jour le {date}",
+    "offlineCached": "La dernière actualisation a échoué ; votre résumé en cache est affiché. {error}"
   }
 }

@@ -306,7 +306,11 @@
     "cameraUnavailable": "Camera unavailable",
     "manualPrompt": "Or enter voucher number manually",
     "manualPlaceholder": "e.g. 42 or paste URL",
-    "open": "Open"
+    "open": "Open",
+    "switchCamera": "Canja kyamara",
+    "torchOn": "Kunna fitila",
+    "torchOff": "Kashe fitila",
+    "torchUnavailable": "Ba a iya canja fitilar wannan kyamara ba."
   },
   "status": {
     "title": "Status",
@@ -689,7 +693,9 @@
     "staffNoteNote": "Kept on this device only. Not shared or backed up.",
     "staffNotePlaceholder": "Patient called, coming Tuesday",
     "staffNoteSave": "Save note",
-    "title": "Takardar shaida #{id}"
+    "title": "Takardar shaida #{id}",
+    "protocolTitle": "SCI Healthcare Protocol · Baucan kulawa",
+    "qrAlt": "Lambar QR ta baucan #{id}"
   },
   "sponsor": {
     "title": "Matching sponsors",
@@ -923,5 +929,14 @@
   "home": {
     "verifiedClinics": "Verified clinics",
     "noClinics": "No clinics registered yet."
+  },
+  "funderImpact": {
+    "title": "Tasirin tallafin ku",
+    "vouchersFunded": "Jimillar baucan da kuka tallafa",
+    "careDelivered": "Kulawar da aka bayar",
+    "amountSettled": "Adadin da aka biya",
+    "amountRefunded": "Adadin da aka mayar",
+    "cachedAt": "An sabunta taƙaitaccen bayani {date}",
+    "offlineCached": "An kasa sabunta bayanai; ana nuna bayanan da aka adana. {error}"
   }
 }

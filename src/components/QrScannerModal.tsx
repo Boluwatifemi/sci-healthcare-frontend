@@ -27,6 +27,15 @@ type BarcodeDetectorCtor = new (options: {
   formats: string[];
 }) => BarcodeDetectorLike;
 
+type CameraFacingMode = 'environment' | 'user';
+type TrackCapabilitiesWithTorch = MediaTrackCapabilities & { torch?: boolean };
+type TrackWithTorch = MediaStreamTrack & {
+  getCapabilities?: () => TrackCapabilitiesWithTorch;
+  applyConstraints: (constraints: {
+    advanced: Array<MediaTrackConstraintSet & { torch: boolean }>;
+  }) => Promise<void>;
+};
+
 interface QrScannerModalProps {
   open: boolean;
   onClose: () => void;
@@ -167,11 +176,40 @@ export function QrScannerModal({
     setFeedback({ result, voucherId });
     if (result === 'added') navigator.vibrate?.(60);
   }
-  // Stable for the camera effect, which must only depend on `open`.
+  // Stable for the camera effect, which must only depend on `open` and the camera.
   const addToBatchRef = useRef(addToBatch);
   useEffect(() => {
     addToBatchRef.current = addToBatch;
   });
+
+  const [facingMode, setFacingMode] =
+    useState<CameraFacingMode>('environment');
+  const [canSwitchCamera, setCanSwitchCamera] = useState(false);
+  const [cameraDevices, setCameraDevices] = useState<MediaDeviceInfo[]>([]);
+  const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null);
+  const [torchAvailable, setTorchAvailable] = useState(false);
+  const [torchEnabled, setTorchEnabled] = useState(false);
+  const [torchError, setTorchError] = useState<string | null>(null);
+
+  // Forget the previous session's camera and torch state when the modal
+  // closes, and start every new stream (opening, or switching camera) from a
+  // clean slate. Adjusted during render, React's pattern for resetting state
+  // on a prop change, so it does not cascade through the stream effect.
+  const streamKey = open ? `${facingMode}|${selectedCameraId ?? ''}` : null;
+  const [lastStreamKey, setLastStreamKey] = useState(streamKey);
+  if (streamKey !== lastStreamKey) {
+    setLastStreamKey(streamKey);
+    setCanSwitchCamera(false);
+    setTorchAvailable(false);
+    if (streamKey !== null) {
+      setHasCamera(null);
+    } else {
+      setCameraDevices([]);
+      setSelectedCameraId(null);
+      setTorchEnabled(false);
+      setTorchError(null);
+    }
+  }
 
   // Start camera stream when modal opens
   useEffect(() => {
@@ -282,6 +320,8 @@ export function QrScannerModal({
 
     async function startCamera() {
       setCameraError(null);
+      setTorchError(null);
+      setTorchEnabled(false);
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         setHasCamera(false);
         setCameraError('Camera access is not supported by your browser.');
@@ -289,13 +329,31 @@ export function QrScannerModal({
       }
 
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: 'environment',
-            width: { ideal: 640 },
-            height: { ideal: 480 },
-          },
-        });
+        let stream: MediaStream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              ...(selectedCameraId
+                ? { deviceId: { exact: selectedCameraId } }
+                : { facingMode: { ideal: facingMode } }),
+              width: { ideal: 640 },
+              height: { ideal: 480 },
+            },
+            audio: false,
+          });
+        } catch (err) {
+          if (
+            active &&
+            selectedCameraId &&
+            err instanceof Error &&
+            (err.name === 'OverconstrainedError' ||
+              err.name === 'NotFoundError')
+          ) {
+            setSelectedCameraId(null);
+            return;
+          }
+          throw err;
+        }
 
         if (!active) {
           stream.getTracks().forEach((t) => t.stop());
@@ -304,7 +362,35 @@ export function QrScannerModal({
 
         streamRef.current = stream;
         setHasCamera(true);
+        const track = stream.getVideoTracks()[0] as TrackWithTorch | undefined;
+        try {
+          const capabilities = track?.getCapabilities?.() as
+            | TrackCapabilitiesWithTorch
+            | undefined;
+          setTorchAvailable(capabilities?.torch === true);
+        } catch {
+          setTorchAvailable(false);
+        }
 
+        try {
+          if (typeof navigator.mediaDevices.enumerateDevices === 'function') {
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            if (active) {
+              const cameras = devices.filter(
+                (device) => device.kind === 'videoinput',
+              );
+              setCameraDevices(cameras);
+              setCanSwitchCamera(cameras.length > 1);
+            }
+          }
+        } catch {
+          if (active) {
+            setCameraDevices([]);
+            setCanSwitchCamera(false);
+          }
+        }
+
+        if (!active) return;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
           videoRef.current.setAttribute('playsinline', 'true');
@@ -314,6 +400,9 @@ export function QrScannerModal({
       } catch (err) {
         if (!active) return;
         setHasCamera(false);
+        setCanSwitchCamera(false);
+        setCameraDevices([]);
+        setTorchAvailable(false);
         const msg =
           err instanceof Error
             ? err.name === 'NotAllowedError'
@@ -330,7 +419,40 @@ export function QrScannerModal({
       active = false;
       stopCamera();
     };
-  }, [open]);
+  }, [open, facingMode, selectedCameraId]);
+
+  function switchCamera() {
+    const currentId =
+      selectedCameraId ??
+      streamRef.current?.getVideoTracks()[0]?.getSettings().deviceId;
+    const currentIndex = cameraDevices.findIndex(
+      (device) => device.deviceId === currentId,
+    );
+    const next = cameraDevices[(currentIndex + 1) % cameraDevices.length];
+    if (next?.deviceId) {
+      setSelectedCameraId(next.deviceId);
+      return;
+    }
+    setFacingMode((current) =>
+      current === 'environment' ? 'user' : 'environment',
+    );
+  }
+
+  async function toggleTorch() {
+    const track = streamRef.current?.getVideoTracks()[0] as
+      | TrackWithTorch
+      | undefined;
+    if (!track || !torchAvailable) return;
+
+    const next = !torchEnabled;
+    try {
+      await track.applyConstraints({ advanced: [{ torch: next }] });
+      setTorchEnabled(next);
+      setTorchError(null);
+    } catch {
+      setTorchError(t('scanner.torchUnavailable'));
+    }
+  }
 
   function handleManualSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -400,6 +522,32 @@ export function QrScannerModal({
             </div>
           )}
 
+          {hasCamera && (canSwitchCamera || torchAvailable) && (
+            <div className="absolute inset-x-2 bottom-2 z-10 flex justify-center gap-2">
+              {canSwitchCamera && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="bg-white/95 px-3 py-1.5 text-xs text-slate-900"
+                  onClick={switchCamera}
+                >
+                  {t('scanner.switchCamera')}
+                </Button>
+              )}
+              {torchAvailable && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="bg-white/95 px-3 py-1.5 text-xs text-slate-900"
+                  aria-pressed={torchEnabled}
+                  onClick={() => void toggleTorch()}
+                >
+                  {torchEnabled ? t('scanner.torchOff') : t('scanner.torchOn')}
+                </Button>
+              )}
+            </div>
+          )}
+
           {hasCamera === false && (
             <div className="space-y-2 p-4 text-center text-xs text-white">
               <p>{cameraError || t('scanner.cameraUnavailable')}</p>
@@ -412,6 +560,11 @@ export function QrScannerModal({
             </div>
           )}
         </div>
+        {torchError && (
+          <p role="alert" className="text-xs text-[var(--color-danger)]">
+            {torchError}
+          </p>
+        )}
 
         {inBatch && (
           <p

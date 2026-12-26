@@ -233,7 +233,9 @@
     "presenceCode": "Kóòdù ìwàníbẹ̀ aláìsàn",
     "presenceCodeNote": "Vóṣà yìí nílò kóòdù tí aláìsàn mú wá. Kì í kúrò lórí ẹ̀rọ yìí.",
     "presenceRequired": "Tẹ kóòdù tí aláìsàn mú wá kí o tó béèrè owó.",
-    "presenceCodePlaceholder": "àpẹẹrẹ: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
+    "presenceCodePlaceholder": "àpẹẹrẹ: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+    "protocolTitle": "Ìlànà SCI Healthcare · Vóṣà Ìtọ́jú",
+    "qrAlt": "Kóòdù QR fún vóṣà #{id}"
   },
   "clinic": {
     "title": "Tábìlì kílíníkì",
@@ -423,7 +425,11 @@
     "cameraUnavailable": "Kámẹ́rà kò sí",
     "manualPrompt": "Tàbí tẹ nọ́mbà vóṣà pẹ̀lú ọwọ́",
     "manualPlaceholder": "àpẹẹrẹ 42 tàbí lẹ̀ URL mọ́",
-    "open": "Ṣí"
+    "open": "Ṣí",
+    "switchCamera": "Yí kámẹ́rà padà",
+    "torchOn": "Tan ìmọ́lẹ̀ kámẹ́rà",
+    "torchOff": "Pa ìmọ́lẹ̀ kámẹ́rà",
+    "torchUnavailable": "A kò lè yí ìmọ́lẹ̀ kámẹ́rà yìí padà."
   },
   "language": {
     "en": "English",
@@ -1208,5 +1214,14 @@
       "lostPassphrase": "Ṣé o ti gbàgbé gbólóhùn ìkọ̀kọ̀? Pa àwọn kọ́kọ́rọ́ orí ẹ̀rọ yìí rẹ́",
       "manageDevice": "Ṣàkóso ẹ̀rọ yìí"
     }
+  },
+  "funderImpact": {
+    "title": "Ipa rẹ",
+    "vouchersFunded": "Àwọn vóṣà tí o ṣe ìrànlọ́wọ́ fún",
+    "careDelivered": "Ìtọ́jú tí a ṣe",
+    "amountSettled": "Iye tí a san",
+    "amountRefunded": "Iye tí a dá padà",
+    "cachedAt": "Àkótán ti ṣe àtúnṣe {date}",
+    "offlineCached": "Àtúnṣe tuntun kùnà; àkótán tí a fi pamọ́ ni a ń fi hàn. {error}"
   }
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import useSWR, { mutate as globalMutate, type SWRConfiguration } from 'swr';
 
 import {
@@ -23,6 +24,12 @@ import {
   ApiError,
 } from '../api';
 import { fetchVoucherFromChain } from '../voucher-chain';
+import {
+  cacheFunderImpact,
+  readCachedFunderImpact,
+  summariseFunderImpact,
+  type FunderImpact,
+} from '../funder-impact';
 import { getPresenceSecret } from '../presence-proof';
 
 export type LoadedVoucher = VoucherDetail & { isChainFallback?: boolean };
@@ -121,6 +128,48 @@ export function useVouchers(
     error:
       error instanceof Error ? error.message : error ? String(error) : null,
     rawError: error,
+    isLoading,
+    isValidating,
+    mutate,
+  };
+}
+
+/** Complete funder totals, with a persistent local summary for offline visits. */
+export function useFunderImpact(address: string | null | undefined) {
+  const cached = address ? readCachedFunderImpact(address) : null;
+  const hasCached = cached !== null;
+  const refreshedAddress = useRef<string | null>(null);
+  const { data, error, isLoading, isValidating, mutate } =
+    useSWR<FunderImpact>(
+      address ? ['funder-impact', address] : null,
+      async () => {
+        refreshedAddress.current = address!;
+        const vouchers = await api.funderVouchers(address!);
+        const impact = summariseFunderImpact(vouchers);
+        cacheFunderImpact(address!, impact);
+        return impact;
+      },
+      {
+        ...(cached ? { fallbackData: cached } : {}),
+        revalidateOnMount: true,
+        shouldRetryOnError: false,
+      },
+    );
+
+  useEffect(() => {
+    if (!address) {
+      refreshedAddress.current = null;
+      return;
+    }
+    if (!hasCached || refreshedAddress.current === address) return;
+    refreshedAddress.current = address;
+    void mutate();
+  }, [address, hasCached, mutate]);
+
+  return {
+    impact: data ?? null,
+    error:
+      error instanceof Error ? error.message : error ? String(error) : null,
     isLoading,
     isValidating,
     mutate,
@@ -789,6 +838,7 @@ export async function invalidateVouchers(voucherId?: string): Promise<void> {
     (key) =>
       Array.isArray(key) &&
       (key[0] === 'vouchers' ||
+        key[0] === 'funder-impact' ||
         key[0] === 'receipts' ||
         key[0] === 'voucher' ||
         key[0] === 'voucher-events' ||

@@ -356,7 +356,11 @@
     "cameraUnavailable": "Camera unavailable",
     "manualPrompt": "Or enter voucher number manually",
     "manualPlaceholder": "e.g. 42 or paste URL",
-    "open": "Open"
+    "open": "Open",
+    "switchCamera": "Switch camera",
+    "torchOn": "Turn on torch",
+    "torchOff": "Turn off torch",
+    "torchUnavailable": "The torch could not be changed on this camera."
   },
   "status": {
     "title": "Status",
@@ -743,7 +747,9 @@
     "staffNoteEdit": "Edit note",
     "staffNoteNote": "Kept on this device only. Not shared or backed up.",
     "staffNotePlaceholder": "Patient called, coming Tuesday",
-    "staffNoteSave": "Save note"
+    "staffNoteSave": "Save note",
+    "protocolTitle": "SCI Healthcare Protocol · Care Voucher",
+    "qrAlt": "QR code for voucher #{id}"
   },
   "sponsor": {
     "title": "Matching sponsors",
@@ -1208,5 +1214,14 @@
       "lostPassphrase": "Lost the passphrase? Forget the keys on this device",
       "manageDevice": "Manage this device"
     }
+  },
+  "funderImpact": {
+    "title": "Your impact",
+    "vouchersFunded": "Vouchers funded",
+    "careDelivered": "Care delivered",
+    "amountSettled": "Amount settled",
+    "amountRefunded": "Amount refunded",
+    "cachedAt": "Summary updated {date}",
+    "offlineCached": "The latest refresh failed; showing your cached summary. {error}"
   }
 }
