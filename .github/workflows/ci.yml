@@ -106,7 +106,7 @@ jobs:
           fi
           cat /tmp/build-without-config.log
           grep -q 'NEXT_PUBLIC_VOUCHER_CONTRACT_ID' /tmp/build-without-config.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: next-build
           path: .next/
@@ -145,7 +145,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: next-build
           path: .next
@@ -174,7 +174,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: next-build
           path: .next
@@ -364,4 +364,4 @@ jobs:
       # workflow-policy.test.cjs enforces the supply-chain rules from #336-#338:
       # every action pinned to a commit SHA and every workflow declaring
       # permissions. It needs no install, so it runs in this job too.
-      - run: node --test .github/scripts/automerge.test.cjs .github/scripts/security-scan.test.cjs .github/scripts/workflow-policy.test.cjs .github/scripts/bundle-comment.test.cjs
+      - run: node --test .github/scripts/automerge.test.cjs .github/scripts/security-scan.test.cjs .github/scripts/workflow-policy.test.cjs .github/scripts/bundle-comment.test.cjs .github/scripts/preview-comment.test.cjs

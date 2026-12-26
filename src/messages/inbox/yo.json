@@ -1,0 +1,47 @@
+{
+  "inbox": {
+    "title": "Ohun tó nílò àkíyèsí",
+    "intro": "Gbogbo ohun tí ó ń dúró de àpò owó tí a so pọ̀, gẹ́gẹ́ bí olùsanwó, ilé-ìwòsàn tàbí ẹlẹ́rìí. Ṣí ohun kan láti gbé ìgbésẹ̀.",
+    "connectTitle": "So àpò owó pọ̀ láti rí ohun tí ó nílò àkíyèsí rẹ",
+    "connectBody": "Àpótí yìí ń ṣe àkójọ àwọn bọ́ńbù tí ó ń dúró de àpò owó yìí, ní gbogbo ipa tí ó ní.",
+    "connect": "So àpò owó pọ̀",
+    "allClear": "Kò sí ohun tí ó nílò àkíyèsí rẹ báyìí.",
+    "count": {
+      "one": "Ohun {count} nílò àkíyèsí rẹ.",
+      "other": "Ohun {count} nílò àkíyèsí rẹ."
+    },
+    "serviceCode": "Iṣẹ́ {code}",
+    "summary": "#{id} · {service} ní {clinic} · ${amount}",
+    "roles": {
+      "funder": "Gẹ́gẹ́ bí olùsanwó",
+      "clinic": "Gẹ́gẹ́ bí ilé-ìwòsàn",
+      "attester": "Gẹ́gẹ́ bí ẹlẹ́rìí"
+    },
+    "rolePages": {
+      "funder": "Àwọn bọ́ńbù mi",
+      "clinic": "Tábìlì ilé-ìwòsàn",
+      "attester": "Ìlà ìjẹ́rìí"
+    },
+    "empty": {
+      "funder": "Kò sí bọ́ńbù tí o sanwó fún tí ó nílò rẹ báyìí.",
+      "clinic": "Kò sí nǹkan láti béèrè tàbí sanwó fún àpò owó yìí.",
+      "attester": "Kò sí ìbéèrè tí ó ń dúró de ìjẹ́rìí."
+    },
+    "kinds": {
+      "refund": "Ìdápadà owó wà",
+      "reviewClaim": "Ìbéèrè láti yẹ̀wò kí owó tó lọ",
+      "expiringSoon": "Ó fẹ́rẹ̀ parí — rán aláìsàn létí",
+      "claim": "Béèrè owó lẹ́yìn tí o bá rí aláìsàn",
+      "settle": "Ó ṣetán láti sanwó — gba owó rẹ",
+      "attest": "Ìbéèrè ń dúró de ìjẹ́rìí rẹ"
+    },
+    "due": {
+      "refund": "Àkókò rẹ̀ {time}",
+      "reviewClaim": "Àkókò àtakò parí {time}",
+      "expiringSoon": "Ó parí {time}",
+      "claim": "Ó parí {time}",
+      "settle": "Àkókò rẹ̀ {time}",
+      "attest": "Ó ṣeé dá padà fún olùsanwó {time}"
+    }
+  }
+}

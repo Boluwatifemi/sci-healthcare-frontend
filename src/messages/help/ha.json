@@ -1,0 +1,86 @@
+{
+  "help": {
+    "title": "Taimako da gyara matsala",
+    "intro": "Mafita ga matsalolin da aka fi fuskanta da walat da ma'amaloli. Kowane sashe yana faɗin abin da za ka gani da abin da za ka yi.",
+    "contents": "A wannan shafin",
+    "symptomLabel": "Abin da kake gani:",
+    "fixLabel": "Abin da za ka yi",
+    "stillStuckTitle": "Har yanzu ka makale?",
+    "stillStuckBody": "Duba ko sabis ɗin yana aiki, ko ka karanta amsoshin tambayoyin da aka saba yi. Babu abin da ke nan da ke neman maɓallinka na sirri, kuma bai kamata wanda ke taimaka maka ya nema ba.",
+    "statusLink": "Matsayin sabis",
+    "faqLink": "Tambayoyi",
+    "howItWorksLink": "Yadda yake aiki",
+    "topics": {
+      "noWallet": {
+        "title": "Ba a sami walat ba",
+        "symptom": "Haɗawa ba ta nuna walat ko ɗaya, ko ta ce ba a saka ko ɗaya ba.",
+        "steps": {
+          "1": "Saka walat na Stellar: Freighter a burauzar kwamfuta, ko LOBSTR a waya. Sannan ka sake loda wannan shafin.",
+          "2": "Ko ka yi amfani da walat na passkey, wanda ke cikin burauzarka kuma baya buƙatar saka shi.",
+          "3": "Idan an saka walat amma ba ya bayyana, buɗe shi ka tabbatar ya ba wannan shafin izini."
+        }
+      },
+      "lowXlm": {
+        "title": "XLM bai isa ba",
+        "symptom": "Menu na walat ya ce asusun ba shi da kuɗi ko XLM ya yi ƙasa, ko ma'amala ta gaza da “underfunded” ko “account not found”.",
+        "steps": {
+          "1": "Kowane asusun Stellar yana buƙatar ɗan XLM: mafi ƙarancin ma'auni don ya kasance, da ƙaramin kuɗin hanyar sadarwa ga kowace ma'amala.",
+          "2": "Aika XLM zuwa walat daga kasuwar musaya ko wani walat. A testnet, yi amfani da mahaɗin Friendbot a menu na walat.",
+          "3": "Sake gwadawa da zarar ma'aunin ya bayyana a walat ɗinka."
+        }
+      },
+      "noTrustline": {
+        "title": "Walat ba zai iya riƙe USDC ba",
+        "symptom": "Ana neman ka ƙara USDC, ko kuskure ya ambaci trustline.",
+        "steps": {
+          "1": "Danna Ƙara USDC ka amince da buƙatar a walat ɗinka. Wannan yana ƙara trustline, wanda ke ba walat damar riƙe USDC.",
+          "2": "Trustline yana riƙe XLM 0.5 a matsayin ajiya, don haka tabbatar walat yana da ɗan XLM tukuna."
+        }
+      },
+      "lowUsdc": {
+        "title": "USDC bai isa ba",
+        "symptom": "Biya ya gaza da “USDC bai isa ba”, ko ma'aunin da aka nuna ya yi ƙasa da adadin.",
+        "steps": {
+          "1": "Duba ma'aunin USDC a walat ɗinka.",
+          "2": "Ƙara USDC, ko ka rage adadin ko yawan takardun shaida.",
+          "3": "A testnet, karɓi USDC na gwaji daga famfo a Takardun shaida na."
+        }
+      },
+      "rejectedSignature": {
+        "title": "An ƙi sa hannu",
+        "symptom": "Babu abin da ya faru bayan ka danna maɓalli, ko walat ya ce an ƙi buƙatar ko an soke ta.",
+        "steps": {
+          "1": "Nemi tagar walat: tana iya kasancewa a bayan wannan, ko tana jira a ƙarƙashin alamar ƙarin burauza.",
+          "2": "Idan ka ƙi bisa kuskure, sake danna maɓallin ka amince. Ba a aika komai ba lokacin da aka ƙi buƙatar.",
+          "3": "Tabbatar buƙatar ta yi daidai da abin da kake tsammani kafin ka amince. Wannan manhajar tana duba kowace ma'amala kafin ta nemi izininka, kuma ba za ta taɓa neman maɓallinka na sirri ba."
+        }
+      },
+      "wrongNetwork": {
+        "title": "Walat yana kan wata hanyar sadarwa",
+        "symptom": "Ma'amaloli suna gazawa nan take, ko ma'auni ya bambanta da abin da walat ɗinka ke nunawa.",
+        "steps": {
+          "1": "Kwatanta alamar hanyar sadarwa a saman shafi (testnet ko mainnet) da hanyar sadarwar da aka zaɓa a walat ɗinka.",
+          "2": "Mayar da walat zuwa hanyar sadarwa ɗaya, sannan ka sake loda wannan shafin."
+        }
+      },
+      "apiDown": {
+        "title": "Bayanai ba sa lodawa",
+        "symptom": "Jerin abubuwa suna nan babu komai, ko suna nuna “Cannot reach the API” ko “Failed to fetch”.",
+        "steps": {
+          "1": "Duba haɗin intanet ɗinka, sannan ka sake loda shafin.",
+          "2": "Buɗe shafin Matsayi don ganin ko indexer yana aiki kuma yana daidai. Sabar da ke barci na iya ɗaukar minti ɗaya kafin ta farka.",
+          "3": "Kuɗinka suna cikin aminci a wannan lokaci: takardun shaida suna kan chain, kuma shafin takardar shaida zai iya karanta ta kai tsaye daga chain."
+        }
+      },
+      "transactionFailed": {
+        "title": "An ƙi ma'amala",
+        "symptom": "Hanyar sadarwa ko kwangila ta ƙi buƙata, sau da yawa tare da lambar kuskure.",
+        "steps": {
+          "1": "Karanta saƙon: yawancin kurakuran kwangila suna faɗin ainihin abin da ba a yarda da shi ba tukuna, kamar lokacin ƙalubale da ke buɗe har yanzu.",
+          "2": "Sake loda shafin, saboda takardar shaida na iya canzawa tun da aka loda ta, sannan ka sake gwadawa.",
+          "3": "Idan ta ci gaba da gazawa, rubuta lambar kuskuren ka duba Tambayoyi ko shafin Matsayi."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "import": {
+    "back": "Koma zuwa Takardun shaida na",
+    "title": "Biya takardun shaida daga jeri",
+    "intro": "Loda fayil na CSV ko JSON na majiyyata, asibitoci da hidimomi don shirya har takardun shaida {max} a lokaci ɗaya. Ana duba kowane layi a nan tukuna, kuma ba a sa hannu kan komai ba sai ka duba rukunin ka danna Biya.",
+    "privacy": "Ana karanta fayil ɗin a wannan na'urar kuma ba a taɓa aika shi ba. Lambobin majiyyata da maɓallansu suna isa chain ne kawai a matsayin",
+    "step1": "1. Loda masu amfana",
+    "formatTitle": "Tsarin fayil",
+    "columns": {
+      "patient": "patient — lambar majiyyaci da kake amfani da ita (wajibi; tana zama a wannan na'urar)",
+      "clinic": "clinic — adireshin Stellar na asibiti, mai farawa da G (wajibi)",
+      "service": "service — lambar hidima da asibitin ya jera (wajibi)",
+      "amount": "amount — a USDC; bar shi babu komai don farashin da aka jera, kada ya yi ƙasa da shi",
+      "expires": "expires_on (YYYY-MM-DD) ko expires_in_days — kafin yaushe majiyyaci zai zo; kwanaki 30 idan babu komai",
+      "key": "key — maɓallin sirri na wannan majiyyaci, aƙalla haruffa 32; bar shi babu komai don amfani da maɓallin rukuni da ke ƙasa"
+    },
+    "formatJson": "JSON ma yana aiki: jerin abubuwa masu sunaye iri ɗaya, ko abu mai jerin “recipients”.",
+    "chooseFile": "Zaɓi fayil",
+    "template": "Sauke samfuri",
+    "pasteLabel": "Ko liƙa CSV ko JSON",
+    "check": "Duba rubutun da aka liƙa",
+    "step2": "2. Maɓallin majiyyaci",
+    "keyHelp": "Layukan da ba su da nasu maɓalli suna amfani da wannan don samar da lambar mai amfana ta kowane majiyyaci. Yi amfani da maɓallin da kake amfani da shi ga waɗannan majiyyata, ko ka samar da sabo.",
+    "keyLabel": "Maɓallin rukuni",
+    "generateKey": "Samar",
+    "keyShort": "Maɓalli dole ya kasance aƙalla haruffa {min}.",
+    "keyKeep": "Ajiye wannan maɓalli a wuri mai aminci. Za ka buƙace shi, tare da kowace lambar majiyyaci, don duba kulawar majiyyacin daga baya.",
+    "copyKey": "Kwafi maɓallin rukuni",
+    "step3": "3. Duba",
+    "summary": "Layukan da suka shirya: {ready} cikin {rows}. Matsalolin da aka samu: {issues}.",
+    "issuesTitle": {
+      "one": "Matsala {count} da za a gyara. Ba za a biya waɗannan layukan ba:",
+      "other": "Matsaloli {count} da za a gyara. Ba za a biya waɗannan layukan ba:"
+    },
+    "lineLabel": "Layi {line}:",
+    "tableCaption": "Takardun shaida da za a ƙirƙira",
+    "fields": {
+      "line": "Layi",
+      "patient": "Majiyyaci",
+      "clinic": "Asibiti",
+      "service": "Hidima",
+      "amount": "Adadi",
+      "expiresOn": "Zo kafin",
+      "expiresInDays": "Kwanaki",
+      "key": "Maɓalli",
+      "status": "Matsayi"
+    },
+    "include": "Haɗa",
+    "funded": "An biya",
+    "fundedAs": "Takardar shaida #{id}",
+    "failed": "Ya gaza",
+    "step4": "4. Biya",
+    "toFund": "Takardun shaida",
+    "vouchersCount": {
+      "one": "Takardar shaida {count}",
+      "other": "Takardun shaida {count}"
+    },
+    "total": "Jimillar da za ta shiga escrow",
+    "signNote": "Walat ɗinka zai nemi ka amince da kowace takardar shaida daban ({count} gaba ɗaya). Ana duba kowacce da kwangila kafin a nemi izininka.",
+    "lowBalance": "Walat ɗinka yana da USDC ${balance}, ƙasa da ${total} da wannan rukunin ke buƙata.",
+    "noTrustline": "Wannan walat ba zai iya riƙe USDC ba tukuna. Ƙara USDC daga shafin wani asibiti tukuna.",
+    "needKey": "Shigar ko samar da maɓallin rukuni, ko ba kowane layi nasa maɓalli, kafin biya.",
+    "progress": "Ana biyan takardar shaida {current} cikin {total}. Duba walat ɗinka.",
+    "connect": "Haɗa walat don biya",
+    "funding": "Ana biya…",
+    "fund": {
+      "one": "Biya takardar shaida {count}",
+      "other": "Biya takardun shaida {count}"
+    },
+    "retry": {
+      "one": "Sake gwada sauran takardar shaida {count}",
+      "other": "Sake gwada sauran takardun shaida {count}"
+    },
+    "fundedSummary": {
+      "one": "An biya takardar shaida {count}.",
+      "other": "An biya takardun shaida {count}."
+    },
+    "viewFunded": "Duba su a Takardun shaida na",
+    "failedRow": "An tsaya a layi {line}: {error} Ba a gwada layukan da suka biyo baya ba.",
+    "issues": {
+      "emptyFile": "Fayil ɗin ba shi da layukan masu amfana.",
+      "tooLarge": "Fayil ɗin ya fi {max} girma. Raba shi zuwa ƙananan fayiloli.",
+      "tooManyRows": "Fayil ɗin yana da layuka {count}; rukuni ɗaya zai iya ɗaukar {max} kawai. Raba shi zuwa ƙananan fayiloli.",
+      "unreadableJson": "Wannan ba JSON mai inganci ba ne.",
+      "notAList": "JSON dole ya zama jerin masu amfana, ko abu mai jerin “recipients”.",
+      "notAnObject": "Wannan abu ba abu ne mai filayen mai amfana ba.",
+      "unclosedQuote": "Ƙimar da ke cikin alamar zance ta fara a nan amma ba ta ƙare ba.",
+      "missingColumn": "Kanun ba shi da shafi “{column}”.",
+      "missingValue": "“{column}” babu komai.",
+      "invalidClinic": "“{value}” ba adireshin Stellar ba ne (haruffa 56, mai farawa da G).",
+      "unknownClinic": "Babu asibitin da aka tabbatar mai adireshin {value}.",
+      "inactiveClinic": "{clinic} ba ya aiki, don haka ba zai iya karɓar takardun shaida ba.",
+      "invalidService": "“{value}” ba lambar hidima ba ce (cikakkiyar lamba).",
+      "unknownService": "{clinic} bai jera hidima {code} ba.",
+      "inactiveService": "Ba a bayar da {service} a yanzu.",
+      "invalidAmount": "“{value}” ba adadin USDC ba ne.",
+      "tooManyDecimals": "{value} yana da fiye da wurare 7 bayan digo.",
+      "belowPrice": "Adadin ya yi ƙasa da farashin da aka jera na ${price}.",
+      "invalidDate": "“{value}” ba kwanan wata ba ne a tsarin YYYY-MM-DD.",
+      "pastDate": "{value} ya riga ya wuce.",
+      "invalidDays": "“{value}” dole ya zama cikakken adadin kwanaki daga 1 zuwa {max}.",
+      "bothExpiries": "Ba da expires_on ko expires_in_days, ba duka biyun ba.",
+      "shortKey": "Maɓalli dole ya kasance aƙalla haruffa {min}.",
+      "noKey": "Wannan layin ba shi da maɓalli kuma babu maɓallin rukuni.",
+      "duplicate": "Majiyyaci, asibiti da hidima iri ɗaya da layi {line}."
+    }
+  }
+}

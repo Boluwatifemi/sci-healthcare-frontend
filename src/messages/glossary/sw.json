@@ -1,0 +1,48 @@
+{
+  "glossary": {
+    "title": "Faharasa",
+    "intro": "Maneno yanayotumika kwenye programu, mahali pamoja. Maelezo hayo hayo yanaonekana unapopitisha kipanya, kulenga au kugusa neno lenye mstari wa nukta.",
+    "terms": {
+      "voucher": {
+        "term": "Vocha",
+        "definition": "Malipo ya awali yaliyotengwa kwa huduma moja katika kliniki moja iliyotajwa. Pesa husubiri kwenye escrow hadi huduma ithibitishwe, au hurudi kwa mfadhili."
+      },
+      "escrow": {
+        "term": "Escrow",
+        "definition": "USDC zinazoshikiliwa na mkataba wa vocha wenyewe, si na kliniki wala programu hii. Zinaweza kutoka tu kama malipo kwa kliniki baada ya huduma kuthibitishwa, au kama marejesho kwa mfadhili."
+      },
+      "claim": {
+        "term": "Dai",
+        "definition": "Taarifa ya kliniki, iliyosainiwa kwa pochi yake, kwamba imemhudumia mgonjwa kwa huduma iliyofadhiliwa. Dai peke yake halitoi pesa yoyote."
+      },
+      "attestation": {
+        "term": "Uthibitisho",
+        "definition": "Uthibitisho wa mthibitishaji huru, kwenye mnyororo, kwamba huduma iliyodaiwa ilitolewa. Unafungua kipindi cha pingamizi kabla ya malipo."
+      },
+      "attester": {
+        "term": "Mthibitishaji",
+        "definition": "Mkaguzi aliye kwenye orodha iliyoruhusiwa ya itifaki anayethibitisha huduma. Mkataba unakataa uthibitisho kutoka kwa kliniki itakayolipwa."
+      },
+      "disputeWindow": {
+        "term": "Kipindi cha pingamizi",
+        "definition": "Muda maalum baada ya uthibitisho ambapo mfadhili anaweza kupinga dai. Malipo hukamilika tu baada ya kipindi hiki kuisha bila pingamizi."
+      },
+      "settlement": {
+        "term": "Ulipaji",
+        "definition": "Kutoa fedha za escrow kwa kliniki, ukiondoa ada ya itifaki, baada ya kipindi cha pingamizi kuisha. Mtu yeyote anaweza kuuanzisha."
+      },
+      "refund": {
+        "term": "Marejesho",
+        "definition": "Kurudisha USDC zote za escrow kwa mfadhili, vocha inapoisha muda bila kudaiwa au huduma isipothibitishwa kwa wakati."
+      },
+      "beneficiaryRef": {
+        "term": "Kumbukumbu ya mnufaika",
+        "definition": "Thamani isiyosomeka inayotengenezwa kwenye kifaa chako kutoka kwa kumbukumbu ya mgonjwa na ufunguo wa siri. Ni thamani hii tu inayoenda kwenye mnyororo, hivyo hakuna anayeweza kujua mgonjwa ni nani kutokana nayo."
+      },
+      "trustline": {
+        "term": "Trustline",
+        "definition": "Mpangilio wa pochi ya Stellar unaoiruhusu pochi kushikilia USDC. Huongezwa mara moja kwa kila pochi na hufunga akiba ndogo ya XLM."
+      }
+    }
+  }
+}

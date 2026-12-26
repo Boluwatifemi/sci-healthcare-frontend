@@ -17,6 +17,8 @@ import {
 } from '@/lib/pending-tx';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 
+import { withHelpLink } from './HelpLink';
+
 /**
  * Transaction results as toasts and accessible status announcer (#80, #309, #306).
  *
@@ -132,7 +134,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const api = useMemo<ToastApi>(
     () => ({
       success: (m) => push('success', m),
-      error: (m) => push('error', m),
+      // A recognisable failure links to its fix on the help page (#497).
+      error: (m) => push('error', typeof m === 'string' ? withHelpLink(m) : m),
       info: (m) => push('info', m),
       announce,
       dismiss,

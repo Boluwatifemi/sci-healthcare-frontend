@@ -1,0 +1,47 @@
+{
+  "inbox": {
+    "title": "Yanayohitaji umakini",
+    "intro": "Kila kitu kinachosubiri pochi iliyounganishwa, kama mfadhili, kliniki au mthibitishaji. Fungua kipengele ili kuchukua hatua.",
+    "connectTitle": "Unganisha pochi kuona kinachohitaji umakini wako",
+    "connectBody": "Kisanduku hiki kinaorodhesha vocha zinazosubiri pochi hii, katika kila jukumu ilionalo.",
+    "connect": "Unganisha pochi",
+    "allClear": "Hakuna kinachohitaji umakini wako kwa sasa.",
+    "count": {
+      "one": "Kipengele {count} kinahitaji umakini wako.",
+      "other": "Vipengele {count} vinahitaji umakini wako."
+    },
+    "serviceCode": "Huduma {code}",
+    "summary": "#{id} · {service} katika {clinic} · ${amount}",
+    "roles": {
+      "funder": "Kama mfadhili",
+      "clinic": "Kama kliniki",
+      "attester": "Kama mthibitishaji"
+    },
+    "rolePages": {
+      "funder": "Vocha zangu",
+      "clinic": "Dawati la kliniki",
+      "attester": "Foleni ya uthibitisho"
+    },
+    "empty": {
+      "funder": "Hakuna vocha uliyofadhili inayokuhitaji kwa sasa.",
+      "clinic": "Hakuna cha kudai wala kulipwa kwa pochi hii.",
+      "attester": "Hakuna madai yanayosubiri uthibitisho."
+    },
+    "kinds": {
+      "refund": "Marejesho yanapatikana",
+      "reviewClaim": "Dai la kukagua kabla ya kulipwa",
+      "expiringSoon": "Inaisha muda karibuni — mkumbushe mgonjwa",
+      "claim": "Dai baada ya kumhudumia mgonjwa",
+      "settle": "Tayari kulipwa — pokea malipo",
+      "attest": "Dai linasubiri uthibitisho wako"
+    },
+    "due": {
+      "refund": "Inatakiwa {time}",
+      "reviewClaim": "Kipindi cha pingamizi kinaisha {time}",
+      "expiringSoon": "Inaisha muda {time}",
+      "claim": "Inaisha muda {time}",
+      "settle": "Inatakiwa {time}",
+      "attest": "Inarejesheka kwa mfadhili {time}"
+    }
+  }
+}

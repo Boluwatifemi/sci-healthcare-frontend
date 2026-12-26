@@ -81,7 +81,10 @@
         "faq": "Frequently asked questions",
         "privacy": "Privacy information",
         "adminLabel": "Admin",
-        "admin": "Administration"
+        "admin": "Administration",
+        "help": "Fix wallet and transaction problems",
+        "inbox": "What needs your attention",
+        "import": "Fund vouchers from a CSV or JSON file"
       }
     },
     "demoTour": {
@@ -238,8 +241,12 @@
     "indexerCatchUp": "Lists update once the indexer catches up.",
     "updateAvailable": "A new version is ready.",
     "reloadToUpdate": "Reload to update",
+    "installAvailable": "Install SCI Healthcare for quick access.",
+    "installApp": "Install app",
+    "installFailed": "The app could not be installed. Please try again.",
     "mockModeBadge": "Mock Data",
-    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated."
+    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated.",
+    "howToFix": "How to fix this"
   },
   "social": {
     "footer": "SCI Healthcare — care vouchers on Stellar",
@@ -269,7 +276,11 @@
     "attesters": "Attesters",
     "privacy": "Privacy",
     "docs": "Docs",
-    "sponsor": "Sponsor"
+    "sponsor": "Sponsor",
+    "help": "Help",
+    "inbox": "Inbox",
+    "import": "Fund from a list",
+    "inboxAllRoles": "See everything waiting on this wallet."
   },
   "language": {
     "en": "English",
@@ -783,6 +794,26 @@
     "loadingError": "Could not load governance data. The indexer may be unavailable.",
     "contract": "Contract"
   },
+  "sessionRestore": {
+    "restored": "Back where you left off: this is the screen you were on before the app reloaded.",
+    "interruptedTx": "A transaction was still in progress when the page closed. It was not sent again — check whether it went through before you try again.",
+    "viewHistory": "View wallet history"
+  },
+  "diagnostics": {
+    "title": "Diagnostics",
+    "subtitle": "Copy these details into your message to support. They describe this app and this browser — not you, your wallet or any patient.",
+    "copy": "Copy support bundle",
+    "copied": "Support bundle copied. Paste it into your message to support.",
+    "copyFailed": "Could not copy automatically. Select the text in the box and copy it yourself.",
+    "bundleLabel": "Support bundle",
+    "recentErrors": "Recent errors in this tab: {count}",
+    "clearErrors": "Clear recent errors",
+    "includedTitle": "What is included",
+    "included": "App version and build, the network, the API and RPC servers (address only), your wallet type (never its address), the build's feature flags, browser, language and screen size, and the last few error messages from this tab.",
+    "excludedTitle": "What is never included",
+    "excluded": "Wallet addresses, secret keys, patient identifiers or keys, beneficiary references, voucher numbers, amounts, saved patients, staff notes and anything typed into a form. Error messages are scrubbed of anything shaped like a key or reference before they are kept.",
+    "statusLink": "Check whether the service itself is up"
+  },
   "localCurrency": {
     "select": "Local currency estimate",
     "off": "Local currency: off",
@@ -970,5 +1001,66 @@
       "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
       "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
     }
+  },
+  "scanDesk": {
+    "batchInstructions": "Scan each patient's pass in turn. Every voucher is added to the batch below; review them when you are done.",
+    "batchToggle": "Batch scan",
+    "batchToggleHint": "keeps the camera open and queues each voucher",
+    "batch": {
+      "added": "Added #{id} to the batch.",
+      "duplicate": "#{id} is already in the batch.",
+      "full": "The batch is full ({max} vouchers). Review it before scanning more."
+    },
+    "manualCodePrompt": "Presence code (only if the pass shows one)",
+    "invalidVoucher": "That is not a voucher number, voucher link or patient pass.",
+    "invalidPresenceCode": "A presence code is 32 characters, digits 0–9 and letters a–f. Check it against the patient's pass.",
+    "addToBatch": "Add",
+    "batchCount": {
+      "one": "{count} voucher in this batch",
+      "other": "{count} vouchers in this batch"
+    },
+    "batchListLabel": "Vouchers in this batch",
+    "removeFromBatch": "Remove #{id} from the batch",
+    "reviewBatch": {
+      "one": "Review {count} scanned voucher",
+      "other": "Review {count} scanned vouchers"
+    },
+    "review": {
+      "title": "Scanned vouchers ({count})",
+      "queuedBadge": "{count} queued",
+      "clear": "Clear batch",
+      "hint": "Vouchers scanned in batch mode. Claim or settle each one here, and remove it once it is dealt with.",
+      "presenceCaptured": "Presence code captured",
+      "remove": "Remove",
+      "otherClinic": "This voucher was issued to a different clinic, so this desk cannot claim it.",
+      "loadFailed": "Voucher #{id} could not be loaded. Check the number, or remove it from the batch.",
+      "loading": "Loading voucher #{id}…"
+    }
+  },
+  "filterPresets": {
+    "label": "Saved filters",
+    "saveCurrent": "Save these filters",
+    "nameLabel": "Name for these filters",
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Delete saved filters “{name}”",
+    "result": {
+      "saved": "Saved “{name}”.",
+      "updated": "Updated “{name}”.",
+      "removed": "Deleted “{name}”.",
+      "full": "You can keep {max} saved filters per list. Delete one first.",
+      "failed": "This browser could not store the change. Is storage blocked?"
+    }
+  },
+  "localData": {
+    "title": "Saved shortcuts",
+    "note": "Filters you named, clinics you starred and vouchers you opened recently. Patient keys, wallets, queued claims and staff notes are not included here and are never cleared by this button.",
+    "export": "Export shortcuts",
+    "clear": "Clear shortcuts",
+    "confirmTitle": "Clear saved shortcuts?",
+    "confirmBody": "This removes your saved filters, starred clinics and recent vouchers from this device. It cannot be undone.",
+    "confirm": "Clear shortcuts",
+    "cleared": "Saved shortcuts cleared.",
+    "clearFailed": "This browser could not clear the shortcuts. Is storage blocked?"
   }
 }

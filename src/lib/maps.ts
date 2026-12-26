@@ -18,6 +18,29 @@ export type DirectionsLinks = {
   web: string;
 };
 
+export type MapScreenPoint<T> = {
+  x: number;
+  y: number;
+  value: T;
+};
+
+/** Groups nearby rendered points into fixed screen-space cells. */
+export function clusterMapPoints<T>(
+  points: MapScreenPoint<T>[],
+  cellSize = 56,
+): T[][] {
+  const cells = new Map<string, T[]>();
+  for (const point of points) {
+    const column = Math.floor(point.x / cellSize);
+    const row = Math.floor(point.y / cellSize);
+    const key = `${column}:${row}`;
+    const cell = cells.get(key);
+    if (cell) cell.push(point.value);
+    else cells.set(key, [point.value]);
+  }
+  return [...cells.values()];
+}
+
 /**
  * Builds both links, or null when the clinic has no usable location. Values
  * outside the coordinate ranges are treated as missing rather than drawn as

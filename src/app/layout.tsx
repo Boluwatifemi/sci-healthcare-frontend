@@ -9,7 +9,10 @@ import { BuildVersion } from '@/components/BuildVersion';
 import { CommandPalette } from '@/components/CommandPalette';
 import { ErrorReporter } from '@/components/ErrorReporter';
 import { PendingTransactionGuard } from '@/components/PendingTransactionGuard';
+import { PwaInstallPrompt } from '@/components/PwaInstallPrompt';
+import { ScrollRestorer } from '@/components/ScrollRestorer';
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration';
+import { SessionRestore } from '@/components/SessionRestore';
 import { SwrProvider } from '@/components/SwrProvider';
 import { TestnetNotice } from '@/components/TestnetNotice';
 import { MockModeNotice } from '@/components/MockModeNotice';
@@ -145,6 +148,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   wherever the user is looking (#80). */}
               <ToastProvider>
                 <ServiceWorkerRegistration />
+                <PwaInstallPrompt />
+                {/* Back/Forward returns to the reader's place in a list
+                    (#498); a reload or relaunch returns to the last screen,
+                    never replaying a transaction (#499). */}
+                <ScrollRestorer />
+                <SessionRestore />
                 {children}
               </ToastProvider>
             </main>
@@ -190,6 +199,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   </Link>
                   <Link href="/status" className="hover:text-[var(--color-brand)]">
                     Status
+                  </Link>
+                  <Link href="/help" className="hover:text-[var(--color-brand)]">
+                    Help
+                  </Link>
+                  <Link
+                    href="/inbox"
+                    className="hover:text-[var(--color-brand)]"
+                  >
+                    Inbox
+                  </Link>
+                  {/* Support bundle in one click (#500). */}
+                  <Link href="/diagnostics" className="hover:text-[var(--color-brand)]">
+                    Diagnostics
                   </Link>
                   <a
                     href="https://godgift-care.github.io/sci-healthcare-contracts/"

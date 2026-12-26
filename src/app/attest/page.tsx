@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -11,8 +12,11 @@ import {
 import { useWallet } from '@/lib/wallet';
 import { VoucherRow, type VoucherRowHandle } from '@/components/VoucherRow';
 import { Alert, Empty, Button } from '@/components/ui';
+import { GlossaryTerm } from '@/components/GlossaryTerm';
 import { useNow } from '@/lib/hooks';
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { VoucherAdvancedFilters } from '@/components/my-vouchers';
+import { filterVouchers, serviceOptions } from '@/lib/voucher-filters';
 
 /** The next UTC midnight, which is when the contract's daily counter resets. */
 function nextUtcMidnight(now = Date.now()): string {
@@ -91,11 +95,53 @@ export default function AttestPage() {
   }, [claimedSorted]);
 
   const [clinicFilter, setClinicFilter] = useState<string>('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  const [minAmount, setMinAmount] = useState('');
+  const [maxAmount, setMaxAmount] = useState('');
+  const [serviceFilter, setServiceFilter] = useState('');
+  const serviceCode = /^\d+$/.test(serviceFilter)
+    ? Number(serviceFilter)
+    : null;
+  const services = useMemo(() => {
+    const options = serviceOptions(claimedSorted);
+    if (
+      serviceCode !== null &&
+      !options.some((service) => service.code === serviceCode)
+    ) {
+      options.push({ code: serviceCode, label: `Service ${serviceCode}` });
+    }
+    return options;
+  }, [claimedSorted, serviceCode]);
 
   const claimed = useMemo(() => {
-    if (!clinicFilter) return claimedSorted;
-    return claimedSorted.filter((v) => v.provider.address === clinicFilter);
-  }, [claimedSorted, clinicFilter]);
+    return filterVouchers(claimedSorted, {
+      status: null,
+      clinic: clinicFilter || null,
+      fromDate,
+      toDate,
+      minAmount,
+      maxAmount,
+      serviceCode,
+    });
+  }, [
+    claimedSorted,
+    clinicFilter,
+    fromDate,
+    toDate,
+    minAmount,
+    maxAmount,
+    serviceCode,
+  ]);
+
+  function clearFilters() {
+    setClinicFilter('');
+    setFromDate('');
+    setToDate('');
+    setMinAmount('');
+    setMaxAmount('');
+    setServiceFilter('');
+  }
 
   // Keyboard review (#160): j/k move between claims, Enter opens the
   // selected voucher, `a` opens its confirmation modal. Selection is kept by
@@ -160,8 +206,15 @@ export default function AttestPage() {
           Awaiting confirmation
         </h1>
         <p className="mt-1 text-sm text-[var(--color-ink-soft)]">
-          Confirm only care you have actually verified. Confirming opens a
-          dispute window, after which the clinic is paid.
+          Confirm only care you have actually verified. Confirming opens a{' '}
+          <GlossaryTerm term="disputeWindow">dispute window</GlossaryTerm>,
+          after which the clinic is paid.{' '}
+          <Link
+            href="/inbox"
+            className="text-[var(--color-brand)] underline underline-offset-2"
+          >
+            {t('nav.inboxAllRoles')}
+          </Link>
         </p>
       </div>
 
@@ -192,37 +245,60 @@ export default function AttestPage() {
         </Alert>
       )}
 
-      {clinics.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <label
-            htmlFor="clinic-filter"
-            className="text-sm text-[var(--color-ink-soft)]"
-          >
-            Filter by clinic:
-          </label>
-          <select
-            id="clinic-filter"
-            value={clinicFilter}
-            onChange={(e) => setClinicFilter(e.target.value)}
-            className="h-10 w-full max-w-xs rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 text-sm"
-          >
-            <option value="">All clinics</option>
-            {clinics.map((c) => (
-              <option key={c.address} value={c.address}>
-                {c.name} ({c.country})
-              </option>
-            ))}
-          </select>
-          {clinicFilter && (
-            <Button variant="ghost" onClick={() => setClinicFilter('')}>
-              Clear
+      {claimedSorted.length > 0 && (
+        <div className="space-y-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block">
+              <span className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+                Provider
+              </span>
+              <select
+                value={clinicFilter}
+                onChange={(event) => setClinicFilter(event.target.value)}
+                className="mt-1 h-10 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 text-sm"
+              >
+                <option value="">All providers</option>
+                {clinics.map((clinic) => (
+                  <option key={clinic.address} value={clinic.address}>
+                    {clinic.name} ({clinic.country})
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <VoucherAdvancedFilters
+            fromDate={fromDate}
+            toDate={toDate}
+            minAmount={minAmount}
+            maxAmount={maxAmount}
+            serviceCode={serviceFilter}
+            services={services}
+            onChange={(key, value) => {
+              if (key === 'fromDate') setFromDate(value);
+              else if (key === 'toDate') setToDate(value);
+              else if (key === 'minAmount') setMinAmount(value);
+              else if (key === 'maxAmount') setMaxAmount(value);
+              else setServiceFilter(value);
+            }}
+          />
+          {(clinicFilter || fromDate || toDate || minAmount || maxAmount || serviceFilter) && (
+            <Button variant="ghost" onClick={clearFilters}>
+              Clear filters
             </Button>
           )}
         </div>
       )}
 
-      {claimed.length === 0 && (
+      {claimedSorted.length === 0 && (
         <Empty>Nothing is waiting for confirmation.</Empty>
+      )}
+      {claimedSorted.length > 0 && claimed.length === 0 && (
+        <Empty>
+          No claims match these filters.{' '}
+          <button type="button" className="underline" onClick={clearFilters}>
+            Clear filters
+          </button>
+        </Empty>
       )}
       {claimed.length > 0 && (
         <p className="hidden text-xs text-[var(--color-ink-soft)] sm:block">

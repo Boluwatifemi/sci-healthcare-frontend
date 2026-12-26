@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { formatDate } from '@/lib/amounts';
@@ -279,6 +280,16 @@ export default function StatusPage() {
           </dl>
         </Card>
       </section>
+
+      {/* Support asks for the same details every time (#500). */}
+      <p className="text-sm">
+        <Link
+          href="/diagnostics"
+          className="font-medium text-[var(--color-brand)] underline underline-offset-2 hover:opacity-80"
+        >
+          {t('diagnostics.copy')}
+        </Link>
+      </p>
     </div>
   );
 }

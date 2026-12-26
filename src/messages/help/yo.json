@@ -1,0 +1,86 @@
+{
+  "help": {
+    "title": "Ìrànlọ́wọ́ àti ìyanjú ìṣòro",
+    "intro": "Ọ̀nà àbáyọ fún àwọn ìṣòro tí ó wọ́pọ̀ jù lọ pẹ̀lú àpò owó àti ìdúnàádúrà. Apá kọ̀ọ̀kan sọ ohun tí o máa rí àti ohun tí o yẹ kí o ṣe.",
+    "contents": "Lórí ojú-ìwé yìí",
+    "symptomLabel": "Ohun tí o rí:",
+    "fixLabel": "Ohun tí o yẹ kí o ṣe",
+    "stillStuckTitle": "Ṣé ó ṣì ń ṣòro?",
+    "stillStuckBody": "Wò bóyá iṣẹ́ náà ń ṣiṣẹ́, tàbí ka ìdáhùn sí àwọn ìbéèrè tí ó wọ́pọ̀. Kò sí ohunkóhun níbí tí ó ń béèrè kọ́kọ́rọ́ àṣírí rẹ, kò sì yẹ kí ẹnikẹ́ni tí ń ràn ọ́ lọ́wọ́ béèrè rẹ̀.",
+    "statusLink": "Ipò iṣẹ́",
+    "faqLink": "Àwọn ìbéèrè",
+    "howItWorksLink": "Bí ó ṣe ń ṣiṣẹ́",
+    "topics": {
+      "noWallet": {
+        "title": "A kò rí àpò owó",
+        "symptom": "Ìsopọ̀ kò fi àpò owó kankan hàn, tàbí ó sọ pé kò sí èyí tí a fi sórí ẹ̀rọ.",
+        "steps": {
+          "1": "Fi àpò owó Stellar sórí ẹ̀rọ: Freighter lórí aṣàwákiri kọ̀mpútà, tàbí LOBSTR lórí fóònù. Lẹ́yìn náà, tún ojú-ìwé yìí gbé.",
+          "2": "Tàbí lo àpò owó passkey, tí ó wà nínú aṣàwákiri rẹ tí kò sì nílò ìfisórí.",
+          "3": "Bí a bá ti fi àpò owó sórí ẹ̀rọ ṣùgbọ́n kò hàn, ṣí i kí o sì rí i dájú pé ó gba ojú-òpó yìí láàyè."
+        }
+      },
+      "lowXlm": {
+        "title": "XLM kò tó",
+        "symptom": "Àkójọ àpò owó sọ pé àkọ́ọ̀lù kò ní owó tàbí XLM kò tó, tàbí ìdúnàádúrà kùnà pẹ̀lú “underfunded” tàbí “account not found”.",
+        "steps": {
+          "1": "Gbogbo àkọ́ọ̀lù Stellar nílò XLM díẹ̀: iye tó kéré jù kí ó lè wà, àti owó nẹ́tíwọ́kì kékeré fún ìdúnàádúrà kọ̀ọ̀kan.",
+          "2": "Fi XLM ránṣẹ́ sí àpò owó láti ọjà pàṣípààrọ̀ tàbí àpò owó mìíràn. Lórí testnet, lo ìjápọ̀ Friendbot nínú àkójọ àpò owó.",
+          "3": "Gbìyànjú lẹ́ẹ̀kan sí i nígbà tí iye owó bá ti hàn nínú àpò owó rẹ."
+        }
+      },
+      "noTrustline": {
+        "title": "Àpò owó kò lè di USDC mú",
+        "symptom": "A ní kí o fi USDC kún un, tàbí àṣìṣe kan mẹ́nu ba trustline.",
+        "steps": {
+          "1": "Tẹ Fi USDC kún un kí o sì fọwọ́ sí ìbéèrè náà nínú àpò owó rẹ. Èyí fi trustline kún un, tí ó jẹ́ kí àpò owó lè di USDC mú.",
+          "2": "Trustline máa ń di XLM 0.5 mú gẹ́gẹ́ bí ìpamọ́, nítorí náà rí i dájú pé XLM díẹ̀ wà nínú àpò owó ná."
+        }
+      },
+      "lowUsdc": {
+        "title": "USDC kò tó",
+        "symptom": "Ìsanwó kùnà pẹ̀lú “Kò sí USDC tó tó”, tàbí iye owó tí ó hàn kéré sí iye tí a fẹ́ san.",
+        "steps": {
+          "1": "Ṣàyẹ̀wò iye USDC nínú àpò owó rẹ.",
+          "2": "Fi USDC kún un, tàbí dín iye owó tàbí iye bọ́ńbù kù.",
+          "3": "Lórí testnet, gba USDC ìdánwò láti orísun ìdánwò lórí Àwọn bọ́ńbù mi."
+        }
+      },
+      "rejectedSignature": {
+        "title": "A kọ ìfọwọ́sí",
+        "symptom": "Kò sí ohun tí ó ṣẹlẹ̀ lẹ́yìn tí o tẹ bọ́tìnnì, tàbí àpò owó sọ pé a kọ ìbéèrè náà tàbí fagilé e.",
+        "steps": {
+          "1": "Wá fèrèsé àpò owó: ó lè wà lẹ́yìn èyí, tàbí kí ó máa dúró lábẹ́ àmì àfikún aṣàwákiri.",
+          "2": "Bí o bá kọ̀ ọ́ láìmọ̀ọ́mọ̀, tẹ bọ́tìnnì náà lẹ́ẹ̀kan sí i kí o sì fọwọ́ sí i. A kò fi nǹkan kan ránṣẹ́ nígbà tí a kọ ìbéèrè náà.",
+          "3": "Rí i dájú pé ìbéèrè náà bá ohun tí o ń retí mu kí o tó fọwọ́ sí i. Ètò yìí máa ń ṣàyẹ̀wò gbogbo ìdúnàádúrà kí ó tó béèrè lọ́wọ́ rẹ, kò sì ní béèrè kọ́kọ́rọ́ àṣírí rẹ láé."
+        }
+      },
+      "wrongNetwork": {
+        "title": "Àpò owó wà lórí nẹ́tíwọ́kì mìíràn",
+        "symptom": "Àwọn ìdúnàádúrà kùnà lẹ́sẹ̀kẹsẹ̀, tàbí iye owó yàtọ̀ sí èyí tí àpò owó rẹ fi hàn.",
+        "steps": {
+          "1": "Fi àmì nẹ́tíwọ́kì tí ó wà lókè (testnet tàbí mainnet) wé nẹ́tíwọ́kì tí a yàn nínú àpò owó rẹ.",
+          "2": "Yí àpò owó padà sí nẹ́tíwọ́kì kan náà, lẹ́yìn náà tún ojú-ìwé yìí gbé."
+        }
+      },
+      "apiDown": {
+        "title": "Dátà kò gbé",
+        "symptom": "Àwọn àkójọ wà ní òfo, tàbí wọ́n fi “Cannot reach the API” tàbí “Failed to fetch” hàn.",
+        "steps": {
+          "1": "Ṣàyẹ̀wò ìsopọ̀ íńtánẹ́ẹ̀tì rẹ, lẹ́yìn náà tún ojú-ìwé náà gbé.",
+          "2": "Ṣí ojú-ìwé Ipò láti rí bóyá indexer ń ṣiṣẹ́ tí ó sì wà ní ìbámu. Sáfà tí ó ń sùn lè gba ìṣẹ́jú kan kí ó tó jí.",
+          "3": "Owó rẹ wà ní ààbò ní àkókò yìí: àwọn bọ́ńbù wà lórí chain, ojú-ìwé bọ́ńbù sì lè kà á tààrà láti orí chain."
+        }
+      },
+      "transactionFailed": {
+        "title": "A kọ ìdúnàádúrà",
+        "symptom": "Nẹ́tíwọ́kì tàbí àdéhùn kọ ìbéèrè kan, nígbà púpọ̀ pẹ̀lú nọ́mbà àṣìṣe.",
+        "steps": {
+          "1": "Ka ọ̀rọ̀ náà: ọ̀pọ̀ àṣìṣe àdéhùn máa ń sọ ohun tí a kò tíì gbà láàyè, bí àkókò àtakò tí ó ṣì ṣí sílẹ̀.",
+          "2": "Tún ojú-ìwé náà gbé, nítorí bọ́ńbù náà lè ti yí padà láti ìgbà tí ó gbé, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.",
+          "3": "Bí ó bá ń kùnà síbẹ̀, kọ nọ́mbà àṣìṣe sílẹ̀ kí o sì wo àwọn ìbéèrè tàbí ojú-ìwé Ipò."
+        }
+      }
+    }
+  }
+}

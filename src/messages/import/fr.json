@@ -1,0 +1,113 @@
+{
+  "import": {
+    "back": "Retour à Mes bons",
+    "title": "Financer des bons depuis une liste",
+    "intro": "Chargez un fichier CSV ou JSON de patients, cliniques et services pour préparer jusqu'à {max} bons à la fois. Chaque ligne est d'abord vérifiée ici, et rien n'est signé avant que vous ayez relu le lot et appuyé sur Financer.",
+    "privacy": "Le fichier est lu sur cet appareil et n'est jamais envoyé. Les références et clés des patients n'atteignent la chaîne que sous forme de",
+    "step1": "1. Charger les bénéficiaires",
+    "formatTitle": "Format du fichier",
+    "columns": {
+      "patient": "patient — la référence du patient que vous utilisez (obligatoire ; reste sur cet appareil)",
+      "clinic": "clinic — l'adresse Stellar de la clinique, qui commence par G (obligatoire)",
+      "service": "service — un code de service proposé par la clinique (obligatoire)",
+      "amount": "amount — en USDC ; laissez vide pour le prix affiché, jamais en dessous",
+      "expires": "expires_on (AAAA-MM-JJ) ou expires_in_days — date limite de visite du patient ; 30 jours si vide",
+      "key": "key — la clé secrète propre à ce patient, au moins 32 caractères ; laissez vide pour utiliser la clé du lot ci-dessous"
+    },
+    "formatJson": "Le JSON fonctionne aussi : une liste d'objets avec les mêmes noms, ou un objet avec une liste « recipients ».",
+    "chooseFile": "Choisir un fichier",
+    "template": "Télécharger un modèle",
+    "pasteLabel": "Ou collez du CSV ou du JSON",
+    "check": "Vérifier le texte collé",
+    "step2": "2. Clé des patients",
+    "keyHelp": "Les lignes sans clé propre utilisent celle-ci pour calculer la référence du bénéficiaire de chaque patient. Utilisez la clé que vous employez déjà pour ces patients, ou générez-en une nouvelle.",
+    "keyLabel": "Clé du lot",
+    "generateKey": "Générer",
+    "keyShort": "La clé doit comporter au moins {min} caractères.",
+    "keyKeep": "Conservez cette clé en lieu sûr. Avec chaque référence de patient, elle vous permettra de retrouver ses soins plus tard.",
+    "copyKey": "Copier la clé du lot",
+    "step3": "3. Vérifier",
+    "summary": "Lignes prêtes : {ready} sur {rows}. Problèmes trouvés : {issues}.",
+    "issuesTitle": {
+      "one": "{count} problème à corriger. Ces lignes ne seront pas financées :",
+      "many": "{count} problèmes à corriger. Ces lignes ne seront pas financées :",
+      "other": "{count} problèmes à corriger. Ces lignes ne seront pas financées :"
+    },
+    "lineLabel": "Ligne {line} :",
+    "tableCaption": "Bons qui seront créés",
+    "fields": {
+      "line": "Ligne",
+      "patient": "Patient",
+      "clinic": "Clinique",
+      "service": "Service",
+      "amount": "Montant",
+      "expiresOn": "Visite avant le",
+      "expiresInDays": "Jours",
+      "key": "Clé",
+      "status": "État"
+    },
+    "include": "Inclure",
+    "funded": "Financé",
+    "fundedAs": "Bon n° {id}",
+    "failed": "Échec",
+    "step4": "4. Financer",
+    "toFund": "Bons",
+    "vouchersCount": {
+      "one": "{count} bon",
+      "many": "{count} bons",
+      "other": "{count} bons"
+    },
+    "total": "Total mis en séquestre",
+    "signNote": "Votre portefeuille vous demande d'approuver chaque bon séparément ({count} au total). Chacun est vérifié auprès du contrat avant de vous être présenté.",
+    "lowBalance": "Votre portefeuille détient {balance} USDC, moins que les {total} USDC nécessaires à ce lot.",
+    "noTrustline": "Ce portefeuille ne peut pas encore détenir d'USDC. Ajoutez d'abord des USDC depuis la page d'une clinique.",
+    "needKey": "Saisissez ou générez une clé du lot, ou donnez une clé à chaque ligne, avant de financer.",
+    "progress": "Financement du bon {current} sur {total}. Vérifiez votre portefeuille.",
+    "connect": "Connecter le portefeuille pour financer",
+    "funding": "Financement…",
+    "fund": {
+      "one": "Financer {count} bon",
+      "many": "Financer {count} bons",
+      "other": "Financer {count} bons"
+    },
+    "retry": {
+      "one": "Réessayer le bon restant ({count})",
+      "many": "Réessayer les {count} bons restants",
+      "other": "Réessayer les {count} bons restants"
+    },
+    "fundedSummary": {
+      "one": "{count} bon financé.",
+      "many": "{count} bons financés.",
+      "other": "{count} bons financés."
+    },
+    "viewFunded": "Les voir dans Mes bons",
+    "failedRow": "Arrêt à la ligne {line} : {error} Les lignes suivantes n'ont pas été tentées.",
+    "issues": {
+      "emptyFile": "Le fichier ne contient aucune ligne de bénéficiaire.",
+      "tooLarge": "Le fichier dépasse {max}. Découpez-le en fichiers plus petits.",
+      "tooManyRows": "Le fichier compte {count} lignes ; un lot en contient au plus {max}. Découpez-le en fichiers plus petits.",
+      "unreadableJson": "Ce n'est pas du JSON valide.",
+      "notAList": "Le JSON doit être une liste de bénéficiaires, ou un objet avec une liste « recipients ».",
+      "notAnObject": "Cet élément n'est pas un objet avec des champs de bénéficiaire.",
+      "unclosedQuote": "Une valeur entre guillemets commence ici mais ne se termine jamais.",
+      "missingColumn": "L'en-tête n'a pas de colonne « {column} ».",
+      "missingValue": "« {column} » est vide.",
+      "invalidClinic": "« {value} » n'est pas une adresse Stellar (56 caractères, commençant par G).",
+      "unknownClinic": "Aucune clinique vérifiée n'a l'adresse {value}.",
+      "inactiveClinic": "{clinic} n'est pas active et ne peut donc pas recevoir de bons.",
+      "invalidService": "« {value} » n'est pas un code de service (un nombre entier).",
+      "unknownService": "{clinic} ne propose pas le service {code}.",
+      "inactiveService": "{service} n'est pas proposé en ce moment.",
+      "invalidAmount": "« {value} » n'est pas un montant en USDC.",
+      "tooManyDecimals": "{value} a plus de 7 décimales.",
+      "belowPrice": "Le montant est inférieur au prix affiché de {price} $.",
+      "invalidDate": "« {value} » n'est pas une date au format AAAA-MM-JJ.",
+      "pastDate": "{value} est déjà passé.",
+      "invalidDays": "« {value} » doit être un nombre entier de jours entre 1 et {max}.",
+      "bothExpiries": "Indiquez expires_on ou expires_in_days, pas les deux.",
+      "shortKey": "La clé doit comporter au moins {min} caractères.",
+      "noKey": "Cette ligne n'a pas de clé et aucune clé du lot n'est saisie.",
+      "duplicate": "Même patient, clinique et service qu'à la ligne {line}."
+    }
+  }
+}

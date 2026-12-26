@@ -11,10 +11,10 @@ import { WidgetBoundary } from './WidgetBoundary';
  *
  * A widget that throws is replaced by a fallback inside its own box, the
  * page around it keeps rendering, and the error is handed to Sentry —
- * mocked here at the module boundary, as the SDK is a no-op in tests.
+ * mocked here at the module boundary, as reporting is off in tests.
  */
 const captureException = vi.hoisted(() => vi.fn());
-vi.mock('@sentry/browser', () => ({ captureException }));
+vi.mock('@/lib/sentry', () => ({ reportError: captureException }));
 
 let shouldThrow = true;
 let thrown = new Error('chart exploded');
@@ -68,6 +68,7 @@ describe('WidgetBoundary', () => {
     expect(screen.getByText('Protocol statistics')).toBeTruthy();
     expect(screen.getByText('Clinics by country')).toBeTruthy();
     expect(screen.queryByText('Chart drawn')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Report a bug' })).toBeTruthy();
   });
 
   it('reports the error with the widget it came from', () => {

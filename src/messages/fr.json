@@ -81,7 +81,10 @@
         "faq": "Questions fréquentes",
         "privacy": "Informations de confidentialité",
         "adminLabel": "Admin",
-        "admin": "Administration"
+        "admin": "Administration",
+        "help": "Résoudre les problèmes de portefeuille et de transaction",
+        "inbox": "Ce qui demande votre attention",
+        "import": "Financer des bons depuis un fichier CSV ou JSON"
       }
     },
     "demoTour": {
@@ -238,8 +241,12 @@
     "indexerCatchUp": "Les listes se mettent à jour dès que l'indexeur rattrape son retard.",
     "updateAvailable": "Une nouvelle version est prête.",
     "reloadToUpdate": "Recharger pour mettre à jour",
+    "installAvailable": "Installez SCI Healthcare pour y accéder rapidement.",
+    "installApp": "Installer l’application",
+    "installFailed": "L’installation a échoué. Veuillez réessayer.",
     "mockModeBadge": "Données fictives",
-    "mockModeBanner": "Mode de développement fictif actif : développement sans portefeuille ni serveur. Toutes les transactions et données sont simulées."
+    "mockModeBanner": "Mode de développement fictif actif : développement sans portefeuille ni serveur. Toutes les transactions et données sont simulées.",
+    "howToFix": "Comment résoudre ce problème"
   },
   "social": {
     "footer": "SCI Healthcare — bons de soins sur Stellar",
@@ -269,7 +276,11 @@
     "attesters": "Attestateurs",
     "privacy": "Confidentialité",
     "docs": "Documentation",
-    "sponsor": "Mécènes"
+    "sponsor": "Mécènes",
+    "help": "Aide",
+    "inbox": "À traiter",
+    "import": "Financer depuis une liste",
+    "inboxAllRoles": "Voir tout ce qui attend ce portefeuille."
   },
   "language": {
     "en": "English",
@@ -679,6 +690,26 @@
     "loadingError": "Impossible de charger les données de gouvernance. L'indexeur est peut-être indisponible.",
     "contract": "Contrat"
   },
+  "sessionRestore": {
+    "restored": "Vous revoilà où vous en étiez : c'est l'écran que vous consultiez avant le rechargement de l'application.",
+    "interruptedTx": "Une transaction était encore en cours à la fermeture de la page. Elle n'a pas été renvoyée — vérifiez si elle a abouti avant de réessayer.",
+    "viewHistory": "Voir l'historique du portefeuille"
+  },
+  "diagnostics": {
+    "title": "Diagnostic",
+    "subtitle": "Copiez ces informations dans votre message au support. Elles décrivent cette application et ce navigateur — pas vous, votre portefeuille ni un patient.",
+    "copy": "Copier le dossier de support",
+    "copied": "Dossier de support copié. Collez-le dans votre message au support.",
+    "copyFailed": "Copie automatique impossible. Sélectionnez le texte dans la zone et copiez-le vous-même.",
+    "bundleLabel": "Dossier de support",
+    "recentErrors": "Erreurs récentes dans cet onglet : {count}",
+    "clearErrors": "Effacer les erreurs récentes",
+    "includedTitle": "Ce qui est inclus",
+    "included": "Version et build de l'application, le réseau, les serveurs API et RPC (adresse seulement), le type de votre portefeuille (jamais son adresse), les options activées du build, le navigateur, la langue et la taille d'écran, et les derniers messages d'erreur de cet onglet.",
+    "excludedTitle": "Ce qui n'est jamais inclus",
+    "excluded": "Adresses de portefeuille, clés secrètes, identifiants ou clés de patient, références de bénéficiaire, numéros de bon, montants, patients enregistrés, notes du personnel et tout ce qui a été saisi dans un formulaire. Les messages d'erreur sont nettoyés de tout ce qui ressemble à une clé ou une référence avant d'être conservés.",
+    "statusLink": "Vérifier si le service lui-même fonctionne"
+  },
   "admin": {
     "split": {
       "button": "Partager le dépôt",
@@ -976,5 +1007,66 @@
       "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
       "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
     }
+  },
+  "scanDesk": {
+    "batchInstructions": "Scannez le pass de chaque patient à la suite. Chaque bon est ajouté au lot ci-dessous ; vérifiez-les une fois terminé.",
+    "batchToggle": "Scan par lot",
+    "batchToggleHint": "garde la caméra ouverte et met chaque bon en file",
+    "batch": {
+      "added": "#{id} ajouté au lot.",
+      "duplicate": "#{id} est déjà dans le lot.",
+      "full": "Le lot est plein ({max} bons). Vérifiez-le avant de scanner davantage."
+    },
+    "manualCodePrompt": "Code de présence (seulement si le pass en affiche un)",
+    "invalidVoucher": "Ce n'est ni un numéro de bon, ni un lien de bon, ni un pass patient.",
+    "invalidPresenceCode": "Un code de présence compte 32 caractères : chiffres 0–9 et lettres a–f. Comparez-le au pass du patient.",
+    "addToBatch": "Ajouter",
+    "batchCount": {
+      "one": "{count} bon dans ce lot",
+      "other": "{count} bons dans ce lot"
+    },
+    "batchListLabel": "Bons de ce lot",
+    "removeFromBatch": "Retirer #{id} du lot",
+    "reviewBatch": {
+      "one": "Vérifier {count} bon scanné",
+      "other": "Vérifier {count} bons scannés"
+    },
+    "review": {
+      "title": "Bons scannés ({count})",
+      "queuedBadge": "{count} en file",
+      "clear": "Vider le lot",
+      "hint": "Bons scannés en mode lot. Réclamez ou réglez chacun ici, puis retirez-le une fois traité.",
+      "presenceCaptured": "Code de présence enregistré",
+      "remove": "Retirer",
+      "otherClinic": "Ce bon a été émis pour une autre clinique : ce bureau ne peut pas le réclamer.",
+      "loadFailed": "Le bon #{id} n'a pas pu être chargé. Vérifiez le numéro ou retirez-le du lot.",
+      "loading": "Chargement du bon #{id}…"
+    }
+  },
+  "filterPresets": {
+    "label": "Filtres enregistrés",
+    "saveCurrent": "Enregistrer ces filtres",
+    "nameLabel": "Nom de ces filtres",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "remove": "Supprimer les filtres « {name} »",
+    "result": {
+      "saved": "« {name} » enregistré.",
+      "updated": "« {name} » mis à jour.",
+      "removed": "« {name} » supprimé.",
+      "full": "Vous pouvez garder {max} filtres par liste. Supprimez-en un d'abord.",
+      "failed": "Ce navigateur n'a pas pu enregistrer la modification. Le stockage est-il bloqué ?"
+    }
+  },
+  "localData": {
+    "title": "Raccourcis enregistrés",
+    "note": "Les filtres que vous avez nommés, vos cliniques favorites et les bons ouverts récemment. Les clés de patient, portefeuilles, réclamations en attente et notes du personnel ne sont pas inclus et ne sont jamais effacés par ce bouton.",
+    "export": "Exporter les raccourcis",
+    "clear": "Effacer les raccourcis",
+    "confirmTitle": "Effacer les raccourcis enregistrés ?",
+    "confirmBody": "Vos filtres enregistrés, cliniques favorites et bons récents seront supprimés de cet appareil. Cette action est irréversible.",
+    "confirm": "Effacer les raccourcis",
+    "cleared": "Raccourcis effacés.",
+    "clearFailed": "Ce navigateur n'a pas pu effacer les raccourcis. Le stockage est-il bloqué ?"
   }
 }

@@ -1,4 +1,65 @@
 {
+  "scanDesk": {
+    "batchInstructions": "Yẹ̀wò pásì aláìsàn kọ̀ọ̀kan ní ọ̀kọ̀ọ̀kan. A ó fi vóṣà kọ̀ọ̀kan kún àkójọ ìsàlẹ̀; ṣàyẹ̀wò wọn nígbà tí o bá parí.",
+    "batchToggle": "Yẹ̀wò ní àkójọ",
+    "batchToggleHint": "kámẹ́rà á wà ní ṣíṣí, a ó sì to vóṣà kọ̀ọ̀kan sí ìlà",
+    "batch": {
+      "added": "A ti fi #{id} kún àkójọ.",
+      "duplicate": "#{id} ti wà nínú àkójọ tẹ́lẹ̀.",
+      "full": "Àkójọ ti kún (vóṣà {max}). Ṣàyẹ̀wò rẹ̀ kí o tó yẹ̀wò sí i."
+    },
+    "manualCodePrompt": "Kóòdù ìwà-níbẹ̀ (bí pásì bá ní ọ̀kan nìkan)",
+    "invalidVoucher": "Èyí kì í ṣe nọ́mbà vóṣà, ìjápọ̀ vóṣà tàbí pásì aláìsàn.",
+    "invalidPresenceCode": "Kóòdù ìwà-níbẹ̀ ní ohun kíkọ 32: nọ́mbà 0–9 àti lẹ́tà a–f. Fi wé pásì aláìsàn.",
+    "addToBatch": "Fi kún",
+    "batchCount": {
+      "one": "Vóṣà {count} nínú àkójọ yìí",
+      "other": "Vóṣà {count} nínú àkójọ yìí"
+    },
+    "batchListLabel": "Àwọn vóṣà nínú àkójọ yìí",
+    "removeFromBatch": "Yọ #{id} kúrò nínú àkójọ",
+    "reviewBatch": {
+      "one": "Ṣàyẹ̀wò vóṣà {count} tí a yẹ̀wò",
+      "other": "Ṣàyẹ̀wò vóṣà {count} tí a yẹ̀wò"
+    },
+    "review": {
+      "title": "Àwọn vóṣà tí a yẹ̀wò ({count})",
+      "queuedBadge": "{count} nínú ìlà",
+      "clear": "Pa àkójọ rẹ́",
+      "hint": "Àwọn vóṣà tí a yẹ̀wò ní àkójọ. Béèrè tàbí sanwó fún ọ̀kọ̀ọ̀kan níbí, kí o sì yọ ọ́ kúrò lẹ́yìn tí o bá parí rẹ̀.",
+      "presenceCaptured": "A ti gba kóòdù ìwà-níbẹ̀",
+      "remove": "Yọ kúrò",
+      "otherClinic": "Ilé-ìwòsàn mìíràn ni a fún ní vóṣà yìí, nítorí náà tábìlì yìí kò lè béèrè rẹ̀.",
+      "loadFailed": "A kò lè gbé vóṣà #{id} wá. Ṣàyẹ̀wò nọ́mbà náà, tàbí yọ ọ́ kúrò nínú àkójọ.",
+      "loading": "Ń gbé vóṣà #{id} wá…"
+    }
+  },
+  "filterPresets": {
+    "label": "Àwọn àlẹ̀mọ́ tí a fipamọ́",
+    "saveCurrent": "Fi àwọn àlẹ̀mọ́ yìí pamọ́",
+    "nameLabel": "Orúkọ fún àwọn àlẹ̀mọ́ yìí",
+    "save": "Fi pamọ́",
+    "cancel": "Fagilé",
+    "remove": "Pa àlẹ̀mọ́ “{name}” rẹ́",
+    "result": {
+      "saved": "A ti fi “{name}” pamọ́.",
+      "updated": "A ti ṣe àtúnṣe “{name}”.",
+      "removed": "A ti pa “{name}” rẹ́.",
+      "full": "O lè fi àlẹ̀mọ́ {max} pamọ́ fún àtòkọ kọ̀ọ̀kan. Kọ́kọ́ pa ọ̀kan rẹ́.",
+      "failed": "Aṣàwákiri yìí kò lè fi àyípadà náà pamọ́. Ṣé a ti dí ibi ìpamọ́?"
+    }
+  },
+  "localData": {
+    "title": "Àwọn ọ̀nà àbùjá tí a fipamọ́",
+    "note": "Àwọn àlẹ̀mọ́ tí o fún lórúkọ, ilé-ìwòsàn tí o fẹ́ràn àti vóṣà tí o ṣí láìpẹ́. Kọ́kọ́rọ́ aláìsàn, àpamọ́wọ́, ìbéèrè tó ń dúró àti àkọsílẹ̀ òṣìṣẹ́ kò sí níbí, bọ́tìnì yìí kò sì ní pa wọ́n rẹ́ láé.",
+    "export": "Gbé àwọn ọ̀nà àbùjá jáde",
+    "clear": "Pa àwọn ọ̀nà àbùjá rẹ́",
+    "confirmTitle": "Ṣé kí a pa àwọn ọ̀nà àbùjá rẹ́?",
+    "confirmBody": "Èyí yóò yọ àwọn àlẹ̀mọ́ rẹ, ilé-ìwòsàn tí o fẹ́ràn àti vóṣà àìpẹ́ kúrò lórí ẹ̀rọ yìí. Kò ṣeé dá padà.",
+    "confirm": "Pa àwọn ọ̀nà àbùjá rẹ́",
+    "cleared": "A ti pa àwọn ọ̀nà àbùjá rẹ́.",
+    "clearFailed": "Aṣàwákiri yìí kò lè pa àwọn ọ̀nà àbùjá rẹ́. Ṣé a ti dí ibi ìpamọ́?"
+  },
   "nav": {
     "clinics": "Àwọn kílíníkì",
     "howItWorks": "Bí ó ṣe ń ṣiṣẹ́",
@@ -10,7 +71,11 @@
     "attesters": "Àwọn olùjẹ́rìí",
     "privacy": "Àṣírí",
     "docs": "Àwọn ìwé",
-    "sponsor": "Onígbọ̀wọ́"
+    "sponsor": "Onígbọ̀wọ́",
+    "help": "Ìrànlọ́wọ́",
+    "inbox": "Ohun tó ń dúró",
+    "import": "Sanwó láti inú àkójọ",
+    "inboxAllRoles": "Wo gbogbo ohun tí ó ń dúró de àpò owó yìí."
   },
   "footer": {
     "testnetDisclaimer": "Ìgbékalẹ̀ Testnet. Kò sí owó gidi, àti pé kò sí ìsọfúnni ìlera aláìsàn tí a tọ́jú lórí ẹ̀wọ̀n — àwọn vóṣà ń tọ́ka sí ẹ̀ka iṣẹ́ àti ìtọ́kasí olùjẹ́rè tí kò fi orúkọ hàn nìkan.",
@@ -35,7 +100,11 @@
     "updateAvailable": "Ẹ̀yà tuntun ti ṣetán.",
     "reloadToUpdate": "Tún ojú-ìwé gbé láti ṣe àtúnṣe",
     "mockModeBadge": "Àwọn Àkọsílẹ̀ Àwòkọ́ṣe",
-    "mockModeBanner": "Ipo ìdàgbàsókè àwòkọ́ṣe ti ń ṣiṣẹ́: ìdàgbàsókè láìsí àpamọ́wọ́ tàbí ẹ̀rọ abẹ́lé. Gbogbo ìgbòkègbodò àti àkọsílẹ̀ jẹ́ àṣedánwò."
+    "mockModeBanner": "Ipo ìdàgbàsókè àwòkọ́ṣe ti ń ṣiṣẹ́: ìdàgbàsókè láìsí àpamọ́wọ́ tàbí ẹ̀rọ abẹ́lé. Gbogbo ìgbòkègbodò àti àkọsílẹ̀ jẹ́ àṣedánwò.",
+    "installAvailable": "Fi SCI Healthcare sí ẹ̀rọ rẹ fún ìráàyèsí kíákíá.",
+    "installApp": "Fi ohun èlò náà sí ẹ̀rọ",
+    "installFailed": "A kò lè fi ohun èlò náà sí ẹ̀rọ. Jọ̀wọ́ tún gbìyànjú.",
+    "howToFix": "Bí a ṣe lè yanjú èyí"
   },
   "resilience": {
     "noScript": "JavaScript ti wà ní pípa, nítorí náà àwọn kílíníkì, vóṣà àti àpò kò lè wọlé. O ṣì lè ka Bí ó ṣe ń ṣiṣẹ́, àwọn ìbéèrè tó wọ́pọ̀ àti Àṣírí. Tan JavaScript láti lo ìyókù.",
@@ -447,6 +516,26 @@
       "attention": "{count} need attention"
     }
   },
+  "sessionRestore": {
+    "restored": "O ti padà sí ibi tí o wà: èyí ni ojú-ìwé tí o wà kí áàpù tó tún bẹ̀rẹ̀.",
+    "interruptedTx": "Ìdúnàádúrà kan ṣì ń lọ lọ́wọ́ nígbà tí ojú-ìwé náà pa. A kò tún fi ránṣẹ́ — ṣàyẹ̀wò bóyá ó lọ kí o tó tún gbìyànjú.",
+    "viewHistory": "Wo ìtàn àpamọ́wọ́"
+  },
+  "diagnostics": {
+    "title": "Àyẹ̀wò",
+    "subtitle": "Da àwọn àlàyé yìí kọ sínú ìfiránṣẹ́ rẹ sí ẹ̀ka ìrànlọ́wọ́. Wọ́n ṣàpèjúwe áàpù yìí àti aṣàwákiri yìí — kì í ṣe ìwọ, àpamọ́wọ́ rẹ tàbí aláìsàn kankan.",
+    "copy": "Da àkójọ ìrànlọ́wọ́ kọ",
+    "copied": "A ti da àkójọ ìrànlọ́wọ́ kọ. Lẹ̀ ẹ́ mọ́ ìfiránṣẹ́ rẹ sí ẹ̀ka ìrànlọ́wọ́.",
+    "copyFailed": "Kò ṣeé ṣe láti da á kọ fúnra rẹ̀. Yan ọ̀rọ̀ inú àpótí náà kí o sì da á kọ fúnra rẹ.",
+    "bundleLabel": "Àkójọ ìrànlọ́wọ́",
+    "recentErrors": "Àwọn àṣìṣe àìpẹ́ nínú táàbù yìí: {count}",
+    "clearErrors": "Pa àwọn àṣìṣe àìpẹ́ rẹ́",
+    "includedTitle": "Ohun tí ó wà nínú rẹ̀",
+    "included": "Ẹ̀dà àti kíkọ́ áàpù, nẹ́tíwọ́ọ̀kì, àwọn sáàfà API àti RPC (àdírẹ́sì nìkan), irú àpamọ́wọ́ rẹ (kì í ṣe àdírẹ́sì rẹ̀ láé), àwọn ẹ̀yà tí a tàn, aṣàwákiri, èdè àti ìwọ̀n ojú-ìbojú, àti àwọn ìfiránṣẹ́ àṣìṣe àìpẹ́ láti táàbù yìí.",
+    "excludedTitle": "Ohun tí kò sí nínú rẹ̀ láé",
+    "excluded": "Àdírẹ́sì àpamọ́wọ́, kọ́kọ́rọ́ àṣírí, ìdánimọ̀ tàbí kọ́kọ́rọ́ aláìsàn, ìtọ́kasí olùjàǹfààní, nọ́ńbà ìwé-ẹ̀rí, iye owó, àwọn aláìsàn tí a fi pamọ́, àkọsílẹ̀ òṣìṣẹ́ àti ohunkóhun tí a tẹ̀ sínú fọ́ọ̀mù. A máa ń fọ àwọn ìfiránṣẹ́ àṣìṣe mọ́ kúrò nínú ohunkóhun tó dà bí kọ́kọ́rọ́ tàbí ìtọ́kasí kí a tó pa wọ́n mọ́.",
+    "statusLink": "Ṣàyẹ̀wò bóyá iṣẹ́ náà fúnra rẹ̀ ń ṣiṣẹ́"
+  },
   "components": {
     "connectButton": {
       "connecting": "Ń so pọ̀…",
@@ -517,7 +606,10 @@
         "faq": "Àwọn ìbéèrè tó wọ́pọ̀",
         "privacy": "Ìsọfúnni àṣírí",
         "adminLabel": "Alábòójútó",
-        "admin": "Ìṣàkóso"
+        "admin": "Ìṣàkóso",
+        "help": "Yanjú ìṣòro àpò owó àti ìdúnàádúrà",
+        "inbox": "Ohun tó nílò àkíyèsí rẹ",
+        "import": "Sanwó fún àwọn bọ́ńbù láti inú fáìlì CSV tàbí JSON"
       }
     },
     "demoTour": {

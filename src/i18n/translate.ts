@@ -1,30 +1,10 @@
-import en from '@/messages/en.json';
 import {
   defaultLocale,
   localeNumberFormats,
+  messages,
   type Locale,
+  type Messages,
 } from './config';
-
-type Catalogue = Record<string, unknown>;
-
-const catalogueCache: Partial<Record<Locale, Catalogue>> = {
-  en: en as unknown as Catalogue,
-};
-
-const catalogueLoaders: Record<Locale, () => Promise<Catalogue>> = {
-  en: () => Promise.resolve(en as unknown as Catalogue),
-  fr: () => import('@/messages/fr.json').then((module) => module.default as Catalogue),
-  ha: () => import('@/messages/ha.json').then((module) => module.default as Catalogue),
-  sw: () => import('@/messages/sw.json').then((module) => module.default as Catalogue),
-  yo: () => import('@/messages/yo.json').then((module) => module.default as Catalogue),
-};
-
-export async function loadLocaleMessages(locale: Locale): Promise<Catalogue> {
-  if (catalogueCache[locale]) return catalogueCache[locale];
-  const catalogue = await catalogueLoaders[locale]();
-  catalogueCache[locale] = catalogue;
-  return catalogue;
-}
 
 /**
  * Translation core (#5, #278).
@@ -85,17 +65,24 @@ function interpolate(message: string, params?: TranslateParams): string {
  * Resolves a dot-delimited key in `locale`, falling back to English when the
  * translated catalogue is missing it. When the message is a plural bag and
  * `params.count` is a number, the matching plural category is selected.
+ *
+ * `feature` is a catalogue that only some routes load, kept out of the shared
+ * one so its text is not downloaded by every page. It is read first, and the
+ * shared catalogue still answers every key it does not have.
  */
 export function translate(
   locale: Locale,
   path: string,
   params?: TranslateParams,
+  feature?: Messages,
 ): string {
   const keys = path.split('.');
 
-  const catalogue = catalogueCache[locale] ?? catalogueCache[defaultLocale];
-  let value = readPath(catalogue, keys);
-  if (value === undefined) value = readPath(catalogueCache[defaultLocale], keys);
+  const value =
+    readPath(feature?.[locale], keys) ??
+    readPath(messages[locale], keys) ??
+    readPath(feature?.[defaultLocale], keys) ??
+    readPath(messages[defaultLocale], keys);
   if (value === undefined) return path;
 
   if (value && typeof value === 'object') {

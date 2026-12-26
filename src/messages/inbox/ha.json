@@ -1,0 +1,47 @@
+{
+  "inbox": {
+    "title": "Abubuwan da ke bukatar kulawa",
+    "intro": "Duk abin da ke jiran walat ɗin da aka haɗa, a matsayin mai biya, asibiti ko mai shaida. Buɗe abu don ɗaukar mataki.",
+    "connectTitle": "Haɗa walat don ganin abin da ke bukatar kulawarka",
+    "connectBody": "Akwatin yana jera takardun shaida da ke jiran wannan walat, a kowane matsayi da yake da shi.",
+    "connect": "Haɗa walat",
+    "allClear": "Babu abin da ke bukatar kulawarka a yanzu.",
+    "count": {
+      "one": "Abu {count} yana bukatar kulawarka.",
+      "other": "Abubuwa {count} suna bukatar kulawarka."
+    },
+    "serviceCode": "Hidima {code}",
+    "summary": "#{id} · {service} a {clinic} · ${amount}",
+    "roles": {
+      "funder": "A matsayin mai biya",
+      "clinic": "A matsayin asibiti",
+      "attester": "A matsayin mai shaida"
+    },
+    "rolePages": {
+      "funder": "Takardun shaida na",
+      "clinic": "Ofishin asibiti",
+      "attester": "Layin shaida"
+    },
+    "empty": {
+      "funder": "Babu takardar shaida da ka biya da ke bukatarka a yanzu.",
+      "clinic": "Babu abin da wannan walat zai nema ko kammala biya.",
+      "attester": "Babu buƙatun da ke jiran tabbatarwa."
+    },
+    "kinds": {
+      "refund": "Akwai mayar da kuɗi",
+      "reviewClaim": "Buƙata da za a duba kafin biya",
+      "expiringSoon": "Tana gab da ƙarewa — tunatar da majiyyaci",
+      "claim": "Nemi biya bayan an ga majiyyaci",
+      "settle": "A shirye don kammala biya — karɓi kuɗi",
+      "attest": "Buƙata tana jiran tabbatarwarka"
+    },
+    "due": {
+      "refund": "Lokaci {time}",
+      "reviewClaim": "Lokacin ƙalubale zai ƙare {time}",
+      "expiringSoon": "Za ta ƙare {time}",
+      "claim": "Za ta ƙare {time}",
+      "settle": "Lokaci {time}",
+      "attest": "Za a iya mayar wa mai biya {time}"
+    }
+  }
+}

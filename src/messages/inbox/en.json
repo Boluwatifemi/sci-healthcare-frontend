@@ -1,0 +1,47 @@
+{
+  "inbox": {
+    "title": "Needs attention",
+    "intro": "Everything waiting on the connected wallet, as a funder, a clinic or an attester. Open an item to act on it.",
+    "connectTitle": "Connect a wallet to see what needs your attention",
+    "connectBody": "The inbox lists the vouchers waiting on this wallet, across every role it holds.",
+    "connect": "Connect wallet",
+    "allClear": "Nothing needs your attention right now.",
+    "count": {
+      "one": "{count} item needs your attention.",
+      "other": "{count} items need your attention."
+    },
+    "serviceCode": "Service {code}",
+    "summary": "#{id} · {service} at {clinic} · ${amount}",
+    "roles": {
+      "funder": "As a funder",
+      "clinic": "As a clinic",
+      "attester": "As an attester"
+    },
+    "rolePages": {
+      "funder": "My vouchers",
+      "clinic": "Clinic desk",
+      "attester": "Attest queue"
+    },
+    "empty": {
+      "funder": "No voucher you funded needs you right now.",
+      "clinic": "Nothing for this wallet to claim or settle.",
+      "attester": "No claims are waiting for confirmation."
+    },
+    "kinds": {
+      "refund": "Refund available",
+      "reviewClaim": "Claim to review before it settles",
+      "expiringSoon": "Expiring soon — remind the patient",
+      "claim": "Claim once the patient is seen",
+      "settle": "Ready to settle — collect payment",
+      "attest": "Claim awaiting your confirmation"
+    },
+    "due": {
+      "refund": "Due {time}",
+      "reviewClaim": "Dispute window closes {time}",
+      "expiringSoon": "Expires {time}",
+      "claim": "Expires {time}",
+      "settle": "Due {time}",
+      "attest": "Refundable to the funder {time}"
+    }
+  }
+}

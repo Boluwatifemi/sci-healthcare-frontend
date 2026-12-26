@@ -38,6 +38,7 @@ export const STATIC_PATHS = [
   '/',
   '/how-it-works',
   '/faq',
+  '/help',
   '/services',
   '/stats',
   '/attesters',
@@ -50,7 +51,7 @@ export const STATIC_PATHS = [
  * voucher detail pages. Voucher ids are shareable links, not content, and
  * `/my` and `/admin` are behind a wallet.
  */
-const PRIVATE_PREFIXES = ['/admin', '/my', '/vouchers', '/clinic', '/attest'] as const;
+const PRIVATE_PREFIXES = ['/admin', '/my', '/vouchers', '/clinic', '/attest', '/inbox'] as const;
 
 /** The build-time values that decide the public origin. */
 export type SitemapEnv = Partial<

@@ -25,9 +25,11 @@ import { registry, voucher as protocol, type ProviderStanding } from '@/lib/prot
 import {
   VOUCHER_STATUSES,
   filterVouchers,
+  serviceOptions,
   statusCounts,
 } from '@/lib/voucher-filters';
 import { useWallet } from '@/lib/wallet';
+import type { VoucherAdvancedFilterKey } from '@/components/my-vouchers/VoucherAdvancedFilters';
 import { useToast } from '@/components/Toast';
 import { ExplorerLink } from '@/components/ui';
 import { useLocaleContext } from '@/i18n/LocaleContext';
@@ -47,13 +49,20 @@ const subscribeToTimeZone = () => () => {};
 const getBrowserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const getServerTimeZone = (): null => null;
 
+const NO_ADVANCED_FILTERS: Record<VoucherAdvancedFilterKey, string> = {
+  fromDate: '',
+  toDate: '',
+  minAmount: '',
+  maxAmount: '',
+  serviceCode: '',
+};
+
 export function useClinicDesk() {
   const router = useRouter();
   const { address, signTransaction, connect } = useWallet();
   const { t, locale } = useLocaleContext();
 
   const [busy, setBusy] = useState(false);
-  const [scannerOpen, setScannerOpen] = useState(false);
   const toast = useToast();
 
   const [name, setName] = useState('');
@@ -65,6 +74,7 @@ export function useClinicDesk() {
 
   const [statusFilter, setStatusFilter] = useState<VoucherStatus | null>(null);
   const [search, setSearch] = useState('');
+  const [advanced, setAdvanced] = useState(NO_ADVANCED_FILTERS);
   const [settleAllBusy, setSettleAllBusy] = useState(false);
   const [settleProgress, setSettleProgress] = useState<{
     done: number;
@@ -240,12 +250,24 @@ export function useClinicDesk() {
     status: statusFilter,
     clinic: null,
     search,
+    ...advanced,
+    serviceCode: advanced.serviceCode ? Number(advanced.serviceCode) : null,
   });
-  const filtering = statusFilter !== null || search.trim() !== '';
+  const filtering =
+    statusFilter !== null ||
+    search.trim() !== '' ||
+    Object.values(advanced).some(Boolean);
+  const advancedFilters = {
+    ...advanced,
+    services: serviceOptions(vouchers),
+    onChange: (key: VoucherAdvancedFilterKey, value: string) =>
+      setAdvanced((current) => ({ ...current, [key]: value })),
+  };
 
   function clearFilters() {
     setStatusFilter(null);
     setSearch('');
+    setAdvanced(NO_ADVANCED_FILTERS);
   }
 
   return {
@@ -256,8 +278,6 @@ export function useClinicDesk() {
     t,
     locale,
     busy,
-    scannerOpen,
-    setScannerOpen,
     name,
     setName,
     country,
@@ -306,6 +326,7 @@ export function useClinicDesk() {
     counts,
     statusTabs,
     filtering,
+    advancedFilters,
     clearFilters,
   };
 }

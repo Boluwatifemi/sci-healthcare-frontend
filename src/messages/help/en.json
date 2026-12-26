@@ -1,0 +1,86 @@
+{
+  "help": {
+    "title": "Help and troubleshooting",
+    "intro": "Fixes for the problems people most often hit with wallets and transactions. Each section says what you will see and what to do about it.",
+    "contents": "On this page",
+    "symptomLabel": "What you see:",
+    "fixLabel": "What to do",
+    "stillStuckTitle": "Still stuck?",
+    "stillStuckBody": "Check whether the service is running, or read the answers to common questions. Nothing here asks for your secret key, and no one helping you should either.",
+    "statusLink": "Service status",
+    "faqLink": "FAQ",
+    "howItWorksLink": "How it works",
+    "topics": {
+      "noWallet": {
+        "title": "No wallet found",
+        "symptom": "Connecting shows no wallets, or says none is installed.",
+        "steps": {
+          "1": "Install a Stellar wallet: Freighter in a desktop browser, or LOBSTR on a phone. Reload this page afterwards.",
+          "2": "Or use the passkey wallet, which lives in your browser and needs no install.",
+          "3": "If a wallet is installed but not listed, unlock it and check that it allows this site."
+        }
+      },
+      "lowXlm": {
+        "title": "Not enough XLM",
+        "symptom": "The wallet menu says the account is unfunded or low on XLM, or a transaction fails with “underfunded” or “account not found”.",
+        "steps": {
+          "1": "Every Stellar account needs a little XLM: a minimum balance to exist, plus a small network fee for each transaction.",
+          "2": "Send XLM to the wallet from an exchange or another wallet. On testnet, use the Friendbot link in the wallet menu.",
+          "3": "Try again once the balance shows in your wallet."
+        }
+      },
+      "noTrustline": {
+        "title": "Wallet cannot hold USDC",
+        "symptom": "You are asked to add USDC, or an error mentions a trustline.",
+        "steps": {
+          "1": "Press Add USDC and approve the request in your wallet. This adds a trustline, which lets the wallet hold USDC.",
+          "2": "A trustline locks 0.5 XLM as a reserve, so make sure the wallet has a little XLM first."
+        }
+      },
+      "lowUsdc": {
+        "title": "Not enough USDC",
+        "symptom": "Funding fails with “Not enough USDC”, or the balance shown is below the amount.",
+        "steps": {
+          "1": "Check the USDC balance in your wallet.",
+          "2": "Top up USDC, or lower the amount or the number of vouchers.",
+          "3": "On testnet, draw test USDC from the faucet on My vouchers."
+        }
+      },
+      "rejectedSignature": {
+        "title": "Signature declined",
+        "symptom": "Nothing happens after you press a button, or the wallet says the request was declined or cancelled.",
+        "steps": {
+          "1": "Look for the wallet's window: it may be behind this one, or waiting under the extension's icon.",
+          "2": "If you declined by mistake, press the button again and approve. Nothing was submitted while the request was declined.",
+          "3": "Check that the request matches what you expect before approving. This app checks every transaction before asking, and never asks for your secret key."
+        }
+      },
+      "wrongNetwork": {
+        "title": "Wallet on the wrong network",
+        "symptom": "Transactions fail straight away, or balances differ from what your wallet shows.",
+        "steps": {
+          "1": "Compare the network badge in the header (testnet or mainnet) with the network selected in your wallet.",
+          "2": "Switch the wallet to the same network, then reload this page."
+        }
+      },
+      "apiDown": {
+        "title": "Data not loading",
+        "symptom": "Lists stay empty, or show “Cannot reach the API” or “Failed to fetch”.",
+        "steps": {
+          "1": "Check your internet connection, then reload the page.",
+          "2": "Open the Status page to see whether the indexer is up and in sync. A sleeping server can take a minute to wake.",
+          "3": "Your funds are safe meanwhile: vouchers live on chain, and a voucher page can read its voucher straight from the chain."
+        }
+      },
+      "transactionFailed": {
+        "title": "Transaction rejected",
+        "symptom": "The network or the contract rejected a request, often with an error code.",
+        "steps": {
+          "1": "Read the message: most contract errors say exactly what is not allowed yet, such as a dispute window that is still open.",
+          "2": "Reload the page, since the voucher may have changed since it loaded, then try again.",
+          "3": "If it keeps failing, note the error code and check the FAQ or the Status page."
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 import { useLocaleContext } from '@/i18n/LocaleContext';
@@ -14,6 +15,8 @@ import {
   type WalletPlatform,
 } from '@/lib/wallet-guidance';
 
+import { HelpLink } from './HelpLink';
+import { InboxMenuLink } from './InboxMenuLink';
 import { Button } from './ui';
 import { WalletGuidance } from './WalletGuidance';
 
@@ -233,7 +236,8 @@ export function ConnectButton() {
             <div className="my-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
               <p className="font-semibold">{t('components.connectButton.unfundedTitle')}</p>
               <p className="mt-1 text-[11px] leading-relaxed text-amber-800">
-                {t('components.connectButton.unfundedBody')}
+                {t('components.connectButton.unfundedBody')}{' '}
+                <HelpLink topic="low-xlm" />
               </p>
               {config.network === 'testnet' && (
                 <div className="mt-2">
@@ -263,7 +267,8 @@ export function ConnectButton() {
                     ? `${spendableXlm.toFixed(2)} XLM`
                     : t('components.connectButton.lowXlmUnknown')}
                 </span>
-                {t('components.connectButton.lowXlmBodyAfterAmount')}
+                {t('components.connectButton.lowXlmBodyAfterAmount')}{' '}
+                <HelpLink topic="low-xlm" />
               </p>
               {config.network === 'testnet' && (
                 <div className="mt-2">
@@ -281,6 +286,21 @@ export function ConnectButton() {
               )}
             </div>
           )}
+
+          {/* Needs-attention inbox (#495): mounted only while the menu is
+              open, so its queries never run on page load. */}
+          <div className="border-b border-[var(--color-line)] py-2">
+            <InboxMenuLink onNavigate={() => setOpen(false)} />
+            <Link
+              href="/help"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-medium text-[var(--color-ink-soft)] transition hover:bg-[var(--color-canvas)] hover:text-[var(--color-brand)]"
+            >
+              <span>{t('nav.help')}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
 
           {/* Explorer Link */}
           <div className="py-2">

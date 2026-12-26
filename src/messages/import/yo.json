@@ -1,0 +1,108 @@
+{
+  "import": {
+    "back": "Padà sí Àwọn bọ́ńbù mi",
+    "title": "Sanwó fún àwọn bọ́ńbù láti inú àkójọ",
+    "intro": "Gbé fáìlì CSV tàbí JSON ti àwọn aláìsàn, ilé-ìwòsàn àti iṣẹ́ wọlé láti pèsè bọ́ńbù tó tó {max} lẹ́ẹ̀kan náà. A máa ń ṣàyẹ̀wò ìlà kọ̀ọ̀kan níbí ná, a kò sì ní fọwọ́ sí nǹkan kan títí o fi yẹ àkójọ náà wò tí o sì tẹ Sanwó.",
+    "privacy": "A ń ka fáìlì náà lórí ẹ̀rọ yìí, a kò sì fi ránṣẹ́ láé. Ìtọ́kasí àti kọ́kọ́rọ́ aláìsàn máa ń dé orí chain nìkan gẹ́gẹ́ bí",
+    "step1": "1. Gbé àwọn olùjàǹfààní wọlé",
+    "formatTitle": "Ìrísí fáìlì",
+    "columns": {
+      "patient": "patient — ìtọ́kasí aláìsàn tí o ń lò (dandan; ó wà lórí ẹ̀rọ yìí)",
+      "clinic": "clinic — àdírẹ́sì Stellar ilé-ìwòsàn, tí ó bẹ̀rẹ̀ pẹ̀lú G (dandan)",
+      "service": "service — nọ́mbà iṣẹ́ tí ilé-ìwòsàn ṣe àkójọ rẹ̀ (dandan)",
+      "amount": "amount — ní USDC; fi sílẹ̀ ní òfo fún iye tí a kọ, kò gbọdọ̀ kéré sí i",
+      "expires": "expires_on (YYYY-MM-DD) tàbí expires_in_days — ìgbà tí aláìsàn gbọdọ̀ wá ṣáájú; ọjọ́ 30 bí ó bá wà ní òfo",
+      "key": "key — kọ́kọ́rọ́ àṣírí aláìsàn yìí, ó kéré tán ohun kíkọ 32; fi sílẹ̀ ní òfo láti lo kọ́kọ́rọ́ àkójọ nísàlẹ̀"
+    },
+    "formatJson": "JSON náà ṣiṣẹ́: àkójọ àwọn nǹkan tí ó ní orúkọ kan náà, tàbí nǹkan tí ó ní àkójọ “recipients”.",
+    "chooseFile": "Yan fáìlì",
+    "template": "Ṣe ìgbàsílẹ̀ àpẹẹrẹ",
+    "pasteLabel": "Tàbí lẹ̀ CSV tàbí JSON",
+    "check": "Ṣàyẹ̀wò ọ̀rọ̀ tí o lẹ̀",
+    "step2": "2. Kọ́kọ́rọ́ aláìsàn",
+    "keyHelp": "Àwọn ìlà tí kò ní kọ́kọ́rọ́ tiwọn máa ń lo èyí láti ṣe ìtọ́kasí olùjàǹfààní aláìsàn kọ̀ọ̀kan. Lo kọ́kọ́rọ́ tí o ti ń lò fún àwọn aláìsàn yìí, tàbí ṣe tuntun.",
+    "keyLabel": "Kọ́kọ́rọ́ àkójọ",
+    "generateKey": "Ṣe tuntun",
+    "keyShort": "Kọ́kọ́rọ́ gbọdọ̀ ní ó kéré tán ohun kíkọ {min}.",
+    "keyKeep": "Pa kọ́kọ́rọ́ yìí mọ́ dáadáa. Ìwọ yóò nílò rẹ̀, pẹ̀lú ìtọ́kasí aláìsàn kọ̀ọ̀kan, láti wo ìtọ́jú aláìsàn náà lẹ́yìn.",
+    "copyKey": "Ṣe àdàkọ kọ́kọ́rọ́ àkójọ",
+    "step3": "3. Ṣàyẹ̀wò",
+    "summary": "Ìlà tí ó ṣetán: {ready} nínú {rows}. Ìṣòro tí a rí: {issues}.",
+    "issuesTitle": {
+      "one": "Ìṣòro {count} láti tún ṣe. A kò ní sanwó fún àwọn ìlà yìí:",
+      "other": "Ìṣòro {count} láti tún ṣe. A kò ní sanwó fún àwọn ìlà yìí:"
+    },
+    "lineLabel": "Ìlà {line}:",
+    "tableCaption": "Àwọn bọ́ńbù tí a ó ṣẹ̀dá",
+    "fields": {
+      "line": "Ìlà",
+      "patient": "Aláìsàn",
+      "clinic": "Ilé-ìwòsàn",
+      "service": "Iṣẹ́",
+      "amount": "Iye owó",
+      "expiresOn": "Wá ṣáájú",
+      "expiresInDays": "Ọjọ́",
+      "key": "Kọ́kọ́rọ́",
+      "status": "Ipò"
+    },
+    "include": "Fi kún un",
+    "funded": "A ti sanwó",
+    "fundedAs": "Bọ́ńbù #{id}",
+    "failed": "Ó kùnà",
+    "step4": "4. Sanwó",
+    "toFund": "Àwọn bọ́ńbù",
+    "vouchersCount": {
+      "one": "Bọ́ńbù {count}",
+      "other": "Bọ́ńbù {count}"
+    },
+    "total": "Àpapọ̀ sínú escrow",
+    "signNote": "Àpò owó rẹ yóò ní kí o fọwọ́ sí bọ́ńbù kọ̀ọ̀kan lọ́tọ̀ọ̀tọ̀ ({count} lápapọ̀). A máa ń ṣàyẹ̀wò ọ̀kọ̀ọ̀kan pẹ̀lú àdéhùn kí a tó béèrè lọ́wọ́ rẹ.",
+    "lowBalance": "Àpò owó rẹ ní USDC ${balance}, ó kéré sí ${total} tí àkójọ yìí nílò.",
+    "noTrustline": "Àpò owó yìí kò tíì lè di USDC mú. Fi USDC kún un láti ojú-ìwé ilé-ìwòsàn kan ná.",
+    "needKey": "Tẹ tàbí ṣe kọ́kọ́rọ́ àkójọ, tàbí fún ìlà kọ̀ọ̀kan ní kọ́kọ́rọ́ tirẹ̀, kí o tó sanwó.",
+    "progress": "À ń sanwó fún bọ́ńbù {current} nínú {total}. Wo àpò owó rẹ.",
+    "connect": "So àpò owó pọ̀ láti sanwó",
+    "funding": "À ń sanwó…",
+    "fund": {
+      "one": "Sanwó fún bọ́ńbù {count}",
+      "other": "Sanwó fún bọ́ńbù {count}"
+    },
+    "retry": {
+      "one": "Tún gbìyànjú bọ́ńbù {count} tí ó kù",
+      "other": "Tún gbìyànjú bọ́ńbù {count} tí ó kù"
+    },
+    "fundedSummary": {
+      "one": "A ti sanwó fún bọ́ńbù {count}.",
+      "other": "A ti sanwó fún bọ́ńbù {count}."
+    },
+    "viewFunded": "Wò wọ́n nínú Àwọn bọ́ńbù mi",
+    "failedRow": "Ó dúró ní ìlà {line}: {error} A kò gbìyànjú àwọn ìlà tí ó tẹ̀lé e.",
+    "issues": {
+      "emptyFile": "Fáìlì náà kò ní ìlà olùjàǹfààní kankan.",
+      "tooLarge": "Fáìlì náà tóbi ju {max} lọ. Pín in sí àwọn fáìlì kékeré.",
+      "tooManyRows": "Fáìlì náà ní ìlà {count}; àkójọ kan lè ní {max} jù lọ. Pín in sí àwọn fáìlì kékeré.",
+      "unreadableJson": "Èyí kì í ṣe JSON tí ó tọ́.",
+      "notAList": "JSON gbọdọ̀ jẹ́ àkójọ àwọn olùjàǹfààní, tàbí nǹkan tí ó ní àkójọ “recipients”.",
+      "notAnObject": "Ohun yìí kì í ṣe nǹkan tí ó ní àwọn apá olùjàǹfààní.",
+      "unclosedQuote": "Iye kan nínú àmì àyọkà bẹ̀rẹ̀ níbí ṣùgbọ́n kò parí.",
+      "missingColumn": "Àkọlé kò ní ọ̀wọ̀n “{column}”.",
+      "missingValue": "“{column}” wà ní òfo.",
+      "invalidClinic": "“{value}” kì í ṣe àdírẹ́sì Stellar (ohun kíkọ 56, tí ó bẹ̀rẹ̀ pẹ̀lú G).",
+      "unknownClinic": "Kò sí ilé-ìwòsàn tí a fọwọ́ sí tí ó ní àdírẹ́sì {value}.",
+      "inactiveClinic": "{clinic} kò ṣiṣẹ́ lọ́wọ́lọ́wọ́, nítorí náà kò lè gba bọ́ńbù.",
+      "invalidService": "“{value}” kì í ṣe nọ́mbà iṣẹ́ (nọ́mbà odidi).",
+      "unknownService": "{clinic} kò ṣe àkójọ iṣẹ́ {code}.",
+      "inactiveService": "A kò pèsè {service} lọ́wọ́lọ́wọ́.",
+      "invalidAmount": "“{value}” kì í ṣe iye owó ní USDC.",
+      "tooManyDecimals": "{value} ní ju ààyè ìdá-mẹ́wàá 7 lọ.",
+      "belowPrice": "Iye owó náà kéré sí iye tí a kọ, ${price}.",
+      "invalidDate": "“{value}” kì í ṣe ọjọ́ ní ìrísí YYYY-MM-DD.",
+      "pastDate": "{value} ti kọjá.",
+      "invalidDays": "“{value}” gbọdọ̀ jẹ́ iye ọjọ́ odidi láti 1 sí {max}.",
+      "bothExpiries": "Fún wa ní expires_on tàbí expires_in_days, kì í ṣe méjèèjì.",
+      "shortKey": "Kọ́kọ́rọ́ gbọdọ̀ ní ó kéré tán ohun kíkọ {min}.",
+      "noKey": "Ìlà yìí kò ní kọ́kọ́rọ́, kò sì sí kọ́kọ́rọ́ àkójọ.",
+      "duplicate": "Aláìsàn, ilé-ìwòsàn àti iṣẹ́ kan náà bí ìlà {line}."
+    }
+  }
+}

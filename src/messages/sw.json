@@ -81,7 +81,10 @@
         "faq": "Maswali yanayoulizwa mara kwa mara",
         "privacy": "Taarifa za faragha",
         "adminLabel": "Msimamizi",
-        "admin": "Utawala"
+        "admin": "Utawala",
+        "help": "Tatua matatizo ya pochi na miamala",
+        "inbox": "Mambo yanayohitaji umakini wako",
+        "import": "Fadhili vocha kutoka faili ya CSV au JSON"
       }
     },
     "demoTour": {
@@ -238,8 +241,12 @@
     "indexerCatchUp": "Orodha zitasasishwa mara tu kielezo kinapofikia.",
     "updateAvailable": "Toleo jipya liko tayari.",
     "reloadToUpdate": "Pakia upya ili kusasisha",
+    "installAvailable": "Sakinisha SCI Healthcare ili uifikie haraka.",
+    "installApp": "Sakinisha programu",
+    "installFailed": "Programu haikuweza kusakinishwa. Tafadhali jaribu tena.",
     "mockModeBadge": "Data ya Mock",
-    "mockModeBanner": "Hali ya majaribio inatumika: uundaji bila mkoba au mfumo wa nyuma. Miamala na data zote zinaigizwa."
+    "mockModeBanner": "Hali ya majaribio inatumika: uundaji bila mkoba au mfumo wa nyuma. Miamala na data zote zinaigizwa.",
+    "howToFix": "Jinsi ya kutatua hili"
   },
   "social": {
     "footer": "SCI Healthcare — vocha za huduma kwenye Stellar",
@@ -269,7 +276,11 @@
     "attesters": "Wathibitishaji",
     "privacy": "Faragha",
     "docs": "Nyaraka",
-    "sponsor": "Wadhamini"
+    "sponsor": "Wadhamini",
+    "help": "Msaada",
+    "inbox": "Yanayosubiri",
+    "import": "Fadhili kutoka orodha",
+    "inboxAllRoles": "Ona kila kitu kinachosubiri pochi hii."
   },
   "language": {
     "en": "English",
@@ -676,6 +687,26 @@
     "loadingError": "Imeshindwa kupakia data ya utawala. Kielezo kinaweza kuwa hakipatikani.",
     "contract": "Mkataba"
   },
+  "sessionRestore": {
+    "restored": "Umerudi ulipokuwa: hiki ndicho skrini uliyokuwa nayo kabla programu haijapakiwa upya.",
+    "interruptedTx": "Muamala ulikuwa bado unaendelea ukurasa ulipofungwa. Haukutumwa tena — hakikisha kama ulikamilika kabla ya kujaribu tena.",
+    "viewHistory": "Tazama historia ya pochi"
+  },
+  "diagnostics": {
+    "title": "Uchunguzi",
+    "subtitle": "Nakili maelezo haya kwenye ujumbe wako kwa msaada. Yanaelezea programu hii na kivinjari hiki — si wewe, pochi yako wala mgonjwa yeyote.",
+    "copy": "Nakili kifurushi cha msaada",
+    "copied": "Kifurushi cha msaada kimenakiliwa. Kibandike kwenye ujumbe wako kwa msaada.",
+    "copyFailed": "Imeshindwa kunakili moja kwa moja. Chagua maandishi kwenye kisanduku na uyanakili mwenyewe.",
+    "bundleLabel": "Kifurushi cha msaada",
+    "recentErrors": "Hitilafu za hivi karibuni kwenye kichupo hiki: {count}",
+    "clearErrors": "Futa hitilafu za hivi karibuni",
+    "includedTitle": "Kinachojumuishwa",
+    "included": "Toleo na muundo wa programu, mtandao, seva za API na RPC (anwani pekee), aina ya pochi yako (kamwe si anwani yake), vipengele vilivyowashwa, kivinjari, lugha na ukubwa wa skrini, na ujumbe wa hitilafu wa hivi karibuni kutoka kichupo hiki.",
+    "excludedTitle": "Kisichojumuishwa kamwe",
+    "excluded": "Anwani za pochi, funguo za siri, vitambulisho au funguo za wagonjwa, marejeo ya walengwa, nambari za vocha, kiasi, wagonjwa waliohifadhiwa, maelezo ya wafanyakazi na chochote kilichoandikwa kwenye fomu. Ujumbe wa hitilafu husafishwa chochote kinachofanana na ufunguo au rejeo kabla ya kuhifadhiwa.",
+    "statusLink": "Angalia kama huduma yenyewe inafanya kazi"
+  },
   "admin": {
     "split": {
       "button": "Gawanya fedha",
@@ -973,5 +1004,66 @@
       "voucherExpiryDays": "Enter a whole number from 1 to 365 days.",
       "attesterShareAboveFee": "Attester share cannot exceed the protocol fee."
     }
+  },
+  "scanDesk": {
+    "batchInstructions": "Changanua pasi ya kila mgonjwa mmoja baada ya mwingine. Kila vocha inaongezwa kwenye kundi hapa chini; zikague ukimaliza.",
+    "batchToggle": "Changanua kwa kundi",
+    "batchToggleHint": "huacha kamera wazi na kupanga kila vocha kwenye foleni",
+    "batch": {
+      "added": "#{id} imeongezwa kwenye kundi.",
+      "duplicate": "#{id} tayari iko kwenye kundi.",
+      "full": "Kundi limejaa (vocha {max}). Likague kabla ya kuchanganua zaidi."
+    },
+    "manualCodePrompt": "Msimbo wa uwepo (ikiwa tu pasi inaonyesha mmoja)",
+    "invalidVoucher": "Hii si namba ya vocha, kiungo cha vocha wala pasi ya mgonjwa.",
+    "invalidPresenceCode": "Msimbo wa uwepo una herufi 32: tarakimu 0–9 na herufi a–f. Ulinganishe na pasi ya mgonjwa.",
+    "addToBatch": "Ongeza",
+    "batchCount": {
+      "one": "Vocha {count} kwenye kundi hili",
+      "other": "Vocha {count} kwenye kundi hili"
+    },
+    "batchListLabel": "Vocha kwenye kundi hili",
+    "removeFromBatch": "Ondoa #{id} kwenye kundi",
+    "reviewBatch": {
+      "one": "Kagua vocha {count} iliyochanganuliwa",
+      "other": "Kagua vocha {count} zilizochanganuliwa"
+    },
+    "review": {
+      "title": "Vocha zilizochanganuliwa ({count})",
+      "queuedBadge": "{count} kwenye foleni",
+      "clear": "Futa kundi",
+      "hint": "Vocha zilizochanganuliwa kwa kundi. Dai au lipa kila moja hapa, kisha iondoe ikishashughulikiwa.",
+      "presenceCaptured": "Msimbo wa uwepo umehifadhiwa",
+      "remove": "Ondoa",
+      "otherClinic": "Vocha hii ilitolewa kwa kliniki nyingine, kwa hivyo dawati hili haliwezi kuidai.",
+      "loadFailed": "Vocha #{id} haikuweza kupakiwa. Hakikisha namba, au iondoe kwenye kundi.",
+      "loading": "Inapakia vocha #{id}…"
+    }
+  },
+  "filterPresets": {
+    "label": "Vichujio vilivyohifadhiwa",
+    "saveCurrent": "Hifadhi vichujio hivi",
+    "nameLabel": "Jina la vichujio hivi",
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "remove": "Futa vichujio “{name}”",
+    "result": {
+      "saved": "“{name}” imehifadhiwa.",
+      "updated": "“{name}” imesasishwa.",
+      "removed": "“{name}” imefutwa.",
+      "full": "Unaweza kuhifadhi vichujio {max} kwa kila orodha. Futa kimoja kwanza.",
+      "failed": "Kivinjari hiki hakikuweza kuhifadhi mabadiliko. Je, hifadhi imezuiwa?"
+    }
+  },
+  "localData": {
+    "title": "Njia za mkato zilizohifadhiwa",
+    "note": "Vichujio ulivyovipa majina, kliniki ulizozipenda na vocha ulizofungua karibuni. Funguo za wagonjwa, pochi, madai yanayosubiri na maelezo ya wafanyakazi hayamo hapa na hayafutwi kamwe na kitufe hiki.",
+    "export": "Hamisha njia za mkato",
+    "clear": "Futa njia za mkato",
+    "confirmTitle": "Ufute njia za mkato zilizohifadhiwa?",
+    "confirmBody": "Hii itaondoa vichujio vyako, kliniki ulizozipenda na vocha za karibuni kwenye kifaa hiki. Haiwezi kutenduliwa.",
+    "confirm": "Futa njia za mkato",
+    "cleared": "Njia za mkato zimefutwa.",
+    "clearFailed": "Kivinjari hiki hakikuweza kufuta njia za mkato. Je, hifadhi imezuiwa?"
   }
 }

@@ -59,6 +59,7 @@ import {
 } from '@/components/ui';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { useToast } from '@/components/Toast';
+import { GlossaryTerm } from '@/components/GlossaryTerm';
 import { buildVoucherExpiryIcs } from '@/lib/ics';
 import { useLocaleContext } from '@/i18n/LocaleContext';
 import { detailHref } from '@/lib/detail-prefetch';
@@ -520,7 +521,13 @@ export default function VoucherPage({
             </Field>
           )}
           <div className="space-y-4 print:hidden">
-            <Field label={t('voucher.patientReference')}>
+            <Field
+              label={
+                <GlossaryTerm term="beneficiaryRef">
+                  {t('voucher.patientReference')}
+                </GlossaryTerm>
+              }
+            >
               <CopyValue
                 value={v.beneficiaryRef}
                 display={`${v.beneficiaryRef.slice(0, 16)}…`}

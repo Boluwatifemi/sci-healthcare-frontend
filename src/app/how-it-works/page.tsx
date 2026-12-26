@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { GlossaryList } from '@/components/GlossaryList';
 import { Card } from '@/components/ui';
 
 export const metadata: Metadata = {
@@ -241,8 +242,16 @@ export default function HowItWorksPage() {
           >
             Read FAQ
           </Link>
+          <Link
+            href="/help"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition hover:bg-[var(--color-canvas)]"
+          >
+            Help and troubleshooting
+          </Link>
         </div>
       </section>
+
+      <GlossaryList />
     </div>
   );
 }

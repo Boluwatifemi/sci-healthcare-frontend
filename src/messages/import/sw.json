@@ -1,0 +1,108 @@
+{
+  "import": {
+    "back": "Rudi kwenye Vocha zangu",
+    "title": "Fadhili vocha kutoka orodha",
+    "intro": "Pakia faili ya CSV au JSON ya wagonjwa, kliniki na huduma ili kuandaa hadi vocha {max} kwa wakati mmoja. Kila mstari unakaguliwa hapa kwanza, na hakuna kinachosainiwa hadi upitie kundi na ubonyeze Fadhili.",
+    "privacy": "Faili inasomwa kwenye kifaa hiki na haipakiwi kamwe. Kumbukumbu na funguo za wagonjwa hufika kwenye mnyororo tu kama",
+    "step1": "1. Pakia wanufaika",
+    "formatTitle": "Muundo wa faili",
+    "columns": {
+      "patient": "patient — kumbukumbu ya mgonjwa unayotumia (lazima; inabaki kwenye kifaa hiki)",
+      "clinic": "clinic — anwani ya Stellar ya kliniki, inayoanza na G (lazima)",
+      "service": "service — namba ya huduma ambayo kliniki inaorodhesha (lazima)",
+      "amount": "amount — kwa USDC; acha wazi kwa bei iliyoorodheshwa, kamwe isiwe chini yake",
+      "expires": "expires_on (YYYY-MM-DD) au expires_in_days — mgonjwa anapaswa kuhudhuria kabla ya lini; siku 30 ikiwa wazi",
+      "key": "key — ufunguo wa siri wa mgonjwa huyu, angalau herufi 32; acha wazi kutumia ufunguo wa kundi hapa chini"
+    },
+    "formatJson": "JSON pia inafanya kazi: orodha ya vitu vyenye majina hayo hayo, au kitu chenye orodha ya “recipients”.",
+    "chooseFile": "Chagua faili",
+    "template": "Pakua kiolezo",
+    "pasteLabel": "Au bandika CSV au JSON",
+    "check": "Kagua maandishi yaliyobandikwa",
+    "step2": "2. Ufunguo wa mgonjwa",
+    "keyHelp": "Mistari isiyo na ufunguo wake hutumia huu kutengeneza kumbukumbu ya mnufaika ya kila mgonjwa. Tumia ufunguo unaotumia tayari kwa wagonjwa hawa, au tengeneza mpya.",
+    "keyLabel": "Ufunguo wa kundi",
+    "generateKey": "Tengeneza",
+    "keyShort": "Ufunguo lazima uwe na angalau herufi {min}.",
+    "keyKeep": "Hifadhi ufunguo huu salama. Utauhitaji, pamoja na kila kumbukumbu ya mgonjwa, kuangalia huduma za mgonjwa huyo baadaye.",
+    "copyKey": "Nakili ufunguo wa kundi",
+    "step3": "3. Pitia",
+    "summary": "Mistari tayari: {ready} kati ya {rows}. Matatizo yaliyopatikana: {issues}.",
+    "issuesTitle": {
+      "one": "Tatizo {count} la kurekebisha. Mistari hii haitafadhiliwa:",
+      "other": "Matatizo {count} ya kurekebisha. Mistari hii haitafadhiliwa:"
+    },
+    "lineLabel": "Mstari {line}:",
+    "tableCaption": "Vocha zitakazoundwa",
+    "fields": {
+      "line": "Mstari",
+      "patient": "Mgonjwa",
+      "clinic": "Kliniki",
+      "service": "Huduma",
+      "amount": "Kiasi",
+      "expiresOn": "Hudhuria kabla ya",
+      "expiresInDays": "Siku",
+      "key": "Ufunguo",
+      "status": "Hali"
+    },
+    "include": "Jumuisha",
+    "funded": "Imefadhiliwa",
+    "fundedAs": "Vocha #{id}",
+    "failed": "Imeshindwa",
+    "step4": "4. Fadhili",
+    "toFund": "Vocha",
+    "vouchersCount": {
+      "one": "Vocha {count}",
+      "other": "Vocha {count}"
+    },
+    "total": "Jumla kwenye escrow",
+    "signNote": "Pochi yako itakuomba uidhinishe kila vocha peke yake ({count} kwa jumla). Kila moja hukaguliwa dhidi ya mkataba kabla ya kuombwa.",
+    "lowBalance": "Pochi yako ina USDC ${balance}, chini ya ${total} zinazohitajika kwa kundi hili.",
+    "noTrustline": "Pochi hii bado haiwezi kushikilia USDC. Ongeza USDC kutoka ukurasa wa kliniki kwanza.",
+    "needKey": "Weka au tengeneza ufunguo wa kundi, au ipe kila mstari ufunguo wake, kabla ya kufadhili.",
+    "progress": "Inafadhili vocha {current} kati ya {total}. Angalia pochi yako.",
+    "connect": "Unganisha pochi ili kufadhili",
+    "funding": "Inafadhili…",
+    "fund": {
+      "one": "Fadhili vocha {count}",
+      "other": "Fadhili vocha {count}"
+    },
+    "retry": {
+      "one": "Jaribu tena vocha {count} iliyobaki",
+      "other": "Jaribu tena vocha {count} zilizobaki"
+    },
+    "fundedSummary": {
+      "one": "Vocha {count} imefadhiliwa.",
+      "other": "Vocha {count} zimefadhiliwa."
+    },
+    "viewFunded": "Zione kwenye Vocha zangu",
+    "failedRow": "Imesimama kwenye mstari {line}: {error} Mistari iliyofuata haikujaribiwa.",
+    "issues": {
+      "emptyFile": "Faili haina mistari ya wanufaika.",
+      "tooLarge": "Faili ni kubwa kuliko {max}. Igawanye kuwa faili ndogo.",
+      "tooManyRows": "Faili ina mistari {count}; kundi moja linaweza kuwa na isiyozidi {max}. Igawanye kuwa faili ndogo.",
+      "unreadableJson": "Hii si JSON halali.",
+      "notAList": "JSON lazima iwe orodha ya wanufaika, au kitu chenye orodha ya “recipients”.",
+      "notAnObject": "Kipengele hiki si kitu chenye sehemu za mnufaika.",
+      "unclosedQuote": "Thamani ya nukuu inaanza hapa lakini haiishi.",
+      "missingColumn": "Kichwa hakina safu ya “{column}”.",
+      "missingValue": "“{column}” iko wazi.",
+      "invalidClinic": "“{value}” si anwani ya Stellar (herufi 56, inayoanza na G).",
+      "unknownClinic": "Hakuna kliniki iliyothibitishwa yenye anwani {value}.",
+      "inactiveClinic": "{clinic} haiko hai, kwa hiyo haiwezi kupokea vocha.",
+      "invalidService": "“{value}” si namba ya huduma (namba kamili).",
+      "unknownService": "{clinic} haiorodheshi huduma {code}.",
+      "inactiveService": "{service} haitolewi kwa sasa.",
+      "invalidAmount": "“{value}” si kiasi cha USDC.",
+      "tooManyDecimals": "{value} ina zaidi ya nafasi 7 za desimali.",
+      "belowPrice": "Kiasi ni chini ya bei iliyoorodheshwa ya ${price}.",
+      "invalidDate": "“{value}” si tarehe katika muundo wa YYYY-MM-DD.",
+      "pastDate": "{value} imeshapita.",
+      "invalidDays": "“{value}” lazima iwe idadi kamili ya siku kuanzia 1 hadi {max}.",
+      "bothExpiries": "Toa expires_on au expires_in_days, si zote mbili.",
+      "shortKey": "Ufunguo lazima uwe na angalau herufi {min}.",
+      "noKey": "Mstari huu hauna ufunguo na hakuna ufunguo wa kundi.",
+      "duplicate": "Mgonjwa, kliniki na huduma sawa na mstari {line}."
+    }
+  }
+}

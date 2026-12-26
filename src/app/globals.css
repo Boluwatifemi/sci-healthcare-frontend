@@ -44,6 +44,11 @@
   --color-brand-text: #020617;
 }
 
+/* Set before paint by theme-init.js; see TestnetNotice. */
+:root[data-testnet-notice='dismissed'] [data-testnet-notice-banner] {
+  display: none;
+}
+
 html,
 body {
   background: var(--color-canvas);
@@ -167,4 +172,32 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * Clinic map cluster markers (#501).
+ *
+ * Several clinics that would overlap at the current zoom share one marker
+ * carrying their count (`src/components/ClinicMap.tsx`). The class replaces
+ * Leaflet's default `leaflet-div-icon` box. The brand colour is fixed rather
+ * than themed: the map tiles are the same light imagery in both themes, so
+ * the marker has to read against them, not against the page.
+ */
+.clinic-cluster {
+  display: grid;
+  place-items: center;
+  border: 3px solid #ffffff;
+  border-radius: 9999px;
+  background: #0f766e;
+  box-shadow: 0 0 0 2px #0f766e, 0 2px 6px rgb(0 0 0 / 0.3);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.clinic-cluster:focus-visible {
+  outline: 3px solid #111827;
+  outline-offset: 2px;
 }

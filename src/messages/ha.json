@@ -58,7 +58,10 @@
         "faq": "Frequently asked questions",
         "privacy": "Privacy information",
         "adminLabel": "Admin",
-        "admin": "Administration"
+        "admin": "Administration",
+        "help": "Gyara matsalolin walat da ma'amaloli",
+        "inbox": "Abin da ke bukatar kulawarka",
+        "import": "Biya takardun shaida daga fayil na CSV ko JSON"
       }
     },
     "demoTour": {
@@ -210,7 +213,8 @@
     "updateAvailable": "A new version is ready.",
     "reloadToUpdate": "Reload to update",
     "mockModeBadge": "Mock Data",
-    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated."
+    "mockModeBanner": "Mock dev mode active: developing without a wallet or backend. All transactions and data are simulated.",
+    "howToFix": "Yadda za a gyara wannan"
   },
   "social": {
     "footer": "SCI Healthcare — care vouchers on Stellar",
@@ -240,7 +244,11 @@
     "attesters": "Attesters",
     "privacy": "Privacy",
     "docs": "Docs",
-    "sponsor": "Sponsor"
+    "sponsor": "Sponsor",
+    "help": "Taimako",
+    "inbox": "Abubuwan da ke jira",
+    "import": "Biya daga jeri",
+    "inboxAllRoles": "Duba duk abin da ke jiran wannan walat."
   },
   "language": {
     "en": "English",
@@ -767,5 +775,28 @@
     "country": "Ƙasa",
     "distance": "Nisa daga {name}",
     "notOffered": "Ba a bayarwa"
-  }
+  },
+  "sessionRestore": {
+    "restored": "Kun dawo inda kuka tsaya: wannan shi ne allon da kake kai kafin manhajar ta sake lodawa.",
+    "interruptedTx": "Wata ma'amala tana kan gudana lokacin da shafin ya rufe. Ba a sake tura ta ba — duba ko ta wuce kafin ka sake gwadawa.",
+    "viewHistory": "Duba tarihin walat"
+  },
+  "diagnostics": {
+    "title": "Bincike",
+    "subtitle": "Kwafi waɗannan bayanai cikin saƙonka ga masu taimako. Suna bayyana wannan manhaja da wannan burauza — ba kai ba, ba walat ɗinka ba, ba kuma wani mara lafiya ba.",
+    "copy": "Kwafi kunshin taimako",
+    "copied": "An kwafi kunshin taimako. Liƙa shi cikin saƙonka ga masu taimako.",
+    "copyFailed": "Ba a iya kwafi kai tsaye ba. Zaɓi rubutun da ke cikin akwatin ka kwafe shi da kanka.",
+    "bundleLabel": "Kunshin taimako",
+    "recentErrors": "Kurakurai na baya-bayan nan a wannan shafi: {count}",
+    "clearErrors": "Share kurakurai na baya-bayan nan",
+    "includedTitle": "Abin da ke ciki",
+    "included": "Sigar manhaja da gininta, cibiyar sadarwa, sabobin API da RPC (adireshi kawai), irin walat ɗinka (ba adireshinsa ba), fasalolin da aka kunna, burauza, harshe da girman allo, da saƙonnin kuskure na baya-bayan nan daga wannan shafi.",
+    "excludedTitle": "Abin da ba a taɓa sakawa ba",
+    "excluded": "Adireshin walat, maɓallan sirri, lambobin shaida ko maɓallan mara lafiya, bayanan wanda zai amfana, lambobin takardar kulawa, adadin kuɗi, marasa lafiya da aka ajiye, bayanan ma'aikata da duk abin da aka rubuta a fom. Ana tsaftace saƙonnin kuskure daga duk abin da ya yi kama da maɓalli ko bayani kafin a ajiye su.",
+    "statusLink": "Duba ko sabis ɗin kansa yana aiki"
+  },
+  "common.installAvailable": "Sanya SCI Healthcare don samun damar shiga cikin sauri.",
+  "common.installApp": "Sanya manhajar",
+  "common.installFailed": "Ba a iya sanya manhajar ba. Da fatan za a sake gwadawa."
 }

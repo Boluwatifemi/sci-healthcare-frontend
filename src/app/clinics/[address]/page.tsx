@@ -1,13 +1,11 @@
 'use client';
 
-import { StrKey } from '@stellar/stellar-sdk';
-import { BASE_FEE } from '@stellar/stellar-sdk';
+import { BASE_FEE, StrKey } from '@stellar/stellar-sdk';
 import { DetailLink } from '@/components/DetailLink';
 import { LocalEstimate } from '@/components/LocalEstimate';
+import { notFound, useSearchParams } from 'next/navigation';
 import { use, useEffect, useMemo, useState } from 'react';
 import useSWR from 'swr';
-
-import { notFound, useSearchParams } from 'next/navigation';
 
 import { ApiError, type Service } from '@/lib/api';
 import {
@@ -23,6 +21,7 @@ import { beneficiaryRef, generateKey, localIdentity } from '@/lib/beneficiary';
 import {
   invalidateVouchers,
   useProvider,
+  useProviderStats,
   useUsdcTrustline,
   useVouchers,
 } from '@/lib/hooks';
@@ -62,6 +61,11 @@ import { TestUsdc } from '@/components/TestUsdc';
 import { CopyValue } from '@/components/CopyValue';
 import { useToast } from '@/components/Toast';
 import { Alert, Button, Card, ExplorerLink, Field } from '@/components/ui';
+import {
+  CheckboxField,
+  SelectField,
+  TextInput,
+} from '@/components/Form';
 import { SkeletonDetail } from '@/components/Skeleton';
 import { FavouriteButton } from '@/components/FavouriteButton';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -121,6 +125,7 @@ export default function ClinicPage({
     error: loadError,
     rawError: loadRawError,
   } = useProvider(address);
+  const { stats: providerStats } = useProviderStats(address);
   const serviceParam = searchParams.get('service');
   const prefilledServiceCode =
     serviceParam && /^\d+$/.test(serviceParam) ? Number(serviceParam) : null;
@@ -939,6 +944,7 @@ export default function ClinicPage({
               />
               <span
                 className={`inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${status.className}`}
+                aria-label={`Provider verification status: ${status.label}`}
               >
                 {status.label}
               </span>
@@ -987,6 +993,16 @@ export default function ClinicPage({
                             open: openVouchers ?? 0,
                             max: capacity,
                           })}
+                  </dd>
+                </div>
+              )}
+              {providerStats && (
+                <div>
+                  <dt className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+                    Value of settled care
+                  </dt>
+                  <dd className="mt-0.5 text-sm tabular-nums">
+                    ${formatUsdc(providerStats.settledValue)}
                   </dd>
                 </div>
               )}
@@ -1062,6 +1078,18 @@ export default function ClinicPage({
             </p>
           )}
         </Card>
+
+        <section aria-labelledby="clinic-reviews-title">
+          <Card className="space-y-2 p-5">
+            <h2 id="clinic-reviews-title" className="font-medium">
+              Patient ratings and reviews
+            </h2>
+            <p className="text-sm text-[var(--color-ink-soft)]">
+              Ratings and written reviews are not published by the current
+              healthcare API, so no patient feedback is shown here.
+            </p>
+          </Card>
+        </section>
       </div>
 
       <Card className="h-fit space-y-4 p-5">
@@ -1197,17 +1225,12 @@ export default function ClinicPage({
               </span>
             </label>
 
-            <label className="block">
-              <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
-                Patient reference
-              </span>
-              <input
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="e.g. clinic card number"
-                className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-              />
-            </label>
+            <TextInput
+              label="Patient reference"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              placeholder="e.g. clinic card number"
+            />
 
             <SecretKeyInput
               label="Secret key (32+ characters)"
@@ -1244,120 +1267,94 @@ export default function ClinicPage({
               </Alert>
             )}
 
-            <label className="block">
-              <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
-                Amount (USDC)
-              </span>
-              <input
-                value={amount}
-                onChange={(e) => setAmountOverride(e.target.value)}
-                inputMode="decimal"
-                readOnly={selectedServices.length > 1}
-                aria-invalid={Boolean(amountError)}
-                aria-describedby={
-                  amountError ? 'clinic-amount-error' : undefined
-                }
-                className={`mono mt-1 w-full rounded-lg border px-3 py-2 text-sm ${amountError ? 'border-red-500' : 'border-[var(--color-line)]'}`}
-              />
-              {amountError ? (
-                <span
-                  id="clinic-amount-error"
-                  className="mt-1 block text-xs text-red-600"
-                >
-                  {amountError}
-                </span>
-              ) : selectedServices.length > 0 ? (
-                <span className="mt-1 block text-xs text-[var(--color-ink-soft)]">
-                  Minimum ${formatUsdc(amountMinimum)}. Up to 7 decimal places.
-                </span>
-              ) : null}
-              <div className="mt-2 flex items-center justify-between gap-3 text-xs">
-                <span className="text-[var(--color-ink-soft)]">
-                  Wallet USDC balance:{' '}
-                  {wallet
-                    ? walletBalance === null
-                      ? '—'
-                      : `$${formatUsdc(walletBalance)}`
-                    : 'Connect wallet'}
-                </span>
-                {usdcShortfall !== null && (
-                  <span className="font-medium text-red-600">
-                    Need ${formatUsdc(usdcShortfall)} more
+            <TextInput
+              id="clinic-amount"
+              label="Amount (USDC)"
+              value={amount}
+              onChange={(e) => setAmountOverride(e.target.value)}
+              inputMode="decimal"
+              readOnly={selectedServices.length > 1}
+              className="mono"
+              error={amountError}
+              hint={
+                selectedServices.length > 0
+                  ? `Minimum $${formatUsdc(amountMinimum)}. Up to 7 decimal places.`
+                  : undefined
+              }
+              after={
+                <>
+                  <div className="mt-2 flex items-center justify-between gap-3 text-xs">
+                    <span className="text-[var(--color-ink-soft)]">
+                      Wallet USDC balance:{' '}
+                      {wallet
+                        ? walletBalance === null
+                          ? '—'
+                          : `$${formatUsdc(walletBalance)}`
+                        : 'Connect wallet'}
+                    </span>
+                    {usdcShortfall !== null && (
+                      <span className="font-medium text-red-600">
+                        Need ${formatUsdc(usdcShortfall)} more
+                      </span>
+                    )}
+                  </div>
+                  {/* The quote arrives a moment after the form. Its two lines are
+                      kept free so the fund button does not move under a click. */}
+                  <span className="mt-1 block min-h-8 text-xs text-[var(--color-ink-soft)]">
+                    {currentQuote && (
+                      <>
+                        Clinic receives ${formatUsdc(currentQuote.net)} after a $
+                        {formatUsdc(currentQuote.fee)} protocol fee. Refunds are
+                        free.
+                      </>
+                    )}
                   </span>
-                )}
-              </div>
-              {/* The quote arrives a moment after the form. Its two lines are
-                  kept free so the fund button does not move under a click. */}
-              <span className="mt-1 block min-h-8 text-xs text-[var(--color-ink-soft)]">
-                {currentQuote && (
-                  <>
-                    Clinic receives ${formatUsdc(currentQuote.net)} after a $
-                    {formatUsdc(currentQuote.fee)} protocol fee. Refunds are
-                    free.
-                  </>
-                )}
-              </span>
-              <span
-                role="status"
-                className="mt-1 block text-xs text-[var(--color-ink-soft)]"
-              >
-                Estimated network fee: {networkFeeText}
-              </span>
-              {xlmSwapQuote && (
-                <span className="mt-2 block rounded-lg border border-amber-300/70 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-                  XLM swap: {formatXlm(xlmSwapQuote.xlmCost)} XLM quoted to buy{' '}
-                  {formatUsdc(xlmSwapQuote.usdcAmount)} USDC, with a 1% slippage
-                  cap of {formatXlm(xlmSwapQuote.maxXlm)} XLM before the
-                  transaction aborts.
-                </span>
-              )}
-              {!xlmSwapQuote && insufficientUsdcBalance && (
-                <span className="mt-2 block text-xs text-red-600">
-                  Not enough USDC in your wallet for this. You need $
-                  {formatUsdc(usdcShortfall ?? 0n)} more.
-                </span>
-              )}
-            </label>
+                  <span
+                    role="status"
+                    className="mt-1 block text-xs text-[var(--color-ink-soft)]"
+                  >
+                    Estimated network fee: {networkFeeText}
+                  </span>
+                  {xlmSwapQuote && (
+                    <span className="mt-2 block rounded-lg border border-amber-300/70 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                      XLM swap: {formatXlm(xlmSwapQuote.xlmCost)} XLM quoted to
+                      buy {formatUsdc(xlmSwapQuote.usdcAmount)} USDC, with a 1%
+                      slippage cap of {formatXlm(xlmSwapQuote.maxXlm)} XLM before
+                      the transaction aborts.
+                    </span>
+                  )}
+                  {!xlmSwapQuote && insufficientUsdcBalance && (
+                    <span className="mt-2 block text-xs text-red-600">
+                      Not enough USDC in your wallet for this. You need $
+                      {formatUsdc(usdcShortfall ?? 0n)} more.
+                    </span>
+                  )}
+                </>
+              }
+            />
 
-            <label className="block">
-              <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
-                Patient must attend within
-              </span>
-              <select
-                value={expiryChoice}
-                onChange={(e) =>
-                  setExpiryChoice(e.target.value as ExpiryChoice)
-                }
-                className="mt-1 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-sm"
-              >
-                {EXPIRY_OPTIONS.map((d) => (
-                  <option key={d} value={d}>
-                    {d} days
-                  </option>
-                ))}
-                <option value="custom">Custom date</option>
-              </select>
-            </label>
+            <SelectField
+              label="Patient must attend within"
+              value={expiryChoice}
+              onChange={(e) => setExpiryChoice(e.target.value as ExpiryChoice)}
+            >
+              {EXPIRY_OPTIONS.map((d) => (
+                <option key={d} value={d}>
+                  {d} days
+                </option>
+              ))}
+              <option value="custom">Custom date</option>
+            </SelectField>
 
             {expiryChoice === 'custom' && (
-              <div>
-                <label className="block">
-                  <span className="text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
-                    Expiry date
-                  </span>
-                  <input
-                    type="date"
-                    value={customExpiry}
-                    min={minExpiryDate()}
-                    onChange={(e) => setCustomExpiry(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--color-line)] px-3 py-2 text-sm"
-                  />
-                </label>
-                <span className="mt-1 block text-xs text-[var(--color-ink-soft)]">
-                  The voucher is valid through this date (UTC). The contract
-                  accepts any date in the future.
-                </span>
-              </div>
+              <TextInput
+                type="date"
+                label="Expiry date"
+                value={customExpiry}
+                min={minExpiryDate()}
+                onChange={(e) => setCustomExpiry(e.target.value)}
+                hint="The voucher is valid through this date (UTC). The contract accepts any date in the future."
+              />
             )}
 
             {/* The faucet card's own trustline instructions would talk over
@@ -1381,23 +1378,13 @@ export default function ClinicPage({
               </Alert>
             )}
             {sponsorshipAvailable() && (
-              <div className="space-y-2 text-sm">
-                <label className="flex items-start gap-2">
-                  <input
-                    type="checkbox"
-                    checked={useSponsor}
-                    disabled={(!canSponsor && !sponsored) || busy}
-                    onChange={(event) => setSponsored(event.target.checked)}
-                  />
-                  <span>Request sponsored fees (first voucher)</span>
-                </label>
-                <p className="text-xs text-[var(--color-ink-soft)]">
-                  Testnet only: one voucher up to 100 USDC, with fees up to 1
-                  XLM. You still need an active account and enough USDC. The
-                  sponsor checks eligibility. If declined, you can turn this off
-                  to pay fees with XLM.
-                </p>
-              </div>
+              <CheckboxField
+                label="Request sponsored fees (first voucher)"
+                checked={useSponsor}
+                disabled={(!canSponsor && !sponsored) || busy}
+                onChange={(event) => setSponsored(event.target.checked)}
+                hint="Testnet only: one voucher up to 100 USDC, with fees up to 1 XLM. You still need an active account and enough USDC. The sponsor checks eligibility. If declined, you can turn this off to pay fees with XLM."
+              />
             )}
 
             <TestUsdc compact />

@@ -69,7 +69,13 @@ vi.mock('./stellar', () => ({
   invokeContractBatch: vi.fn(),
   invokePathPaymentThenContract: vi.fn(),
   readContract: vi.fn(),
-  arg: {},
+  // Methods the vendored bindings predate (resolve_split, redirect) build
+  // their arguments through these instead of the generated spec encoder.
+  arg: {
+    address: async (value: string) => ({ type: 'address', value }),
+    u64: async (value: bigint) => ({ type: 'u64', value }),
+    i128: async (value: bigint) => ({ type: 'i128', value }),
+  },
 }));
 
 const { voucher } = await import('./protocol');
@@ -214,5 +220,45 @@ describe('settleMany', () => {
 
     expect(state.invokes).toEqual([]);
     expect(result).toEqual({ settled: [], failed: [] });
+  });
+});
+
+describe('dispute resolution', () => {
+  it('submits a dispute resolution with the admin and refund decision', async () => {
+    state.functions = ['resolve_dispute'];
+
+    const result = await voucher.resolveDispute(CALLER, '81', true, sign);
+
+    expect(state.encoded).toEqual([
+      {
+        method: 'resolve_dispute',
+        args: { admin: CALLER, voucher_id: 81n, refund_funder: true },
+      },
+    ]);
+    expect(state.lastCall).toMatchObject({
+      method: 'resolve_dispute',
+      wallet: CALLER,
+    });
+    expect(result.hash).toBe('ab'.repeat(32));
+  });
+
+  it('submits a dispute split with the clinic gross amount', async () => {
+    state.functions = ['resolve_split'];
+
+    const result = await voucher.resolveSplit(CALLER, '82', 12_000_000n, sign);
+
+    // The vendored bindings predate resolve_split, so its arguments are built
+    // directly rather than through the generated spec encoder.
+    expect(state.encoded).toEqual([]);
+    expect(state.lastCall?.args).toEqual([
+      { type: 'address', value: CALLER },
+      { type: 'u64', value: 82n },
+      { type: 'i128', value: 12_000_000n },
+    ]);
+    expect(state.lastCall).toMatchObject({
+      method: 'resolve_split',
+      wallet: CALLER,
+    });
+    expect(result.hash).toBe('ab'.repeat(32));
   });
 });

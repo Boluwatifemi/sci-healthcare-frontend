@@ -12,6 +12,7 @@ import {
   percentToBps,
   parseCountries,
   parseServiceCodes,
+  sponsorUtilizationPercent,
   validateSponsorRules,
   type SponsorRules,
 } from '@/lib/sponsor-rules';
@@ -157,6 +158,13 @@ export default function SponsorPage() {
   }
 
   const rulesSet = account ? account.rules.matchBps > 0 : false;
+  const netCommitted = account
+    ? account.committed - account.refunded
+    : null;
+  const openMatchValue =
+    account?.openMatches.reduce((total, match) => total + match.amount, 0n) ??
+    null;
+  const utilization = account ? sponsorUtilizationPercent(account) : null;
 
   return (
     <div className="space-y-6">
@@ -172,6 +180,45 @@ export default function SponsorPage() {
       {(accountError || budgetError) && (
         <Alert>{humaniseError(accountError ?? budgetError, SPONSOR_ERRORS, locale)}</Alert>
       )}
+
+      <section aria-labelledby="sponsor-impact" className="space-y-3">
+        <h2 id="sponsor-impact" className="text-lg font-semibold">
+          Sponsor impact
+        </h2>
+        {account ? (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ImpactItem
+              label="Open matched vouchers"
+              value={String(account.openMatches.length)}
+              detail={`$${formatUsdc(openMatchValue ?? 0n, locale)} in the last reconciliation`}
+            />
+            <ImpactItem
+              label="Net matched value"
+              value={`$${formatUsdc(netCommitted ?? 0n, locale)}`}
+              detail="Committed value less matches refunded"
+            />
+            <ImpactItem
+              label="Budget utilization"
+              value={utilization === null ? '—' : `${utilization.toFixed(1)}%`}
+              detail="Net matched value / deposits retained"
+            />
+            <ImpactItem
+              label="Value returned"
+              value={`$${formatUsdc(account.refunded, locale)}`}
+              detail="Refunds recorded by the last reconciliation"
+            />
+          </div>
+        ) : accountError ? (
+          <p className="text-sm text-[var(--color-ink-soft)]">
+            Sponsor impact metrics are unavailable.
+          </p>
+        ) : (
+          <Card className="space-y-3 p-5">
+            <Skeleton className="h-4 w-40" />
+            <Skeleton className="h-4 w-56" />
+          </Card>
+        )}
+      </section>
 
       <section aria-labelledby="sponsor-budget" className="space-y-3">
         <h2 id="sponsor-budget" className="text-lg font-semibold">
@@ -193,6 +240,52 @@ export default function SponsorPage() {
             <p className="mt-4 text-xs text-[var(--color-ink-soft)]">
               {t('sponsor.deskBalance')}: ${formatUsdc(budget.balance, locale)}
             </p>
+          </Card>
+        )}
+      </section>
+
+      <section aria-labelledby="sponsor-active-rules" className="space-y-3">
+        <h2 id="sponsor-active-rules" className="text-lg font-semibold">
+          Active match rules
+        </h2>
+        {!savedRules ? (
+          <Empty>No matching rules are active.</Empty>
+        ) : (
+          <Card className="p-5">
+            <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <RuleItem
+                label={t('sponsor.matchPercent')}
+                value={`${(savedRules.matchBps / 100).toFixed(2)}%`}
+              />
+              <RuleItem
+                label={t('sponsor.cap')}
+                value={`$${formatUsdc(savedRules.capPerVoucher, locale)}`}
+              />
+              <RuleItem
+                label={t('sponsor.minimum')}
+                value={`$${formatUsdc(savedRules.minVoucherAmount, locale)}`}
+              />
+              <RuleItem
+                label={t('sponsor.minAgeDays')}
+                value={`${Math.ceil(savedRules.minVoucherAgeSecs / 86_400)} days`}
+              />
+              <RuleItem
+                label={t('sponsor.countries')}
+                value={
+                  savedRules.eligibleCountries.length
+                    ? savedRules.eligibleCountries.join(', ')
+                    : 'All countries'
+                }
+              />
+              <RuleItem
+                label={t('sponsor.services')}
+                value={
+                  savedRules.eligibleServiceCodes.length
+                    ? savedRules.eligibleServiceCodes.join(', ')
+                    : 'All services'
+                }
+              />
+            </dl>
           </Card>
         )}
       </section>
@@ -409,6 +502,37 @@ function BudgetItem({
         {label}
       </dt>
       <dd className="mono mt-0.5 text-sm">${formatUsdc(value, locale)}</dd>
+    </div>
+  );
+}
+
+function ImpactItem({
+  label,
+  value,
+  detail,
+}: {
+  label: string;
+  value: string;
+  detail: string;
+}) {
+  return (
+    <Card className="p-4">
+      <div className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+        {label}
+      </div>
+      <div className="mt-1 text-xl font-bold tabular-nums">{value}</div>
+      <p className="mt-1 text-xs text-[var(--color-ink-soft)]">{detail}</p>
+    </Card>
+  );
+}
+
+function RuleItem({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-xs uppercase tracking-wide text-[var(--color-ink-soft)]">
+        {label}
+      </dt>
+      <dd className="mt-1 text-sm font-medium">{value}</dd>
     </div>
   );
 }

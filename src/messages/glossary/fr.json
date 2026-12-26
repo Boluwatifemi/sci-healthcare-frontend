@@ -1,0 +1,48 @@
+{
+  "glossary": {
+    "title": "Glossaire",
+    "intro": "Les termes employés dans l'application, réunis ici. Les mêmes définitions s'affichent lorsque vous survolez, sélectionnez ou touchez un terme souligné en pointillés.",
+    "terms": {
+      "voucher": {
+        "term": "Bon",
+        "definition": "Un paiement prépayé et affecté à un seul service dans une clinique désignée. L'argent attend en séquestre jusqu'à ce que les soins soient confirmés, ou revient au financeur."
+      },
+      "escrow": {
+        "term": "Séquestre",
+        "definition": "Des USDC détenus par le contrat des bons lui-même, ni par la clinique ni par cette application. Ils ne peuvent sortir que comme paiement à la clinique après confirmation des soins, ou comme remboursement au financeur."
+      },
+      "claim": {
+        "term": "Réclamation",
+        "definition": "La déclaration de la clinique, signée avec son portefeuille, qu'elle a reçu le patient pour le service financé. Une réclamation seule ne libère aucun argent."
+      },
+      "attestation": {
+        "term": "Attestation",
+        "definition": "La confirmation sur la chaîne, par un attestateur indépendant, que les soins réclamés ont été dispensés. Elle ouvre la période de contestation avant le paiement."
+      },
+      "attester": {
+        "term": "Attestateur",
+        "definition": "Un vérificateur inscrit sur la liste autorisée du protocole qui confirme les soins. Le contrat refuse une attestation venant de la clinique qui serait payée."
+      },
+      "disputeWindow": {
+        "term": "Période de contestation",
+        "definition": "Une durée fixe après l'attestation pendant laquelle le financeur peut contester la réclamation. Le paiement n'est réglé qu'une fois cette période close sans contestation."
+      },
+      "settlement": {
+        "term": "Règlement",
+        "definition": "Le versement des fonds en séquestre à la clinique, moins les frais du protocole, une fois la période de contestation close. N'importe qui peut le déclencher."
+      },
+      "refund": {
+        "term": "Remboursement",
+        "definition": "Le retour intégral des USDC en séquestre au financeur, lorsque le bon expire sans réclamation ou que les soins ne sont pas confirmés à temps."
+      },
+      "beneficiaryRef": {
+        "term": "Référence du bénéficiaire",
+        "definition": "Une valeur opaque calculée sur votre appareil à partir de la référence du patient et d'une clé secrète. Seule cette valeur va sur la chaîne : personne ne peut en déduire qui est le patient."
+      },
+      "trustline": {
+        "term": "Trustline",
+        "definition": "Un réglage du portefeuille Stellar qui lui permet de détenir des USDC. Elle s'ajoute une fois par portefeuille et immobilise une petite réserve de XLM."
+      }
+    }
+  }
+}
