@@ -1,4 +1,5 @@
 import type { Sep24AnchorConfig } from './sep24-config';
+import { csrfFetch } from './csrf';
 import { isAnchorUrl } from './sep24-config';
 
 export type DiscoveredAnchor = {
@@ -85,7 +86,7 @@ export async function authenticateSep10(
   account: string,
   networkPassphrase: string,
   signTransaction: (xdr: string) => Promise<string>,
-  fetcher: Fetcher = fetch,
+  fetcher: Fetcher = csrfFetch,
 ): Promise<string> {
   if (!account.startsWith('G')) {
     throw new Error(
@@ -158,7 +159,7 @@ export type Sep24Info = {
 
 export async function getWithdrawalInfo(
   anchor: DiscoveredAnchor,
-  fetcher: Fetcher = fetch,
+  fetcher: Fetcher = csrfFetch,
 ): Promise<{ enabled: boolean; minAmount?: string | number | undefined; maxAmount?: string | number | undefined }> {
   const response = await fetcher(endpoint(anchor.transferServer, 'info'));
   const body = await readJson<Sep24Info>(response);
@@ -177,7 +178,7 @@ export async function getWithdrawalInfo(
 export async function startWithdrawal(
   anchor: DiscoveredAnchor,
   params: { account: string; amount: string; country: string; token: string },
-  fetcher: Fetcher = fetch,
+  fetcher: Fetcher = csrfFetch,
 ): Promise<{ id: string; url: URL }> {
   const response = await fetcher(
     endpoint(anchor.transferServer, 'transactions/withdraw/interactive'),
@@ -208,7 +209,7 @@ export async function getWithdrawalStatus(
   anchor: DiscoveredAnchor,
   id: string,
   token: string,
-  fetcher: Fetcher = fetch,
+  fetcher: Fetcher = csrfFetch,
 ): Promise<Sep24Transaction> {
   const url = endpoint(anchor.transferServer, 'transaction');
   url.searchParams.set('id', id);

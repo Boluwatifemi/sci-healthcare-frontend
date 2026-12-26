@@ -175,24 +175,78 @@ export type Attester = {
   organisation?: string | null;
 };
 
-export type GovernanceHistoryEvent = {
-  type: 'Proposed' | 'Accepted' | string;
+export type GovernanceChange = {
+  contract: string;
+  contractLabel?: string;
   admin: string;
-  pendingAdmin: string | null;
-  ledger: number;
-  occurredAt: string | Date;
+  action: 'added' | 'removed' | string;
+  txHash: string;
+  /** Ledger close time of the event. */
+  at: string;
+  /** Ledger number, when the indexer reports it. */
+  ledger?: number;
+  occurredAt?: string | Date;
 };
 
 export type GovernanceContract = {
   contract: string;
-  contractId: string | null;
-  currentAdmin: string | null;
-  pendingAdmin: string | null;
-  history: GovernanceHistoryEvent[];
+  label: string;
+  currentAdmins: string[];
+  pendingAdmins: string[];
+  changes: GovernanceChange[];
 };
 
 export type GovernanceResponse = {
   contracts: GovernanceContract[];
+  updatedAt?: string | null;
+};
+
+/**
+ * One row of the indexer's append-only contract-event log
+ * (`GET /vouchers/:id/events`).
+ */
+export type VoucherEvent = {
+  /** RPC event id; unique, and the indexer is idempotent on it. */
+  id?: string | number;
+  /** Address of the contract that emitted the event. */
+  contract?: string;
+  /** Event name as decoded from the topic, e.g. `voucher_created`. */
+  name: string;
+  /** Ledger the event was closed in; rows come back in this order. */
+  ledger?: number;
+  /** Hash of the transaction that emitted the event. */
+  txHash: string;
+  /** Ledger close time of the event. */
+  closedAt?: string;
+  /** The voucher this event belongs to, when the event carries one. */
+  voucherId?: string | number | null;
+  /** Decoded payload; addresses and amounts are strings, never numbers. */
+  data?: Record<string, unknown> | null;
+};
+
+/** Aggregate voucher counts and settled value for one clinic. */
+export type ProviderStats = {
+  address: string;
+  name: string;
+  status: string;
+  vouchers: number;
+  byStatus: Record<VoucherStatus, number>;
+  settledVouchers: number;
+  settledValue: string;
+  settledValueDisplay?: string;
+};
+
+export type ListAttestersParams = {
+  all?: boolean;
+  limit?: number;
+  offset?: number;
+};
+
+export type AttestersResponse = {
+  total: number;
+  limit: number;
+  offset: number;
+  attesters: Attester[];
 };
 
 export type HealthStatus = {

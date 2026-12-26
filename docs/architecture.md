@@ -289,31 +289,55 @@ Global SWR defaults live in `src/components/SwrProvider.tsx`:
 Both objects are module-level constants so the context value keeps a stable
 identity between renders.
 
+## State management
+
+State follows one rule per kind of state:
+
+- **Server state** lives in SWR through `src/lib/hooks/useData.ts` only. Pages
+  and components do not call `useSWR` directly; they call a named hook from
+  `src/lib/hooks/`, so keys, invalidation and fallbacks stay in one file.
+- **Shared app state** (wallet, locale, toasts) lives in React context
+  (`WalletProvider`, `LocaleProvider`, `ToastProvider`).
+- **Persisted browser preferences** (theme, low-bandwidth mode, saved
+  identity, tour, favourites) use `useSyncExternalStore` over storage, so SSR
+  and hydration agree.
+- **Page-local UI state** (form drafts, open dialogs, filters) stays in
+  component `useState`.
+
 ## The API client
 
 `src/lib/api.ts` is the only place the app talks to the indexer.
 
-- The HTTP client and the models come from `@sci-healthcare/client`, generated
-  from the backend's OpenAPI contract and vendored in
-  `vendor/sci-healthcare-client/`. A route or field change in the indexer
-  reaches this app as a **type error**, not a runtime 404.
+- The HTTP client, parsing helpers and every model come from
+  `@sci-healthcare/client`, generated from the backend's OpenAPI contract and
+  vendored in `vendor/sci-healthcare-client/`. The OpenAPI document covers
+  `/attesters`, `/attesters/:address`, `/providers/:address/stats`,
+  `/vouchers/:id/events` and `/governance` alongside the original routes. A
+  route or field change in the indexer reaches this app as a **type error**,
+  not a runtime 404.
 - `ApiError` carries the status, the backend's error code and a message. A
   network failure becomes `ApiError(0, 'network_error', …)`.
 - The base URL is `config.apiUrl` (`NEXT_PUBLIC_API_URL`), with
   `http://localhost:8080` as the development fallback.
 - `api` is the surface the app uses: `stats`, `dailyStats`, `providers`,
-  `provider`, `vouchers`, `voucher`, `voucherEvents`, `receipts`, `attesters`,
-  `attester`.
+  `provider`, `providerStats`, `vouchers`, `voucher`, `voucherEvents`,
+  `receipts`, `attesters`, `attester`, `services`, `service`, `governance`.
+  Nothing in this file uses `rawGet` any more.
 
-Two read paths deliberately bypass the generated client, because the OpenAPI
-schema has not caught up with the backend yet. Both are marked in the code and
-both should be deleted when it does:
+The voucher model is extended locally with `disputeOutcome` and
+`disputeResolvedAt` (backend #47) until the OpenAPI schema publishes them.
 
-- `api.voucherEvents` uses `rawGet('/vouchers/:id/events')`.
-- `api.attesters` uses `rawGet('/attesters')` with the documented envelope.
+## Security helpers
 
-The voucher model is extended the same way: `Voucher` is the generated type
-plus `disputeOutcome` and `disputeResolvedAt` (backend #47).
+- **CSRF** (`src/lib/csrf.ts`): every mutation request goes through
+  `csrfFetch`. Same-origin mutations send the double-submit `X-CSRF-Token`
+  header; cross-origin mutations never send the token and always omit
+  credentials. SEP-24, sponsorship and Horizon submissions use it.
+- **Sanitisation** (`src/lib/sanitize.ts`): React escapes text children by
+  default; Leaflet map popups are built with DOM nodes and `textContent`
+  instead of `innerHTML`; clinic metadata links pass through
+  `safeExternalUrl`, which accepts only absolute HTTP(S) URLs without
+  credentials; saved staff notes are normalised with `sanitisePlainText`.
 
 ## Live updates
 
@@ -488,15 +512,6 @@ is deliberate or already known; none of them is a secret.
 - **`NEXT_PUBLIC_RECEIPT_CONTRACT_ID` is required by the build check but
   unused at runtime.** Receipts come from the indexer, not from a contract
   call, and there is no receipt binding in `src/lib/contracts/generated/`.
-- **The voucher page computes its own action list**
-  (`src/app/vouchers/[id]/page.tsx`) instead of using `availableActions` from
-  `src/lib/voucher-actions.ts`, which `VoucherRow` does use. Two places, two
-  rules.
-- **Two SWR keys reach `/attesters`.** `useNameIndex` asks for
-  `useAttesters()` (`['attesters', {}]`) while the directory page asks for
-  `useAttesters({ all })` (`['attesters', { all: true }]`), so the two are
-  separate requests — and the name index only covers the first page of
-  attesters.
 - **A 404 from the event log is not an error.** `useVoucherEvents` sets
   `shouldRetryOnError: false` and the page renders the same timeline without
   transaction links, so "the indexer is too old" and "there are no events" look

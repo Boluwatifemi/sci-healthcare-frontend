@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocaleContext } from '@/i18n/LocaleContext';
+import { safeExternalUrl } from '@/lib/sanitize';
 
 export function ClinicMetadataLink({
   label,
@@ -10,19 +11,20 @@ export function ClinicMetadataLink({
   destination: URL | null;
 }) {
   const { t } = useLocaleContext();
-  if (!destination) return null;
+  const safeDestination = safeExternalUrl(destination?.href);
+  if (!safeDestination) return null;
 
   return (
     <a
-      href={destination.href}
+      href={safeDestination.href}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      aria-label={`${label}: ${destination.hostname}`}
+      aria-label={`${label}: ${safeDestination.hostname}`}
       onClick={(event) => {
         if (
-          destination.origin !== window.location.origin &&
+          safeDestination.origin !== window.location.origin &&
           !window.confirm(
-            t('clinic.externalLinkConfirm', { host: destination.hostname }),
+            t('clinic.externalLinkConfirm', { host: safeDestination.hostname }),
           )
         ) {
           event.preventDefault();
@@ -32,7 +34,7 @@ export function ClinicMetadataLink({
     >
       <span>{label}</span>
       <span className="mono text-end break-all text-[var(--color-ink-soft)]">
-        {destination.hostname}
+        {safeDestination.hostname}
       </span>
     </a>
   );

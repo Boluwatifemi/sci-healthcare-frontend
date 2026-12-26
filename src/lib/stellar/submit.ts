@@ -1,4 +1,5 @@
 import type { xdr } from '@stellar/stellar-sdk';
+import { csrfFetch } from '../csrf';
 
 import { config } from '../config';
 import {
@@ -149,7 +150,7 @@ export async function submitSigned(
 ): Promise<{ hash: string }> {
   let res: Response;
   try {
-    res = await fetch(`${horizonBaseUrl()}/transactions`, {
+    res = await csrfFetch(`${horizonBaseUrl()}/transactions`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ tx: signed.toXDR() }),

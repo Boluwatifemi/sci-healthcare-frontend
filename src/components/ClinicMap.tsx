@@ -18,6 +18,7 @@ import {
   type Cluster,
 } from '@/lib/map-clusters';
 import { directionsLinks } from '@/lib/maps';
+import { sanitisePlainText } from '@/lib/sanitize';
 
 /**
  * Map of clinics that have published coordinates.

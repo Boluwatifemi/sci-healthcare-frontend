@@ -1,3 +1,24 @@
+/**
+ * Normalises the payload of `GET /vouchers/:id/events` into a plain list.
+ *
+ * The endpoint accepts both a bare array and an envelope carrying `events`;
+ * anything else becomes an empty list so the caller can show a timeline
+ * without links instead of an error.
+ */
+export function parseVoucherEvents(body) {
+    const list = Array.isArray(body)
+        ? body
+        : body &&
+            typeof body === 'object' &&
+            Array.isArray(body.events)
+            ? body.events
+            : [];
+    return list.filter((e) => !!e &&
+        typeof e === 'object' &&
+        typeof e.name === 'string' &&
+        typeof e.txHash === 'string' &&
+        e.txHash.length > 0);
+}
 export class ApiError extends Error {
     status;
     error;
@@ -106,6 +127,9 @@ export class Client {
     async provider(address) {
         return this.request(`/providers/${encodeURIComponent(address)}`);
     }
+    async providerStats(address) {
+        return this.request(`/providers/${encodeURIComponent(address)}/stats`);
+    }
     async providerHistory(address) {
         return this.request(`/providers/${encodeURIComponent(address)}/history`);
     }
@@ -126,6 +150,9 @@ export class Client {
     }
     async voucher(id) {
         return this.request(`/vouchers/${encodeURIComponent(id)}`);
+    }
+    async voucherEvents(id) {
+        return this.request(`/vouchers/${encodeURIComponent(id)}/events`);
     }
     async vouchersDue(params) {
         return this.request('/vouchers/due', params);
@@ -157,6 +184,12 @@ export class Client {
     }
     async receipt(voucherId) {
         return this.request(`/receipts/${encodeURIComponent(voucherId)}`);
+    }
+    async attesters(params) {
+        return this.request('/attesters', params);
+    }
+    async attester(address) {
+        return this.request(`/attesters/${encodeURIComponent(address)}`);
     }
     async governance() {
         return this.request('/governance');

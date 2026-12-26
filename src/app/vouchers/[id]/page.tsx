@@ -6,8 +6,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { use, useEffect, useState } from 'react';
 
-import useSWR from 'swr';
-
 import { ApiError } from '@/lib/api';
 import {
   formatCurrency,
@@ -22,7 +20,9 @@ import {
   useLiveUpdates,
   useNameIndex,
   useNow,
+  usePresenceSecret,
   useProviders,
+  useSponsorMatch,
   useVoucher,
   useVoucherEvents,
 } from '@/lib/hooks';
@@ -155,23 +155,17 @@ export default function VoucherPage({
   // #285: the secret saved when this browser funded the voucher, so the
   // patient pass can carry the code. Nothing is fetched for it: an SWR
   // fetcher reads local storage once the voucher id is known.
-  const { data: presenceSecret = null } = useSWR(
-    validId && v?.id ? ['presence-secret', v.id] : null,
-    () => getPresenceSecret(String(v!.id)),
+  const { secret: presenceSecret } = usePresenceSecret(
+    validId && v?.id ? String(v.id) : null,
   );
 
   // #293: which match, if any, this voucher is on either side of. Both
   // reads are skipped entirely when the sponsor contract is not configured.
   const sponsorReady = sponsorDesk.enabled();
-  const { data: matchAsOriginal } = useSWR(
-    sponsorReady && v?.id ? ['sponsor-match', v.id] : null,
-    () => sponsorDesk.match(String(v!.id)),
+  const { asMatched: matchAsMatched, match } = useSponsorMatch(
+    validId && v?.id ? String(v.id) : null,
+    sponsorReady,
   );
-  const { data: matchAsMatched } = useSWR(
-    sponsorReady && v?.id ? ['sponsor-match-of', v.id] : null,
-    () => sponsorDesk.matchOf(String(v!.id)),
-  );
-  const match = matchAsMatched ?? matchAsOriginal ?? null;
 
   if (!validId) notFound();
   // An unknown voucher number is a missing page, not an API failure.
