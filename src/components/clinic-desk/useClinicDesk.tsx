@@ -30,6 +30,11 @@ import {
 } from '@/lib/voucher-filters';
 import { useWallet } from '@/lib/wallet';
 import type { VoucherAdvancedFilterKey } from '@/components/my-vouchers/VoucherAdvancedFilters';
+import {
+  loadClinicFormDraft,
+  saveClinicFormDraft,
+  type ClinicFormDraft,
+} from '@/lib/clinic-form-draft';
 import { useToast } from '@/components/Toast';
 import { ExplorerLink } from '@/components/ui';
 import { useLocaleContext } from '@/i18n/LocaleContext';
@@ -57,6 +62,14 @@ const NO_ADVANCED_FILTERS: Record<VoucherAdvancedFilterKey, string> = {
   serviceCode: '',
 };
 
+const EMPTY_CLINIC_FORM: ClinicFormDraft = {
+  name: '',
+  country: '',
+  code: '',
+  label: '',
+  price: '',
+};
+
 export function useClinicDesk() {
   const router = useRouter();
   const { address, signTransaction, connect } = useWallet();
@@ -65,11 +78,21 @@ export function useClinicDesk() {
   const [busy, setBusy] = useState(false);
   const toast = useToast();
 
-  const [name, setName] = useState('');
-  const [country, setCountry] = useState('');
-  const [code, setCode] = useState('');
-  const [label, setLabel] = useState('');
-  const [price, setPrice] = useState('');
+  // The clinic and service forms, restored for the connected wallet and saved
+  // on this device as they are typed.
+  const [form, setForm] = useState(EMPTY_CLINIC_FORM);
+  const [draftSaved, setDraftSaved] = useState(true);
+  const [formWallet, setFormWallet] = useState<string | null>(null);
+  if (formWallet !== address) {
+    setFormWallet(address);
+    setForm((address && loadClinicFormDraft(address)) || EMPTY_CLINIC_FORM);
+  }
+  const { name, country, code, label, price } = form;
+  function updateForm(change: Partial<ClinicFormDraft>) {
+    const next = { ...form, ...change };
+    setForm(next);
+    if (address) setDraftSaved(saveClinicFormDraft(address, next));
+  }
   const [editingCode, setEditingCode] = useState<number | null>(null);
 
   const [statusFilter, setStatusFilter] = useState<VoucherStatus | null>(null);
@@ -234,16 +257,20 @@ export function useClinicDesk() {
 
   function edit(s: Service) {
     setEditingCode(s.code);
-    setCode(String(s.code));
-    setLabel(s.label);
-    setPrice(toAmountInput(s.price));
+    updateForm({
+      code: String(s.code),
+      label: s.label,
+      price: toAmountInput(s.price),
+    });
   }
 
   function resetServiceForm() {
     setEditingCode(null);
-    setCode('');
-    setLabel('');
-    setPrice('');
+    updateForm({ code: '', label: '', price: '' });
+  }
+
+  function resetRegistrationForm() {
+    updateForm({ name: '', country: '' });
   }
 
   async function setCapacity() {
@@ -308,15 +335,15 @@ export function useClinicDesk() {
     locale,
     busy,
     name,
-    setName,
+    setName: (value: string) => updateForm({ name: value }),
     country,
-    setCountry,
+    setCountry: (value: string) => updateForm({ country: value }),
     code,
-    setCode,
+    setCode: (value: string) => updateForm({ code: value }),
     label,
-    setLabel,
+    setLabel: (value: string) => updateForm({ label: value }),
     price,
-    setPrice,
+    setPrice: (value: string) => updateForm({ price: value }),
     editingCode,
     statusFilter,
     setStatusFilter,
@@ -352,6 +379,8 @@ export function useClinicDesk() {
     settleAll,
     edit,
     resetServiceForm,
+    resetRegistrationForm,
+    draftSaved,
     counts,
     statusTabs,
     filtering,

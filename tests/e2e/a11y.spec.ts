@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 import { blockAnalytics } from '../analytics-guard';
+import { E2E_CONTRACTS } from './contracts';
 import { CLINIC } from './fixtures';
 import { mockBackend, useMockWallet } from './helpers';
 
@@ -73,11 +74,23 @@ for (const route of ROUTES) {
         window.localStorage.setItem('sci-theme', t);
       }, theme.value);
 
+      // Any other wallet is sent home, and the console would go unscanned.
+      if (route === '/admin') {
+        await useMockWallet(page, CLINIC.address, 0, {
+          [`${E2E_CONTRACTS.registry}:get_admin`]: CLINIC.address,
+          [`${E2E_CONTRACTS.voucher}:get_config`]: { admin: CLINIC.address },
+        });
+      }
+
       await page.goto(route);
 
       // Wait for the hydration boundary: the main landmark should be present
       // before we scan, otherwise axe sees an empty page.
       await page.getByRole('main').waitFor({ state: 'visible' });
+      // The heading replaces the loading skeleton, and the title can stream in
+      // after the body: scan the finished page, not a moment of its loading.
+      await page.getByRole('heading', { level: 1 }).first().waitFor();
+      await expect(page).toHaveTitle(/\S/);
 
       // Wait for the theme to be applied so axe scans the correct palette.
       // The theme-init script sets data-theme from localStorage before paint;
@@ -96,6 +109,7 @@ for (const route of ROUTES) {
               'wcag2aa',
               'wcag21a',
               'wcag21aa',
+              'section508',
               'best-practice',
             ],
           },

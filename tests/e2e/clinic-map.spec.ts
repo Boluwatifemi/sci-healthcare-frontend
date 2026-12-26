@@ -140,6 +140,7 @@ test('a map that fails to load leaves the rest of the directory up (#169)', asyn
 test('full map filters clinics by search, service, and service availability', async ({
   page,
 }) => {
+  await defaultClinics(page);
   await page.goto('/clinics/map');
   await expect(page.getByRole('heading', { name: 'Clinic map' })).toBeVisible();
   await expect(

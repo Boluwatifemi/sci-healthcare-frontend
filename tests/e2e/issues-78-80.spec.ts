@@ -168,11 +168,15 @@ test.describe('Toast notifications for transaction results (#80)', () => {
     });
 
     await page.goto('/my');
-    await page.getByRole('button', { name: 'Dispute' }).click();
-    await page
+    // The page is still growing as balances load, so a tap can miss.
+    const confirm = page
       .getByRole('dialog')
-      .getByRole('button', { name: 'Open dispute' })
-      .click();
+      .getByRole('button', { name: 'Open dispute' });
+    await expect(async () => {
+      await page.getByRole('button', { name: 'Dispute' }).click();
+      await expect(confirm).toBeVisible({ timeout: 1_000 });
+    }).toPass();
+    await confirm.click();
 
     const region = notifications(page);
     await expect(region).toContainText('Done.');

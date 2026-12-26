@@ -379,10 +379,13 @@ export default function AdminPage() {
 
   if (checkingAdmin) {
     return (
-      <div role="status" className="space-y-3">
-        <span className="sr-only">Checking contract administrator…</span>
-        <SkeletonRow />
-        <SkeletonRow />
+      <div className="space-y-4">
+        <h1 className="text-xl font-semibold">Admin console</h1>
+        <div role="status" className="space-y-3">
+          <span className="sr-only">Checking contract administrator…</span>
+          <SkeletonRow />
+          <SkeletonRow />
+        </div>
       </div>
     );
   }

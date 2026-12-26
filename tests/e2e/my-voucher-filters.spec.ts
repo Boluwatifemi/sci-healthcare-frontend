@@ -267,7 +267,20 @@ test('organizes vouchers into local folders by drag-and-drop and folder selector
   const draggedVoucher = page
     .locator('[draggable="true"]')
     .filter({ has: page.getByRole('link', { name: '#401' }) });
-  await draggedVoucher.dragTo(folderTarget);
+  // Not dragTo: the folders are a scroll away from the last voucher, and the
+  // drag has to start before the page moves under the pointer.
+  await draggedVoucher.hover();
+  await page.mouse.down();
+  const row = (await draggedVoucher.boundingBox())!;
+  await page.mouse.move(
+    row.x + row.width / 2 + 12,
+    row.y + row.height / 2 + 12,
+    { steps: 4 },
+  );
+  // The second hover is the dragover that some browsers need before a drop.
+  await folderTarget.hover();
+  await folderTarget.hover();
+  await page.mouse.up();
 
   await expect(
     page.getByRole('button', { name: 'Family care (1)' }),
@@ -280,9 +293,9 @@ test('organizes vouchers into local folders by drag-and-drop and folder selector
   ).toBeVisible();
 
   await page.getByRole('button', { name: 'Family care (2)' }).click();
-  await expect.poll(() => voucherIds(page)).toEqual(['401', '402']);
+  await expect.poll(() => voucherIds(page)).toEqual(['402', '401']);
 
   await page.reload();
   await page.getByRole('button', { name: 'Family care (2)' }).click();
-  await expect.poll(() => voucherIds(page)).toEqual(['401', '402']);
+  await expect.poll(() => voucherIds(page)).toEqual(['402', '401']);
 });

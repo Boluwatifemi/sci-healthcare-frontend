@@ -21,7 +21,11 @@ export function ThemeToggle() {
     <button
       type="button"
       aria-pressed={dark}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={
+        dark
+          ? 'Dark theme on, switch to light'
+          : 'Light theme on, switch to dark'
+      }
       title={
         dark
           ? 'Dark theme is on. Switch back to the light theme.'

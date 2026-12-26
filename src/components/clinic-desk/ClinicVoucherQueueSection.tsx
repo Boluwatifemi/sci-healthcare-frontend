@@ -4,8 +4,9 @@ import type { VoucherStatus } from '@/lib/api';
 import { Button, Card, Empty, Alert } from '@/components/ui';
 import { FilterPresets } from '@/components/FilterPresets';
 import { VoucherRow } from '@/components/VoucherRow';
-import { parseStatus } from '@/lib/voucher-filters';
 import { VoucherAdvancedFilters } from '@/components/my-vouchers/VoucherAdvancedFilters';
+import { ADVANCED_FILTER_KEYS } from '@/lib/filter-presets';
+import { parseStatus } from '@/lib/voucher-filters';
 
 export interface ClinicVoucherQueueSectionProps {
   vouchers: Voucher[];
@@ -211,10 +212,22 @@ export function ClinicVoucherQueueSection({
           </div>
           <FilterPresets
             scope="clinic-desk"
-            current={{ status: statusFilter, search }}
+            current={{
+              status: statusFilter,
+              search,
+              ...(advancedFilters && {
+                fromDate: advancedFilters.fromDate,
+                toDate: advancedFilters.toDate,
+                minAmount: advancedFilters.minAmount,
+                maxAmount: advancedFilters.maxAmount,
+                serviceCode: advancedFilters.serviceCode,
+              }),
+            }}
             onApply={(filters) => {
               setStatusFilter(parseStatus(filters.status ?? null));
               setSearch(filters.search ?? '');
+              for (const key of ADVANCED_FILTER_KEYS)
+                advancedFilters?.onChange(key, filters[key] ?? '');
             }}
           />
         </Card>

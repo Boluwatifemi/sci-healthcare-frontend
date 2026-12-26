@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 
 import { blockAnalytics } from '../analytics-guard';
 import { CLINIC, FUNDED_VOUCHER, FUNDER, UNLOCATED_CLINIC } from './fixtures';
-import { mockBackend, useMockWallet } from './helpers';
+import { hydrated, mockBackend, useMockWallet } from './helpers';
 
 /**
  * Named filter presets (#515): saved on this device, applied in one click on a
@@ -19,9 +19,9 @@ test('a directory preset survives a new visit, applies, exports and clears', asy
 }) => {
   await mockBackend(page, { providers: [CLINIC, UNLOCATED_CLINIC] });
   await page.goto('/');
-  await page
-    .getByLabel('Search clinics by name or service')
-    .fill(UNLOCATED_CLINIC.name);
+  const search = page.getByLabel('Search clinics by name or service');
+  await hydrated(search);
+  await search.fill(UNLOCATED_CLINIC.name);
   await page.getByRole('button', { name: 'Save these filters' }).click();
   await page.getByLabel('Name for these filters').fill('Second clinic');
   await page.getByRole('button', { name: 'Save', exact: true }).click();

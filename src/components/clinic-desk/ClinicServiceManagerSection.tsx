@@ -17,6 +17,8 @@ export interface ClinicServiceManagerSectionProps {
   saveService: () => void;
   edit: (s: Service) => void;
   resetServiceForm?: () => void;
+  /** Whether what is typed is kept on this device; left out, no note shows. */
+  draftSaved?: boolean;
   removeService?: (code: number) => void;
   locale?: string;
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -35,6 +37,7 @@ export function ClinicServiceManagerSection({
   saveService,
   edit,
   removeService,
+  draftSaved,
   locale = 'en',
   t,
 }: ClinicServiceManagerSectionProps) {
@@ -111,6 +114,13 @@ export function ClinicServiceManagerSection({
         <h2 className="font-medium">
           {editingCode !== null ? t('clinic.updateService', { code }) : t('clinic.listService')}
         </h2>
+        {draftSaved !== undefined && (
+          <p className="text-xs text-[var(--color-ink-soft)]">
+            {draftSaved
+              ? 'Your service form is saved on this device as you type.'
+              : 'Your service form could not be saved in this browser.'}
+          </p>
+        )}
         <div className="grid gap-3 sm:grid-cols-3">
           <input
             value={code}

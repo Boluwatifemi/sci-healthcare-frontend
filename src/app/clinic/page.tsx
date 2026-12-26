@@ -10,6 +10,7 @@ import { ClinicChecklist } from '@/components/ClinicChecklist';
 import { OfflineClaimQueue } from '@/components/OfflineClaimQueue';
 import { RecentVouchers } from '@/components/RecentVouchers';
 import { Sep24Cashout } from '@/components/Sep24Cashout';
+import { WidgetBoundary } from '@/components/WidgetBoundary';
 import {
   ClinicAnalyticsSection,
   ClinicCapacitySection,
@@ -79,7 +80,9 @@ export default function ClinicDeskPage() {
         </div>
       </div>
 
-      <ScannedBatchReview />
+      <WidgetBoundary label="Scanned vouchers">
+        <ScannedBatchReview />
+      </WidgetBoundary>
 
       <div role="group" aria-label={d.t('clinic.tabs.label')} className="flex flex-wrap gap-2">
         {CLINIC_TABS.map((item) => (
@@ -169,10 +172,18 @@ export default function ClinicDeskPage() {
           setCountry={d.setCountry}
           submitting={d.busy}
           registerClinic={() =>
-            void d.submit(() =>
-              registry.registerProvider(d.address!, d.name, d.country, d.signTransaction!),
-            )
+            void d.submit(async () => {
+              const res = await registry.registerProvider(
+                d.address!,
+                d.name,
+                d.country,
+                d.signTransaction!,
+              );
+              d.resetRegistrationForm();
+              return res;
+            })
           }
+          draftSaved={d.draftSaved}
           t={d.t}
         />
       )}
@@ -208,6 +219,7 @@ export default function ClinicDeskPage() {
           }
           edit={d.edit}
           resetServiceForm={d.resetServiceForm}
+          draftSaved={d.draftSaved}
           locale={d.locale}
           t={d.t}
         />
