@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useState } from 'react';
 
 import { useLocaleContext } from '@/i18n/LocaleContext';
@@ -220,6 +221,14 @@ export function SavedPatientControls({
           <Button onClick={unlockSavedPatients}>
             {t('components.savedPatientControls.unlock')}
           </Button>
+          <p>
+            <Link
+              href="/settings"
+              className="text-xs font-medium text-[var(--color-brand)] underline underline-offset-2"
+            >
+              {t('settings.links.lostPassphrase')}
+            </Link>
+          </p>
         </div>
       )}
       {message && <Alert>{message}</Alert>}
@@ -293,7 +302,13 @@ export function SavedPatientControls({
             </div>
           )}
           <p className="mb-3 text-xs text-[var(--color-ink-soft)]">
-            {t('components.savedPatientControls.hiddenNote')}
+            {t('components.savedPatientControls.hiddenNote')}{' '}
+            <Link
+              href="/settings"
+              className="font-medium text-[var(--color-brand)] underline underline-offset-2"
+            >
+              {t('settings.links.manageDevice')}
+            </Link>
           </p>
           {saved.patients.length === 0 ? (
             <p className="py-2 text-sm text-[var(--color-ink-soft)]">

@@ -1154,5 +1154,65 @@
   "home": {
     "verifiedClinics": "Verified clinics",
     "noClinics": "No clinics registered yet."
+  },
+  "whatsNew": {
+    "title": "Nouveautés",
+    "dismiss": "Compris",
+    "items": {
+      "voucherImage": "Partagez un bon sous forme d’image, pour les messageries qui n’affichent pas d’aperçu des liens.",
+      "deviceKeys": "Nommez cet appareil et oubliez les clés des patients qui y sont enregistrées, depuis les Paramètres."
+    }
+  },
+  "voucherImage": {
+    "action": "Image",
+    "title": "Bon #{id} en image",
+    "note": "L’image indique le numéro du bon, la prestation, la clinique et la date d’expiration, avec un code QR vers la page publique du bon. Elle ne contient ni la référence du patient, ni le financeur, ni le montant.",
+    "presenceNote": "Ce bon exige aussi le code de présence du patient, qui ne figure pas sur l’image. Transmettez-le séparément au patient.",
+    "alt": "Image du bon #{id} avec son code QR",
+    "scanHint": "À scanner à la clinique pour ouvrir ce bon",
+    "share": "Partager l’image",
+    "copy": "Copier l’image",
+    "save": "Enregistrer l’image",
+    "copied": "Image copiée",
+    "copyFailed": "Impossible de copier l’image. Enregistrez-la plutôt.",
+    "shareFailed": "Impossible de partager l’image. Enregistrez-la plutôt.",
+    "failed": "Impossible de créer l’image dans ce navigateur. Partagez plutôt le lien du bon."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "intro": "Ces paramètres ne concernent que ce navigateur.",
+    "device": {
+      "title": "Cet appareil",
+      "intro": "Donnez un nom à cet appareil pour le distinguer des autres que vous utilisez. Ce nom reste dans ce navigateur.",
+      "nameLabel": "Nom de l’appareil",
+      "namePlaceholder": "ex. Tablette de l’accueil",
+      "saveName": "Enregistrer le nom",
+      "nameSaved": "Nom de l’appareil enregistré.",
+      "storageBlocked": "Impossible de modifier le stockage du navigateur. Vérifiez que ce navigateur l’autorise, puis réessayez.",
+      "unnamed": "cet appareil"
+    },
+    "keys": {
+      "title": "Clés des patients enregistrées sur {device}",
+      "none": "Aucune clé de patient n’est enregistrée ici.",
+      "locked": "Des clés de patients sont enregistrées ici et verrouillées par une phrase secrète.",
+      "count": {
+        "one": "{count} clé de patient est enregistrée ici.",
+        "other": "{count} clés de patients sont enregistrées ici."
+      },
+      "encrypted": "Elles sont chiffrées avec votre phrase secrète.",
+      "unprotected": "Elles ne sont pas protégées par une phrase secrète. Toute personne pouvant ouvrir ce navigateur peut les utiliser.",
+      "otherDevices": "Chaque appareil garde sa propre copie, et SCI Healthcare n’en tient aucune liste. Pour oublier les clés d’un autre appareil, ouvrez cette page sur celui-ci.",
+      "forget": "Oublier les clés enregistrées",
+      "manage": "Gérer les patients enregistrés",
+      "confirmTitle": "Oublier les clés sur {device} ?",
+      "confirmBody": "Toutes les références et clés de patients enregistrées dans ce navigateur seront supprimées. Sans sauvegarde ni copie sur un autre appareil, vous ne pourrez plus consulter l’historique de soins de ces patients. Les autres appareils ne sont pas concernés.",
+      "confirm": "Oublier les clés",
+      "forgotten": "Les clés des patients enregistrées sur {device} ont été supprimées."
+    },
+    "links": {
+      "description": "Nommer cet appareil et gérer ses clés enregistrées",
+      "lostPassphrase": "Phrase secrète perdue ? Oublier les clés de cet appareil",
+      "manageDevice": "Gérer cet appareil"
+    }
   }
 }

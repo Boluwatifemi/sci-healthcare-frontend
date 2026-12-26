@@ -135,6 +135,12 @@ const PAGES: PageCommand[] = [
     descriptionKey: 'components.commandPalette.pages.privacy',
     href: '/privacy',
   },
+  {
+    id: 'settings',
+    labelKey: 'settings.title',
+    descriptionKey: 'settings.links.description',
+    href: '/settings',
+  },
 ];
 
 const ADMIN_PAGE: PageCommand = {

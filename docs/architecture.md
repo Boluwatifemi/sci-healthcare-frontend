@@ -125,6 +125,7 @@ keep in sync. Two routes are static server components (`/how-it-works`,
 | `/my`                       | `src/app/my/page.tsx`                | `useLiveUpdates`, `useProviders`, `useReceipts`, `useVouchers`               | Funded vouchers, care-history lookup, CSV export                                   |
 | `/my/transactions`          | `src/app/my/transactions/page.tsx`   | `useLiveUpdates`, `useWalletHistory`                                         | The wallet's own transactions, newest first, each linked to the chain              |
 | `/my/print`                 | `src/app/my/print/page.tsx`          | `useProviders`, `useReceipts`, `useSavedIdentity`                            | Printable care summary                                                             |
+| `/settings`                 | `src/app/settings/page.tsx`          | `useSavedIdentity`                                                           | Name this device, forget the patient keys saved on it                              |
 | `/clinic`                   | `src/app/clinic/page.tsx`            | `useProvider`, `useVouchers`, `useLiveUpdates`                               | Clinic-side writes: register, list services, mark seen                             |
 | `/admin/disputes`           | `src/app/admin/disputes/page.tsx`    | `useAdminAccess`, `api.vouchers`                                             | Filter and prioritize disputes; browser-session evidence is not uploaded or on-chain |
 | `/attest`                   | `src/app/attest/page.tsx`            | `useIsAttester`, `useLiveUpdates`, `useVouchers`, `useNow`                   | Attester queue, sorted by urgency                                                  |
@@ -588,4 +589,5 @@ disclaimer. Setting it to `public` hides all of it.
 | Change the offline behaviour             | `public/sw.js`, and `tests/e2e/offline-shell.spec.ts`                                                                  |
 | Add a language                           | `docs/i18n.md`                                                                                                         |
 | Change the wallet                        | `src/lib/wallet.tsx`, `src/lib/passkey.ts`                                                                             |
-| Change a policy (CSP, headers)           | `next.config.ts`                                                                                                       |
+| Change the CSP                           | `src/lib/csp.ts`, then `docs/csp.md` for the rollout. Other headers: `next.config.ts`                                  |
+| Tell visitors what a release changed     | `src/lib/whats-new.ts`, with the text in every catalogue under `whatsNew.items`                                        |

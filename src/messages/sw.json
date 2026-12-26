@@ -1151,5 +1151,65 @@
   "home": {
     "verifiedClinics": "Verified clinics",
     "noClinics": "No clinics registered yet."
+  },
+  "whatsNew": {
+    "title": "Mambo mapya",
+    "dismiss": "Nimeelewa",
+    "items": {
+      "voucherImage": "Shiriki vocha kama picha, kwa programu za gumzo zisizoonyesha muhtasari wa viungo.",
+      "deviceKeys": "Taja kifaa hiki na usahau funguo za wagonjwa zilizohifadhiwa humo, kupitia Mipangilio."
+    }
+  },
+  "voucherImage": {
+    "action": "Picha",
+    "title": "Vocha #{id} kama picha",
+    "note": "Picha inaonyesha nambari ya vocha, huduma, kliniki na tarehe ya mwisho, pamoja na msimbo wa QR wa ukurasa wa umma wa vocha. Haionyeshi rejeleo la mgonjwa, mfadhili wala kiasi.",
+    "presenceNote": "Vocha hii pia inahitaji msimbo wa uwepo wa mgonjwa, ambao haupo kwenye picha. Mpe mgonjwa msimbo huo kando.",
+    "alt": "Picha ya vocha #{id} na msimbo wake wa QR",
+    "scanHint": "Changanua kliniki ili kufungua vocha hii",
+    "share": "Shiriki picha",
+    "copy": "Nakili picha",
+    "save": "Hifadhi picha",
+    "copied": "Picha imenakiliwa",
+    "copyFailed": "Imeshindikana kunakili picha. Ihifadhi badala yake.",
+    "shareFailed": "Imeshindikana kushiriki picha. Ihifadhi badala yake.",
+    "failed": "Imeshindikana kutengeneza picha kwenye kivinjari hiki. Shiriki kiungo cha vocha badala yake."
+  },
+  "settings": {
+    "title": "Mipangilio",
+    "intro": "Mipangilio hii inahusu kivinjari hiki pekee.",
+    "device": {
+      "title": "Kifaa hiki",
+      "intro": "Kipe kifaa hiki jina ili ukitofautishe na vingine unavyotumia. Jina linabaki kwenye kivinjari hiki.",
+      "nameLabel": "Jina la kifaa",
+      "namePlaceholder": "mf. Tableti ya mapokezi",
+      "saveName": "Hifadhi jina",
+      "nameSaved": "Jina la kifaa limehifadhiwa.",
+      "storageBlocked": "Imeshindikana kubadilisha hifadhi ya kivinjari. Hakikisha kivinjari hiki kinairuhusu kisha ujaribu tena.",
+      "unnamed": "kifaa hiki"
+    },
+    "keys": {
+      "title": "Funguo za wagonjwa zilizohifadhiwa kwenye {device}",
+      "none": "Hakuna funguo za wagonjwa zilizohifadhiwa hapa.",
+      "locked": "Funguo za wagonjwa zimehifadhiwa hapa na zimefungwa kwa neno la siri.",
+      "count": {
+        "one": "Ufunguo {count} wa mgonjwa umehifadhiwa hapa.",
+        "other": "Funguo {count} za wagonjwa zimehifadhiwa hapa."
+      },
+      "encrypted": "Zimesimbwa kwa neno lako la siri.",
+      "unprotected": "Hazijalindwa kwa neno la siri. Mtu yeyote anayeweza kufungua kivinjari hiki anaweza kuzitumia.",
+      "otherDevices": "Kila kifaa huhifadhi nakala yake, na SCI Healthcare haina orodha ya vifaa hivyo. Ili kusahau funguo kwenye kifaa kingine, fungua ukurasa huu kwenye kifaa hicho.",
+      "forget": "Sahau funguo zilizohifadhiwa",
+      "manage": "Simamia wagonjwa waliohifadhiwa",
+      "confirmTitle": "Usahau funguo kwenye {device}?",
+      "confirmBody": "Hii inafuta kila rejeleo na ufunguo wa mgonjwa uliohifadhiwa kwenye kivinjari hiki. Bila nakala rudufu au nakala kwenye kifaa kingine, hutaweza tena kuona historia ya huduma ya wagonjwa hao. Vifaa vingine haviathiriwi.",
+      "confirm": "Sahau funguo",
+      "forgotten": "Funguo za wagonjwa zilizohifadhiwa kwenye {device} zimefutwa."
+    },
+    "links": {
+      "description": "Taja kifaa hiki na usimamie funguo zake zilizohifadhiwa",
+      "lostPassphrase": "Umepoteza neno la siri? Sahau funguo kwenye kifaa hiki",
+      "manageDevice": "Simamia kifaa hiki"
+    }
   }
 }

@@ -20,6 +20,7 @@ import { MockModeNotice } from '@/components/MockModeNotice';
 import { ToastProvider } from '@/components/Toast';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SkipToContent } from '@/components/SkipToContent';
+import { WhatsNew } from '@/components/WhatsNew';
 import { WalletProvider } from '@/lib/wallet';
 import { config, isTestnet } from '@/lib/config';
 
@@ -155,6 +156,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     never replaying a transaction (#499). */}
                 <ScrollRestorer />
                 <SessionRestore />
+                <WhatsNew />
                 {children}
               </ToastProvider>
             </main>
@@ -193,6 +195,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   </Link>
                   <Link href="/privacy" className="hover:text-[var(--color-brand)]">
                     Privacy
+                  </Link>
+                  <Link href="/settings" className="hover:text-[var(--color-brand)]">
+                    Settings
                   </Link>
                   <Link href="/faq" className="hover:text-[var(--color-brand)]">
                     FAQ

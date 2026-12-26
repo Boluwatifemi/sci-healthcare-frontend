@@ -8,7 +8,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
  * throw.
  */
 
-type Rules = { createScriptURL: (url: string) => string };
+type Rules = {
+  createScriptURL: (url: string) => string;
+  createHTML: (input: string) => string | null;
+};
 
 /** A window whose `createPolicy` applies the rules it is given. */
 function stubWindow(options: { withTrustedTypes?: boolean } = {}): {
@@ -89,7 +92,7 @@ describe('installTrustedTypesDefaultPolicy', () => {
     vi.resetModules();
   });
 
-  it('creates the default policy with framework script and HTML rules', async () => {
+  it('creates the default policy without a script rule', async () => {
     const { createPolicy } = stubWindow();
     vi.resetModules();
     const { installTrustedTypesDefaultPolicy } =
@@ -100,9 +103,31 @@ describe('installTrustedTypesDefaultPolicy', () => {
 
     const [name, rules] = createPolicy.mock.calls[0] as [string, Rules];
     expect(name).toBe('default');
-    // The framework needs HTML and script URLs, but inline script creation
-    // remains outside the default policy.
-    expect(Object.keys(rules)).toEqual(['createScriptURL', 'createHTML']);
+    // No createScript: inline script must keep throwing under enforcement.
+    expect(Object.keys(rules).sort()).toEqual([
+      'createHTML',
+      'createScriptURL',
+    ]);
+  });
+
+  it('accepts only exact constant markup, never a string around it (#508)', async () => {
+    const { createPolicy } = stubWindow();
+    vi.resetModules();
+    const { installTrustedTypesDefaultPolicy, MAP_ATTRIBUTION } =
+      await import('./trusted-types');
+    installTrustedTypesDefaultPolicy();
+
+    const [, rules] = createPolicy.mock.calls[0] as [string, Rules];
+    expect(rules.createHTML(MAP_ATTRIBUTION)).toBe(MAP_ATTRIBUTION);
+    for (const markup of [
+      '<img src=x onerror=alert(1)>',
+      `${MAP_ATTRIBUTION}<img src=x onerror=alert(1)>`,
+      'plain text',
+    ]) {
+      // Null, not a throw: the browser then reports it, and blocks it only
+      // when the policy is enforced.
+      expect(rules.createHTML(markup)).toBeNull();
+    }
   });
 
   it('allows same-origin and the analytics origin, and nothing else', async () => {

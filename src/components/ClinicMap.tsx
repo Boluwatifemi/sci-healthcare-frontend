@@ -19,6 +19,7 @@ import {
 } from '@/lib/map-clusters';
 import { directionsLinks } from '@/lib/maps';
 import { sanitisePlainText } from '@/lib/sanitize';
+import { MAP_ATTRIBUTION } from '@/lib/trusted-types';
 
 /**
  * Map of clinics that have published coordinates.
@@ -47,8 +48,6 @@ import { sanitisePlainText } from '@/lib/sanitize';
  */
 
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 const BRAND = '#0f766e';
 
@@ -152,10 +151,16 @@ export function ClinicMap({
       const L = await import('leaflet');
       if (cancelled || !containerRef.current) return;
 
-      const leafletMap = L.map(containerRef.current, { scrollWheelZoom: false });
+      const leafletMap = L.map(containerRef.current, {
+        scrollWheelZoom: false,
+        attributionControl: false,
+      });
       map = leafletMap;
       mapRef.current = leafletMap;
-      L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 19 }).addTo(
+      // Added by hand to leave out Leaflet's own prefix: the attribution is
+      // then one constant string, which is what Trusted Types allows (#508).
+      L.control.attribution({ prefix: false }).addTo(leafletMap);
+      L.tileLayer(TILE_URL, { attribution: MAP_ATTRIBUTION, maxZoom: 19 }).addTo(
         leafletMap,
       );
 

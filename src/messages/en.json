@@ -1148,5 +1148,65 @@
   "home": {
     "verifiedClinics": "Verified clinics",
     "noClinics": "No clinics registered yet."
+  },
+  "whatsNew": {
+    "title": "What’s new",
+    "dismiss": "Got it",
+    "items": {
+      "voucherImage": "Share a voucher as an image, for chats that do not show link previews.",
+      "deviceKeys": "Name this device and forget the patient keys saved on it, from Settings."
+    }
+  },
+  "voucherImage": {
+    "action": "Image",
+    "title": "Voucher #{id} as an image",
+    "note": "The image shows the voucher number, service, clinic and expiry date, with a QR code to the public voucher page. It leaves out the patient reference, the funder and the amount.",
+    "presenceNote": "This voucher also needs the patient presence code, which is not in the image. Give it to the patient separately.",
+    "alt": "Image of voucher #{id} with its QR code",
+    "scanHint": "Scan at the clinic to open this voucher",
+    "share": "Share image",
+    "copy": "Copy image",
+    "save": "Save image",
+    "copied": "Image copied",
+    "copyFailed": "Could not copy the image. Save it instead.",
+    "shareFailed": "Could not share the image. Save it instead.",
+    "failed": "Could not create the image in this browser. Share the voucher link instead."
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "These settings apply to this browser only.",
+    "device": {
+      "title": "This device",
+      "intro": "Give this device a name so you can tell it apart from others you use. The name stays in this browser.",
+      "nameLabel": "Device name",
+      "namePlaceholder": "e.g. Front desk tablet",
+      "saveName": "Save name",
+      "nameSaved": "Device name saved.",
+      "storageBlocked": "Could not change browser storage. Check that this browser allows it and try again.",
+      "unnamed": "this device"
+    },
+    "keys": {
+      "title": "Patient keys saved on {device}",
+      "none": "No patient keys are saved here.",
+      "locked": "Patient keys are saved here and locked with a passphrase.",
+      "count": {
+        "one": "{count} patient key is saved here.",
+        "other": "{count} patient keys are saved here."
+      },
+      "encrypted": "They are encrypted with your passphrase.",
+      "unprotected": "They are not protected by a passphrase. Anyone who can open this browser can use them.",
+      "otherDevices": "Each device keeps its own copy, and SCI Healthcare holds no list of them. To forget keys saved on another device, open this page there.",
+      "forget": "Forget saved keys",
+      "manage": "Manage saved patients",
+      "confirmTitle": "Forget the keys on {device}?",
+      "confirmBody": "This deletes every saved patient reference and key from this browser. Without a backup or a copy on another device, you will no longer be able to look up those patients’ care history. Other devices are not affected.",
+      "confirm": "Forget keys",
+      "forgotten": "The patient keys saved on {device} were deleted."
+    },
+    "links": {
+      "description": "Name this device and manage its saved keys",
+      "lostPassphrase": "Lost the passphrase? Forget the keys on this device",
+      "manageDevice": "Manage this device"
+    }
   }
 }

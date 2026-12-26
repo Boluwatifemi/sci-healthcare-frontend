@@ -47,6 +47,7 @@ import { CopyValue } from '@/components/CopyValue';
 import { ShareReceiptButton } from '@/components/ShareReceiptButton';
 import { CopyVoucherDetails } from '@/components/CopyVoucherDetails';
 import { SkeletonDetail } from '@/components/Skeleton';
+import { VoucherImageButton } from '@/components/VoucherImageButton';
 import { VoucherQr } from '@/components/VoucherQr';
 import { VoucherRow } from '@/components/VoucherRow';
 import {
@@ -344,6 +345,17 @@ export default function VoucherPage({
             >
               Share
             </button>
+            <VoucherImageButton
+              voucher={{
+                voucherId: v.id,
+                contract: config.contracts.voucher,
+                service: v.serviceLabel ?? `Service ${v.serviceCode}`,
+                clinic: v.provider.name,
+                expires: formatDate(v.expiresAt, locale),
+              }}
+              hasPresenceCode={presenceSecret !== null}
+              className="inline-flex items-center rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] px-2 py-0.5 text-xs font-medium text-[var(--color-ink-soft)] transition hover:border-[var(--color-brand)] hover:text-[var(--color-ink)]"
+            />
             <a
               href={`https://wa.me/?text=${encodedShareMessage}`}
               target="_blank"

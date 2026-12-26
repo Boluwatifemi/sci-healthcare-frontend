@@ -302,6 +302,15 @@ function handleVisibilityChange(): void {
   }
 }
 
+/**
+ * Keys forgotten in another tab must not stay decrypted in this one (#509).
+ * `storage` fires only in the other tabs; `key` is null for a full clear.
+ */
+function handleStorageChange(event: StorageEvent): void {
+  if (event.key !== null && event.key !== PATIENTS_STORAGE) return;
+  if (getStorageItem(PATIENTS_STORAGE) === null) localIdentity.lock();
+}
+
 function ensureActivityListeners(): void {
   if (
     activityListenersRegistered ||
@@ -315,6 +324,7 @@ function ensureActivityListeners(): void {
   for (const event of events) {
     window.addEventListener(event, resetIdleTimer, { passive: true });
   }
+  window.addEventListener('storage', handleStorageChange);
   if (
     typeof document !== 'undefined' &&
     typeof document.addEventListener === 'function'
@@ -696,6 +706,22 @@ export const localIdentity = {
       patients: next,
       selectedNickname: nextSelected,
     });
+  },
+  /**
+   * Deletes every saved reference and key from this browser (#509). Works
+   * while the keys are locked, so a forgotten passphrase is not a dead end.
+   * Other devices keep their own copies; nothing here can reach them.
+   */
+  forgetAll(): boolean {
+    const removed = [
+      PATIENTS_STORAGE,
+      SELECTED_STORAGE,
+      LEGACY_ID_STORAGE,
+      LEGACY_KEY_STORAGE,
+    ].map((key) => removeStorageItem(key));
+    // Drops the decrypted copy and tells the page, in that order.
+    this.lock();
+    return removed.every(Boolean);
   },
   setIdleTimeout(ms: number): void {
     currentIdleTimeoutMs = Math.max(0, ms);

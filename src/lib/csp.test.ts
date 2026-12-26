@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   contentSecurityPolicy,
   contentSecurityPolicyHeaderName,
+  CSP_NONCE_PLACEHOLDER,
+  CSP_REPORT_PATH,
+  REPORTING_ENDPOINTS,
   TRUSTED_TYPES_POLICY,
 } from './csp';
 import { WALLET_INSTALL_ORIGINS } from './wallet-guidance';
@@ -49,7 +52,7 @@ describe('contentSecurityPolicy', () => {
 
   it('keeps Trusted Types in the same policy as the script sources', () => {
     const csp = contentSecurityPolicy(BASE_ENV);
-    expect(csp).toContain("script-src 'self' 'unsafe-inline'");
+    expect(directives(csp).get('script-src')).toContain("'self'");
 
     // No wildcard policy: a permissive `trusted-types *` would turn every
     // string into TrustedHTML and make the directive decorative.
@@ -171,6 +174,50 @@ describe('contentSecurityPolicy', () => {
     expect(map.get('base-uri')).toBe("'self'");
     expect(map.get('form-action')).toBe("'self'");
     expect(map.get('worker-src')).toBe("'self'");
+  });
+});
+
+describe('inline script and style (#508)', () => {
+  it('has no unsafe- directive in a production build', () => {
+    const csp = contentSecurityPolicy({
+      ...BASE_ENV,
+      NEXT_PUBLIC_SENTRY_DSN: 'https://key@sentry.example.test/42',
+      NEXT_PUBLIC_PLAUSIBLE_DOMAIN: 'stats.example.test',
+    });
+    expect(csp).not.toContain('unsafe-');
+  });
+
+  it('allows the nonce it is given, for scripts and styles', () => {
+    const map = directives(contentSecurityPolicy(BASE_ENV, false, 'abc123=='));
+    expect(map.get('script-src')).toContain("'nonce-abc123=='");
+    expect(map.get('style-src')).toBe("'self' 'nonce-abc123=='");
+  });
+
+  it('leaves a placeholder for the proxy when no nonce is given', () => {
+    expect(contentSecurityPolicy(BASE_ENV)).toContain(
+      `'nonce-${CSP_NONCE_PLACEHOLDER}'`,
+    );
+  });
+
+  it('keeps inline styles, never inline scripts, for WalletConnect', () => {
+    const map = directives(
+      contentSecurityPolicy({
+        ...BASE_ENV,
+        NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: 'project-id',
+      }),
+    );
+    // A nonce here would make browsers ignore 'unsafe-inline'.
+    expect(map.get('style-src')).toBe("'self' 'unsafe-inline'");
+    expect(map.get('script-src')).not.toContain('unsafe-');
+    expect(map.get('trusted-types')).toContain('lit-html');
+  });
+
+  it('reports violations to this app', () => {
+    const map = directives(contentSecurityPolicy(BASE_ENV));
+    expect(map.get('report-uri')).toBe(CSP_REPORT_PATH);
+    expect(REPORTING_ENDPOINTS).toBe(
+      `${map.get('report-to')}="${CSP_REPORT_PATH}"`,
+    );
   });
 });
 
